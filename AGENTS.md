@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design system workbench. Users browse 56+ visual aesthetics, customize tokens at granular levels (including per-corner radii, light/dark polarity inversion, color shifts, and image overlays), preview effects on Creative Commons imagery, and export `style.css`, Tailwind v4 `theme.css`, and an AI-oriented `DESIGN.md`.
+A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design system workbench. Users browse 100 visual aesthetics, customize tokens at granular levels (including interactive states, per-corner radii and corner shapes, border widths/styles, RGB/HEX/alpha colors, light/dark polarity inversion, color shifts, and image overlays), double-click any preview element to inspect it, preview effects on Creative Commons imagery, and export `style.css`, Tailwind v4 `theme.css`, and an AI-oriented `DESIGN.md`.
 
 ## Source of Truth & Extraction Reference
 
@@ -41,3 +41,21 @@ A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design syst
 - Keep files focused and modular (target under 250 lines per file; split large preset categories into individual files per style).
 - Zero backend routes, zero server actions, and zero external database dependencies.
 - Maintain strict TypeScript types (`noImplicitAny`, no `any` casts).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
