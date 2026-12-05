@@ -10,6 +10,8 @@
     "format:check": "prettier --check \".\""
   },
   "dependencies": {
+    "@types/culori": "^4.0.1",
+    "culori": "^4.0.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -19,9 +21,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5",
     "prettier": "^3.9.6",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }
