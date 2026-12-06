@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const artDeco1925 = defineKitPreset({
+  id: 'art-deco-1925',
+  number: '66',
+  name: '66. Art Deco Gatsby 1925',
+  category: 'Print & Editorial',
+  era: '1925–1939',
+  kicker: 'THE GREAT GATSBY // 1925',
+  headline: 'Art Deco 1925',
+  subline:
+    'Black lacquer, champagne gold, stepped chevrons and a sunburst marquee. Geometry becomes glamour at the height of the Jazz Age.',
+  motifs: ['Champagne Gold', 'Black Lacquer', 'Stepped Chevron', 'Sunburst Marquee'],
+  editorial: {
+    kicker: 'PARIS EXPOSITION',
+    title: 'Geometry as Glamour',
+    excerpt:
+      'Deco compressed the world into fans, ziggurats and parallel rules. Luxury was expressed through exact repetition, not ornament run wild.',
+  },
+  fontsLabel: 'Poiret One + Cormorant Garamond',
+  rulesLabel: '1px gold rule // 2px card radius // stepped chevron',
+  display: "'Poiret One', sans-serif",
+  body: "'Cormorant Garamond', serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#0C0B09',
+    surface: '#151310',
+    surfaceAlt: '#211D17',
+    inset: '#050403',
+    textPrimary: '#E8D5A3',
+    textSecondary: '#A88F5C',
+    textInverse: '#0C0B09',
+    accentPrimary: '#D4AF37',
+    accentSecondary: '#8C6B2F',
+    accentHighlight: '#F4E4B8',
+    border: '#5A4620',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 1,
+  shadow: '0 2px 0 rgba(212,175,55,0.18)',
+  weight: '400',
+  tracking: '0.14em',
+  transform: 'uppercase',
+  texture: { kind: 'diagonal', opacity: 0.08, color: '#D4AF37', scale: '18px' },
+  image: {
+    cssFilter: 'sepia(0.45) saturate(0.85) contrast(1.1)',
+    mixBlendMode: 'screen',
+    overlay: 'diagonal',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('deco-sunburst'),
+  vibe: 'Art Deco Gatsby 1925: black lacquer, champagne gold rules, stepped chevrons and a geometric sunburst marquee.',
+});
