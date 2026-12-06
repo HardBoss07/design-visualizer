@@ -6,12 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "npx --yes tsx --test lib/compilers/__tests__/compactor.test.ts",
     "format": "prettier --write \".\"",
     "format:check": "prettier --check \".\""
   },
   "dependencies": {
     "@types/culori": "^4.0.1",
     "culori": "^4.0.2",
+    "jszip": "^3.10.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

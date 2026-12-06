@@ -5,12 +5,17 @@ import { compileDesignMd } from '@/lib/compilers/to-design-md';
 import { compileHtmlDocument } from '@/lib/compilers/to-html';
 import { compileStylesheet } from '@/lib/compilers/to-stylesheet';
 import { compileTailwind } from '@/lib/compilers/to-tailwind';
+import { buildExportArchive, designSystemArchiveName } from '@/lib/compilers/compactor/archive';
 import { useWorkbench } from '@/store/workbench-context';
 import { ExportOptionCard, type ExportOption } from './ExportOptionCard';
 import { PanelSection, TinyButton } from './ui';
 
 function downloadFile(filename: string, mime: string, content: string) {
   const blob = new Blob([content], { type: mime });
+  downloadBlob(filename, blob);
+}
+
+function downloadBlob(filename: string, blob: Blob) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
@@ -44,7 +49,7 @@ export function ExportBar() {
         filename: `${preset.id}-specimen.html`,
         subtitle: 'Full interactive preview page',
         whatsInside:
-          'Single self-contained HTML5 file with embedded CSS, Google Fonts, all 12 UI preview sections, working interactive controls, image filters, and active trinkets—ready to open in any browser.',
+          'Single self-contained HTML5 file with embedded CSS, Google Fonts, all 12 UI preview sections, working interactive controls, image filters, and active trinkets-ready to open in any browser.',
         bestFor:
           'Sharing a live visual mockup, archiving a customized theme, or inspecting rendered HTML/CSS.',
         mime: 'text/html',
@@ -137,9 +142,16 @@ export function ExportBar() {
     }
   };
 
-  const downloadAll = () => {
-    options.forEach((option) => downloadFile(option.filename, option.mime, option.content));
-    announce('Downloaded all four export files');
+  const downloadAll = async () => {
+    try {
+      const archive = await buildExportArchive(
+        options.map((option) => ({ name: option.filename, content: option.content })),
+      );
+      downloadBlob(designSystemArchiveName(preset.id), archive);
+      announce(`Downloaded ${designSystemArchiveName(preset.id)}`);
+    } catch {
+      announce('Could not build the .zip archive');
+    }
   };
 
   return (
