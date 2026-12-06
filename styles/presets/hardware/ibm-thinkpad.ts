@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const ibmThinkpad = defineKitPreset({
+  id: 'ibm-thinkpad',
+  number: '64',
+  name: '64. IBM ThinkPad 701C',
+  category: 'Hardware & Tech',
+  era: '1995',
+  kicker: 'THINKPAD // TRACKPOINT',
+  headline: 'ThinkPad 701C',
+  subline:
+    'Matte charcoal magnesium, a red TrackPoint nub, crisp Helvetica labels and the famous butterfly keyboard folding into the chassis.',
+  motifs: ['Charcoal Magnesium', 'TrackPoint Red', 'Butterfly Keys', 'Helvetica Legend'],
+  editorial: {
+    kicker: 'IBM MOBILE SYSTEMS',
+    title: 'Black Box, Red Point',
+    excerpt:
+      'The ThinkPad made utilitarianism desirable. One red nub became a global affordance, and the black slab became a status symbol.',
+  },
+  fontsLabel: 'Helvetica Now + IBM Plex Mono',
+  rulesLabel: '2px matte edge // 4px card radius // red TrackPoint accent',
+  display: "'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Helvetica Neue', Helvetica, sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#111213',
+    surface: '#1B1D1E',
+    surfaceAlt: '#26292B',
+    inset: '#080909',
+    textPrimary: '#E9E7E2',
+    textSecondary: '#9DA1A3',
+    textInverse: '#111213',
+    accentPrimary: '#C22A1E',
+    accentSecondary: '#7C8285',
+    accentHighlight: '#F2C14E',
+    border: '#3C4043',
+  },
+  cardRadius: 4,
+  controlRadius: 3,
+  borderWidth: 2,
+  shadow: '0 2px 0 #080909',
+  weight: '700',
+  tracking: '0.01em',
+  texture: { kind: 'grid', opacity: 0.12, color: '#3C4043', scale: '24px' },
+  image: {
+    cssFilter: 'grayscale(0.45) contrast(1.08)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('trackpoint-tri'),
+  vibe: 'Classic IBM ThinkPad 701C: charcoal magnesium, red TrackPoint, crisp Helvetica and a utilitarian butterfly keyboard.',
+});

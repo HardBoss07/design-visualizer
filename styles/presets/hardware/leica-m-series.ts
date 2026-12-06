@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const leicaMSeries = defineKitPreset({
+  id: 'leica-m-series',
+  number: '62',
+  name: '62. Leica M-Series Rangefinder',
+  category: 'Hardware & Tech',
+  era: '1954–present',
+  kicker: 'ISO 400 // f/2 // 1/125',
+  headline: 'Leica M-Series',
+  subline:
+    'Black chrome, engraved white numerals, a red dot and a shutter dial machined with knurled precision. Camera as instrument.',
+  motifs: ['Black Chrome', 'Engraved Numerals', 'Red Dot', 'Knurled Dial'],
+  editorial: {
+    kicker: 'ERNST LEITZ WETZLAR',
+    title: 'The Decisive Instrument',
+    excerpt:
+      'The M-series hides its technology in brass and black paint. Only the essentials reach the top plate: shutter, ISO, frame lines.',
+  },
+  fontsLabel: 'Inter + IBM Plex Mono',
+  rulesLabel: '1px chrome hairline // 6px card radius // engraved white legend',
+  display: "'Inter', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#0E0E0D',
+    surface: '#191917',
+    surfaceAlt: '#252523',
+    inset: '#050505',
+    textPrimary: '#EDEAE2',
+    textSecondary: '#A39E91',
+    textInverse: '#0E0E0D',
+    accentPrimary: '#D62828',
+    accentSecondary: '#B8B3A7',
+    accentHighlight: '#F4F1E8',
+    border: '#4A4A45',
+  },
+  cardRadius: 6,
+  controlRadius: 4,
+  borderWidth: 1,
+  shadow: '0 1px 0 rgba(255,255,255,0.06)',
+  weight: '600',
+  tracking: '0.04em',
+  texture: { kind: 'paper', opacity: 0.1, color: '#B8B3A7', scale: '6px' },
+  image: {
+    cssFilter: 'grayscale(0.35) contrast(1.12) brightness(0.95)',
+    mixBlendMode: 'normal',
+    overlay: 'paper',
+    overlayOpacity: 0.1,
+    overlays: true,
+  },
+  ornament: ornamentById('shutter-dial'),
+  vibe: 'Leica M-series rangefinder: black chrome body, engraved white legend, knurled shutter dial and a restrained red dot.',
+});

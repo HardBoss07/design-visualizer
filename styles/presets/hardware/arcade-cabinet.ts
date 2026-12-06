@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const arcadeCabinet = defineKitPreset({
+  id: 'arcade-cabinet',
+  number: '63',
+  name: '63. 1980s Arcade Cabinet',
+  category: 'Hardware & Tech',
+  era: '1979–1989',
+  kicker: 'INSERT COIN // CREDIT 01',
+  headline: 'Arcade Cabinet',
+  subline:
+    'Black vinyl bezel, neon marquee colour, a glowing coin slot and pixel typography that screams across a dark arcade floor.',
+  motifs: ['Black Vinyl Bezel', 'Marquee Neon', 'Coin Slot Chrome', 'Pixel Type'],
+  editorial: {
+    kicker: 'COIN-OP HARDWARE',
+    title: 'One More Credit',
+    excerpt:
+      'The cabinet was a stage: a lit marquee, a control panel worn smooth, and a coin mech that made every continue feel expensive.',
+  },
+  fontsLabel: 'Press Start 2P + VT323',
+  rulesLabel: '3px chrome edge // 4px card radius // neon marquee glow',
+  display: "'Press Start 2P', monospace",
+  body: "'VT323', monospace",
+  mono: "'VT323', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#07060B',
+    surface: '#12101B',
+    surfaceAlt: '#1E1930',
+    inset: '#030205',
+    textPrimary: '#FFF3C4',
+    textSecondary: '#B9A7D8',
+    textInverse: '#07060B',
+    accentPrimary: '#FF2A6D',
+    accentSecondary: '#05D9E8',
+    accentHighlight: '#F9F871',
+    border: '#E8C547',
+  },
+  cardRadius: 4,
+  controlRadius: 3,
+  borderWidth: 3,
+  shadow: '0 0 18px rgba(255,42,109,0.28)',
+  weight: '700',
+  tracking: '0.04em',
+  transform: 'uppercase',
+  texture: { kind: 'scanlines', opacity: 0.2, color: '#3A2A55', scale: '4px' },
+  image: {
+    cssFilter: 'saturate(1.6) contrast(1.15)',
+    mixBlendMode: 'screen',
+    overlay: 'halftone',
+    overlayOpacity: 0.2,
+    overlays: true,
+  },
+  ornament: ornamentById('coin-op-badge'),
+  vibe: '1980s arcade cabinet bezel: black vinyl, neon marquee magenta and cyan, chrome coin slot and chunky pixel type.',
+});

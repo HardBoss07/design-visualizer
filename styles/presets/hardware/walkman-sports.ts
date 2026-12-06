@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const walkmanSports = defineKitPreset({
+  id: 'walkman-sports',
+  number: '60',
+  name: '60. Sony Walkman Sports WM-F5',
+  category: 'Hardware & Tech',
+  era: '1984',
+  kicker: 'AUTO REVERSE // MEGA BASS ON',
+  headline: 'Walkman Sports',
+  subline:
+    'Sony safety yellow with charcoal rubberised bumpers, oversized transport keys and a diagonal MEGA BASS decal built for motion.',
+  motifs: ['Safety Yellow #FFD200', 'Charcoal Rubber', 'Transport Keys', 'MEGA BASS Stripe'],
+  editorial: {
+    kicker: 'SONY SPORTS SERIES',
+    title: 'Music That Survives Motion',
+    excerpt:
+      'The yellow shell is the interface. Shock-proof corners and a black rubber bumper frame every action, so the product reads from across a track.',
+  },
+  fontsLabel: 'Oswald + IBM Plex Mono',
+  rulesLabel: '3px charcoal rubber // 10px card radius // safety yellow shell',
+  display: "'Oswald', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#FFD200',
+    surface: '#FFD200',
+    surfaceAlt: '#FFE04D',
+    inset: '#1F2022',
+    textPrimary: '#1A1A1A',
+    textSecondary: '#494300',
+    textInverse: '#FFD200',
+    accentPrimary: '#1F2022',
+    accentSecondary: '#E8502A',
+    accentHighlight: '#FFFFFF',
+    border: '#1F2022',
+  },
+  cardRadius: 10,
+  controlRadius: 6,
+  borderWidth: 3,
+  shadow: '0 4px 0 #1F2022',
+  weight: '800',
+  tracking: '0.01em',
+  transform: 'uppercase',
+  texture: { kind: 'diagonal', opacity: 0.12, color: '#C9A600', scale: '14px' },
+  image: {
+    cssFilter: 'saturate(1.35) contrast(1.08)',
+    mixBlendMode: 'normal',
+    overlay: 'diagonal',
+    overlayOpacity: 0.18,
+    overlays: true,
+  },
+  ornament: ornamentById('sport-stripe'),
+  vibe: 'Sony Walkman Sports WM-F5: authentic safety-yellow shell, charcoal rubberised bumpers, hard transport keys and a diagonal MEGA BASS decal. Cards stay at 10px so the shell reads as a rounded brick, never a pill.',
+});

@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const nixieBakelite = defineKitPreset({
+  id: 'nixie-bakelite',
+  number: '61',
+  name: '61. Nixie Bakelite Clock',
+  category: 'Hardware & Tech',
+  era: '1955–1975',
+  kicker: 'HOURS // MINUTES // SECONDS',
+  headline: 'Nixie & Bakelite',
+  subline:
+    'A dark phenolic cabinet, brass bezels and warm orange gas-discharge numerals floating behind a fine anode mesh.',
+  motifs: ['Bakelite Phenolic', 'Nixie Orange', 'Brass Bezel', 'Anode Mesh'],
+  editorial: {
+    kicker: 'COLD CATHODE DISPLAY',
+    title: 'Numbers That Glow',
+    excerpt:
+      'Before LEDs, digits were glass envelopes filled with neon. The glow was uneven, warm and unmistakably analogue.',
+  },
+  fontsLabel: 'DM Mono + Cormorant Garamond',
+  rulesLabel: '2px brass hairline // 8px card radius // amber discharge glow',
+  display: "'Cormorant Garamond', serif",
+  body: "'Inter', sans-serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#15100C',
+    surface: '#211811',
+    surfaceAlt: '#2E2218',
+    inset: '#0B0806',
+    textPrimary: '#F3D6A0',
+    textSecondary: '#B08A5A',
+    textInverse: '#15100C',
+    accentPrimary: '#FF8A1E',
+    accentSecondary: '#C9A227',
+    accentHighlight: '#FFD9A0',
+    border: '#5A4127',
+  },
+  cardRadius: 8,
+  controlRadius: 4,
+  borderWidth: 2,
+  shadow: 'inset 0 0 30px rgba(255,138,30,0.12)',
+  weight: '600',
+  tracking: '0.04em',
+  texture: { kind: 'radial', opacity: 0.22, color: '#FF8A1E', scale: '220px' },
+  image: {
+    cssFilter: 'sepia(0.35) saturate(1.2) contrast(1.1)',
+    mixBlendMode: 'screen',
+    overlay: 'radial',
+    overlayOpacity: 0.2,
+    overlays: true,
+  },
+  ornament: ornamentById('nixie-mesh'),
+  vibe: 'Nixie tube and bakelite clock: dark phenolic housing, brass bezel, amber discharged numerals and a faint anode grid.',
+});

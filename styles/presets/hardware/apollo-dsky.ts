@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const apolloDsky = defineKitPreset({
+  id: 'apollo-dsky',
+  number: '59',
+  name: '59. Apollo AGC DSKY',
+  category: 'Hardware & Tech',
+  era: '1969',
+  kicker: 'VERB 16 // NOUN 36 // ENTR',
+  headline: 'Apollo Guidance Computer',
+  subline:
+    'The DSKY: black anodised panel, electroluminescent green annunciators, seven-segment verbs and nouns, and switches that audibly commit.',
+  motifs: ['AGC Green Phosphor', 'Segmented Verbs', 'Anodised Panel', 'Annunciator Lamps'],
+  editorial: {
+    kicker: 'MIT INSTRUMENTATION LAB',
+    title: 'Verb, Noun, Enter',
+    excerpt:
+      'The DSKY reduced orbital mechanics to a two-digit verb and noun. Every lamp is a sentence, every switch a confirmation.',
+  },
+  fontsLabel: 'IBM Plex Mono + Space Mono',
+  rulesLabel: '2px panel edge // 4px card radius // green segment glow',
+  display: "'Space Mono', monospace",
+  body: "'IBM Plex Mono', monospace",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#080C07',
+    surface: '#111A0E',
+    surfaceAlt: '#1B2817',
+    inset: '#040704',
+    textPrimary: '#B7FF8A',
+    textSecondary: '#6E9B59',
+    textInverse: '#080C07',
+    accentPrimary: '#9BFF6A',
+    accentSecondary: '#F2A900',
+    accentHighlight: '#D7FFB0',
+    border: '#35502C',
+  },
+  cardRadius: 4,
+  controlRadius: 3,
+  borderWidth: 2,
+  shadow: 'inset 0 0 24px rgba(155,255,106,0.08)',
+  weight: '700',
+  tracking: '0.06em',
+  transform: 'uppercase',
+  texture: { kind: 'scanlines', opacity: 0.18, color: '#35502C', scale: '4px' },
+  image: {
+    cssFilter: 'saturate(0.5) contrast(1.2) hue-rotate(18deg)',
+    mixBlendMode: 'screen',
+    overlay: 'scanlines',
+    overlayOpacity: 0.24,
+    overlays: true,
+  },
+  ornament: ornamentById('dsky-annunciator'),
+  vibe: 'Apollo AGC DSKY guidance computer: black panel, green segmented readouts, amber caution lamp and deliberate switch travel.',
+});

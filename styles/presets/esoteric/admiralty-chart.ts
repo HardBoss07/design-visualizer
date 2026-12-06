@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const admiraltyChart = defineKitPreset({
+  id: 'admiralty-chart',
+  number: '94',
+  name: '94. Admiralty Nautical Chart',
+  category: 'Esoteric & Fringe',
+  era: '1795–present',
+  kicker: 'ADMIRALTY // CHART 2450',
+  headline: 'Admiralty Chart',
+  subline:
+    'Bathymetric contour lines, compass roses, sounding figures and a pale sea-green paper ground. Navigation printed as precision.',
+  motifs: ['Chart Sea Green', 'Bathymetric Contour', 'Compass Rose', 'Sounding Type'],
+  editorial: {
+    kicker: 'HYDROGRAPHIC OFFICE',
+    title: 'The Sea as a Diagram',
+    excerpt:
+      'A nautical chart translates depth into contour lines and hazards into symbols. It is a working document that must be legible in weather.',
+  },
+  fontsLabel: 'Libre Baskerville + DM Mono',
+  rulesLabel: '1px chart rule // 2px card radius // bathymetric contour',
+  display: "'Libre Baskerville', serif",
+  body: "'Inter', sans-serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#DCE6DE',
+    surface: '#EEF3EA',
+    surfaceAlt: '#C9D8CC',
+    inset: '#1C3A34',
+    textPrimary: '#1C3A34',
+    textSecondary: '#4E6B62',
+    textInverse: '#EEF3EA',
+    accentPrimary: '#1C3A34',
+    accentSecondary: '#B23A2E',
+    accentHighlight: '#C9A227',
+    border: '#8FA89C',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 1,
+  shadow: 'none',
+  weight: '600',
+  tracking: '0.02em',
+  texture: { kind: 'crosshatch', opacity: 0.1, color: '#8FA89C', scale: '6px' },
+  image: {
+    cssFilter: 'sepia(0.12) saturate(0.8) contrast(1.05)',
+    mixBlendMode: 'multiply',
+    overlay: 'crosshatch',
+    overlayOpacity: 0.08,
+    overlays: true,
+  },
+  ornament: ornamentById('compass-rose'),
+  vibe: 'Admiralty nautical bathymetric chart: sea-green paper, contour soundings, compass rose and precise hydrographic symbols.',
+});

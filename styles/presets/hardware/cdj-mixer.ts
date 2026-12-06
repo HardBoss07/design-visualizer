@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const cdjMixer = defineKitPreset({
+  id: 'cdj-mixer',
+  number: '65',
+  name: '65. Pioneer CDJ / DJ Mixer',
+  category: 'Hardware & Tech',
+  era: '2001–present',
+  kicker: 'BPM 128.0 // MASTER OUT',
+  headline: 'Club CDJ Mixer',
+  subline:
+    'Black anodised club hardware, jog-wheel chrome, green and amber VU ladders and backlit rubber keys in a dark booth.',
+  motifs: ['Anodised Black', 'VU Ladder', 'Jog Wheel Chrome', 'Backlit Keys'],
+  editorial: {
+    kicker: 'CLUB STANDARD',
+    title: 'Built for the Booth',
+    excerpt:
+      'The CDJ is read at arm’s length in the dark. Every meter is high-contrast, every key has a light behind it, every knob has a detent.',
+  },
+  fontsLabel: 'Inter + Roboto Mono',
+  rulesLabel: '2px anodised edge // 6px card radius // VU green to red',
+  display: "'Inter', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'Roboto Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#08090A',
+    surface: '#141618',
+    surfaceAlt: '#1F2225',
+    inset: '#030404',
+    textPrimary: '#E8ECEE',
+    textSecondary: '#8A9297',
+    textInverse: '#08090A',
+    accentPrimary: '#3DDC84',
+    accentSecondary: '#F2C14E',
+    accentHighlight: '#FF4D4D',
+    border: '#3A3D40',
+  },
+  cardRadius: 6,
+  controlRadius: 4,
+  borderWidth: 2,
+  shadow: '0 3px 0 #030404',
+  weight: '700',
+  tracking: '0.02em',
+  texture: { kind: 'grid', opacity: 0.14, color: '#2A2D30', scale: '20px' },
+  image: {
+    cssFilter: 'saturate(1.15) contrast(1.12) brightness(0.92)',
+    mixBlendMode: 'screen',
+    overlay: 'scanlines',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('vu-meter'),
+  vibe: 'Pioneer club CDJ / DJ mixer: black anodised panel, chrome jog wheel, green-to-red VU ladders and backlit rubber controls.',
+});

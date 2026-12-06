@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const galleryPlacard = defineKitPreset({
+  id: 'gallery-placard',
+  number: '98',
+  name: '98. White-Cube Museum Placard',
+  category: 'Esoteric & Fringe',
+  era: '1970–present',
+  kicker: 'ROOM 04 // CAT. 118',
+  headline: 'Gallery Placard',
+  subline:
+    'Gallery white, graphite text, a hairline accession rule and a small catalogue plate. Institutional restraint as an aesthetic.',
+  motifs: ['Gallery White', 'Graphite Text', 'Accession Rule', 'Catalogue Plate'],
+  editorial: {
+    kicker: 'MUSEUM OF MODERN ART',
+    title: 'The Wall Explains the Work',
+    excerpt:
+      'The placard is deliberately quiet: artist, title, date, medium. Its neutrality is what lets the object speak.',
+  },
+  fontsLabel: 'Helvetica Neue + IBM Plex Mono',
+  rulesLabel: '1px accession rule // 2px card radius // gallery white',
+  display: "'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Helvetica Neue', Helvetica, sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F4F4F1',
+    surface: '#FBFBF9',
+    surfaceAlt: '#E8E8E3',
+    inset: '#1C1C1A',
+    textPrimary: '#1C1C1A',
+    textSecondary: '#6B6B66',
+    textInverse: '#FBFBF9',
+    accentPrimary: '#8A877E',
+    accentSecondary: '#B23A2E',
+    accentHighlight: '#C9A227',
+    border: '#D2D2CC',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 1,
+  shadow: 'none',
+  weight: '500',
+  tracking: '0.02em',
+  texture: { kind: 'none', opacity: 0, color: '#D2D2CC', scale: '0' },
+  image: {
+    cssFilter: 'saturate(0.75) contrast(1.02)',
+    mixBlendMode: 'normal',
+    overlay: 'paper',
+    overlayOpacity: 0.05,
+    overlays: true,
+  },
+  ornament: ornamentById('catalog-plate'),
+  vibe: 'White-cube museum exhibition label: gallery white, graphite Helvetica, hairline accession rules and quiet institutional restraint.',
+});

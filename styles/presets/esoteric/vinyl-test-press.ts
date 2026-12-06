@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const vinylTestPress = defineKitPreset({
+  id: 'vinyl-test-press',
+  number: '100',
+  name: '100. White-Label Vinyl Test Pressing',
+  category: 'Esoteric & Fringe',
+  era: '1950–present',
+  kicker: 'TEST PRESS // TP-004',
+  headline: 'Vinyl Test Press',
+  subline:
+    'A white-label test pressing with fine groove rings, a handwritten catalogue mark and a blank paper sleeve. The record before the artwork.',
+  motifs: ['White Label', 'Groove Ring', 'Handwritten Mark', 'Paper Sleeve'],
+  editorial: {
+    kicker: 'ACETATE / TEST PRESSING',
+    title: 'The Record Before the Cover',
+    excerpt:
+      'Test pressings exist to check the lacquer, not to sell. White labels and pencil marks make them more honest than the finished sleeve.',
+  },
+  fontsLabel: 'DM Mono + Inter',
+  rulesLabel: '1px sleeve edge // 4px card radius // concentric groove rings',
+  display: "'Inter', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#E4E0D6',
+    surface: '#F4F1E8',
+    surfaceAlt: '#D2CDC0',
+    inset: '#1B1B1B',
+    textPrimary: '#1B1B1B',
+    textSecondary: '#5A564C',
+    textInverse: '#F4F1E8',
+    accentPrimary: '#B23A2E',
+    accentSecondary: '#1D4E89',
+    accentHighlight: '#C9A227',
+    border: '#B9B3A5',
+  },
+  cardRadius: 4,
+  controlRadius: 3,
+  borderWidth: 1,
+  shadow: '0 1px 0 rgba(27,27,27,0.1)',
+  weight: '500',
+  tracking: '0.03em',
+  texture: { kind: 'paper', opacity: 0.16, color: '#B9B3A5', scale: '5px' },
+  image: {
+    cssFilter: 'grayscale(0.5) contrast(1.08)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('groove-rings'),
+  vibe: 'White-label vinyl test pressing: fine concentric grooves, handwriting on a blank label, paper sleeve and no artwork.',
+});

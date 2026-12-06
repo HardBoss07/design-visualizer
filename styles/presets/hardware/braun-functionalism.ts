@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const braunFunctionalism = defineKitPreset({
+  id: 'braun-functionalism',
+  number: '57',
+  name: '57. Braun Functionalism',
+  category: 'Hardware & Tech',
+  era: '1955–1995',
+  kicker: 'LESS, BUT BETTER // DIAL 02',
+  headline: 'Braun Functionalism',
+  subline:
+    'Dieter Rams appliance restraint: warm grey enamel, a single orange signal and radii precise enough to feel machined.',
+  motifs: ['Warm Grey Enamel', 'Orange Signal', 'Circular Dials', 'Speaker Perforation'],
+  editorial: {
+    kicker: 'DIETER RAMS ARCHIVE',
+    title: 'Less, But Better',
+    excerpt:
+      'Every control earns its place. The geometry is calm, the contrast is humane, and the lone orange accent carries all state.',
+  },
+  fontsLabel: 'Inter + IBM Plex Mono',
+  rulesLabel: '1px warm grey rule // 8px card radius // one orange signal',
+  display: "'Inter', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F1EFE9',
+    surface: '#FAF9F5',
+    surfaceAlt: '#E4E1D8',
+    inset: '#23211D',
+    textPrimary: '#23211D',
+    textSecondary: '#5C584F',
+    textInverse: '#FAF9F5',
+    accentPrimary: '#F05A28',
+    accentSecondary: '#8C877C',
+    accentHighlight: '#F2A900',
+    border: '#B8B3A7',
+  },
+  cardRadius: 8,
+  controlRadius: 4,
+  borderWidth: 1,
+  shadow: '0 1px 0 rgba(35,33,29,0.10)',
+  weight: '700',
+  tracking: '-0.01em',
+  texture: { kind: 'grid', opacity: 0.12, color: '#D8D4CA', scale: '32px' },
+  image: {
+    cssFilter: 'saturate(0.82) contrast(1.05)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('speaker-grille'),
+  vibe: 'Braun / Dieter Rams functionalism: quiet warm-grey surfaces, honest controls, restrained type and one orange indicator that never shouts.',
+});

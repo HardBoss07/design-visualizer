@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const illuminatedRubric = defineKitPreset({
+  id: 'illuminated-rubric',
+  number: '96',
+  name: '96. Medieval Illuminated Rubrication',
+  category: 'Esoteric & Fringe',
+  era: '1100–1450',
+  kicker: 'INCIPIT // FOLIO 12R',
+  headline: 'Illuminated Rubric',
+  subline:
+    'Vellum cream, vermilion rubrics, gold leaf and a foliate drop cap. The page as a sacred, hand-built object.',
+  motifs: ['Vellum Cream', 'Vermilion Rubric', 'Gold Leaf', 'Foliate Initial'],
+  editorial: {
+    kicker: 'SCRIPTORIUM',
+    title: 'The Page as Reliquary',
+    excerpt:
+      'Rubrication organized the manuscript: red marked the start, gold marked the divine, and the drop cap told the eye where to begin.',
+  },
+  fontsLabel: 'EB Garamond + Cormorant Unicase',
+  rulesLabel: '2px rubric rule // 2px card radius // gold-leaf initial',
+  display: "'Cormorant Unicase', serif",
+  body: "'EB Garamond', serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#EFE4C8',
+    surface: '#F7EED7',
+    surfaceAlt: '#E2D2AC',
+    inset: '#3B2A1A',
+    textPrimary: '#3B2A1A',
+    textSecondary: '#6B5236',
+    textInverse: '#F7EED7',
+    accentPrimary: '#B23A2E',
+    accentSecondary: '#C9A227',
+    accentHighlight: '#1D4E89',
+    border: '#A88D5C',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 2,
+  shadow: '0 1px 0 rgba(59,42,26,0.16)',
+  weight: '600',
+  tracking: '0.03em',
+  texture: { kind: 'paper', opacity: 0.24, color: '#A88D5C', scale: '4px' },
+  image: {
+    cssFilter: 'sepia(0.28) saturate(1.05) contrast(1.02)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.2,
+    overlays: true,
+  },
+  ornament: ornamentById('rubric-dropcap'),
+  vibe: 'Medieval illuminated rubrication: vellum cream, vermilion rubrics, gold leaf, foliate drop caps and a sacred sense of page.',
+});

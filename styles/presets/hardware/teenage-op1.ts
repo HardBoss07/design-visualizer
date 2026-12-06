@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const teenageOp1 = defineKitPreset({
+  id: 'teenage-op1',
+  number: '58',
+  name: '58. Teenage Engineering OP-1',
+  category: 'Hardware & Tech',
+  era: '2010–present',
+  kicker: 'PORTABLE SYNTHESIZER // OP-1',
+  headline: 'Teenage Engineering',
+  subline:
+    'An off-white aluminium slab with candy-coloured encoder caps, crisp pictograms and a toy-like confidence in its own hardware.',
+  motifs: ['Anodised Aluminium', 'Encoder Caps', 'Pictogram Keys', 'OP-1 Orange'],
+  editorial: {
+    kicker: 'TE LAB // FIELD SYSTEM',
+    title: 'Playable Geometry',
+    excerpt:
+      'The OP-1 treats every key as a small object. Colour is applied in dots and rings, never as a wash, so the instrument reads at a glance.',
+  },
+  fontsLabel: 'Inter + JetBrains Mono',
+  rulesLabel: '1px hairline // 10px card radius // candy encoder accents',
+  display: "'Inter', sans-serif",
+  body: "'Inter', sans-serif",
+  mono: "'JetBrains Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#EDECE7',
+    surface: '#F7F6F1',
+    surfaceAlt: '#DEDDD6',
+    inset: '#1C1C1A',
+    textPrimary: '#1C1C1A',
+    textSecondary: '#5F5E58',
+    textInverse: '#F7F6F1',
+    accentPrimary: '#FF4B00',
+    accentSecondary: '#2A9D8F',
+    accentHighlight: '#F2C14E',
+    border: '#B9B7AE',
+  },
+  cardRadius: 10,
+  controlRadius: 6,
+  borderWidth: 1,
+  shadow: '0 2px 0 #C9C7BE',
+  weight: '700',
+  tracking: '0.01em',
+  texture: { kind: 'dots', opacity: 0.14, color: '#B9B7AE', scale: '16px' },
+  image: {
+    cssFilter: 'saturate(1.15) contrast(1.03)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.1,
+    overlays: true,
+  },
+  ornament: ornamentById('rotary-encoders'),
+  vibe: 'Teenage Engineering OP-1 hardware: cream aluminium, candy encoder accents, compact pictograms and playful precision.',
+});
