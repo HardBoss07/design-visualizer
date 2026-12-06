@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Geometric architecture study">
+  <!-- CC0 1.0 - public domain sample artwork -->
+  <rect width="1200" height="800" fill="#e7e0d2"/>
+  <rect x="90" y="120" width="330" height="560" fill="#c94f2e"/>
+  <rect x="420" y="240" width="290" height="440" fill="#e4b53c"/>
+  <circle cx="880" cy="300" r="180" fill="#1f3d5c"/>
+  <rect x="700" y="480" width="410" height="200" fill="#2f6b57"/>
+  <rect x="90" y="680" width="660" height="12" fill="#1c1a17"/>
+  <rect x="756" y="120" width="12" height="560" fill="#1c1a17"/>
+  <circle cx="880" cy="300" r="98" fill="#e7e0d2"/>
+  <path d="M90 120h1020v560H90z" fill="none" stroke="#1c1a17" stroke-width="10"/>
+  <path d="M420 240v440M700 480v200M90 520h330" stroke="#1c1a17" stroke-width="10"/>
+  <text x="110" y="180" font-family="monospace" font-size="28" fill="#1c1a17" letter-spacing="4">BAUHAUS / PLATE 04</text>
+</svg>

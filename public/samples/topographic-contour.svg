@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Topographic contour map">
+  <!-- CC0 1.0 - public domain sample artwork -->
+  <rect width="1200" height="800" fill="#e8e3d6"/>
+  <g fill="none" stroke="#8a6e4b" stroke-width="3">
+    <path d="M170 640c-30-120 40-260 150-300s210 6 240 96 6 210-96 268-264 56-294-64z"/>
+    <path d="M215 620c-22-96 32-210 124-244s174 8 198 78 2 170-80 216-220 46-242-50z"/>
+    <path d="M262 598c-16-74 26-162 98-188s138 8 156 62 0 134-64 170-174 34-190-44z"/>
+    <path d="M310 574c-10-52 20-114 72-132s102 6 114 44-2 96-48 122-128 18-138-34z"/>
+    <path d="M360 550c-4-30 14-68 46-78s64 4 72 26-2 58-32 74-82 10-86-22z"/>
+  </g>
+  <g fill="none" stroke="#6b8a6f" stroke-width="3">
+    <path d="M760 210c60-60 180-60 246 0s66 176 0 240-186 64-246 0-60-180 0-240z"/>
+    <path d="M800 252c44-44 132-44 180 0s48 128 0 176-136 48-180 0-44-132 0-176z"/>
+    <path d="M842 296c28-28 84-28 114 0s30 82 0 112-86 30-114 0-28-84 0-112z"/>
+  </g>
+  <g fill="none" stroke="#4b6b52" stroke-width="3">
+    <path d="M880 420c40-30 110-20 132 26s0 100-50 112-104-16-112-62 10-60 30-76z"/>
+  </g>
+  <g fill="#5a4a36" font-family="monospace">
+    <text x="80" y="90" font-size="26" letter-spacing="6">RELIEF SURVEY / SHEET 27</text>
+    <text x="80" y="740" font-size="20" letter-spacing="3">CONTOUR INTERVAL 40M - DATUM WGS84</text>
+  </g>
+</svg>
