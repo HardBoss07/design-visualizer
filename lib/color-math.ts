@@ -1,6 +1,14 @@
 import { converter, formatHex, formatHex8, parse, wcagContrast } from 'culori';
 import type { Oklch } from 'culori';
-import type { ColorAdjust, Polarity, ThemeColors, ThemeTokens } from '@/types/theme';
+import { COMPONENT_KEYS } from '@/types/theme';
+import type {
+  ColorAdjust,
+  Polarity,
+  ThemeColors,
+  ThemeGeometry,
+  ThemeTokens,
+  ToggleStateStyle,
+} from '@/types/theme';
 
 const toOklch = converter('oklch');
 
@@ -79,60 +87,253 @@ function setLightness(color: string, target: number): string {
   return mapOklch(color, (c) => ({ ...c, l: clamp(target, 0, 1) }));
 }
 
+function onWrongSide(color: string, target: Polarity): boolean {
+  const lightness = lightnessOf(color);
+  return target === 'dark' ? lightness >= 0.5 : lightness < 0.5;
+}
+
+function minContrast(color: string, backgrounds: readonly string[]): number {
+  return backgrounds.reduce(
+    (lowest, background) => Math.min(lowest, contrastRatio(color, background)),
+    Number.POSITIVE_INFINITY,
+  );
+}
+
+/** Pick the ink (keeping the preferred hue when possible) that reads on every layer. */
+function readableInk(preferred: string, backgrounds: readonly string[]): string {
+  const initial = minContrast(preferred, backgrounds);
+  if (initial >= 4.5) return preferred;
+  const candidates = [
+    preferred,
+    setLightness(preferred, 0.98),
+    setLightness(preferred, 0.06),
+    '#ffffff',
+    '#000000',
+  ];
+  let best = preferred;
+  let bestScore = initial;
+  for (const candidate of candidates) {
+    const score = minContrast(candidate, backgrounds);
+    if (score > bestScore) {
+      best = candidate;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+/** Nudge a background until it clears 4.5:1 against the chosen ink. */
+function readableBackground(background: string, ink: string): string {
+  if (contrastRatio(background, ink) >= 4.5) return background;
+  const lighten = lightnessOf(ink) < 0.5;
+  const start = lightnessOf(background);
+  for (let step = 1; step <= 100; step += 1) {
+    const ratio = step / 100;
+    const lightness = lighten ? start + (1 - start) * ratio : start * (1 - ratio);
+    const candidate = setLightness(background, clamp(lightness, 0, 1));
+    if (contrastRatio(candidate, ink) >= 4.5) return candidate;
+  }
+  return setLightness(background, lighten ? 1 : 0);
+}
+
+function surfaceFor(
+  original: string,
+  target: Polarity,
+  pageL: number,
+  offset: number,
+  flipped: boolean,
+): string {
+  if (!flipped && !onWrongSide(original, target)) return original;
+  const lightness = target === 'dark' ? pageL + offset : pageL - offset;
+  return setLightness(original, clamp(lightness, 0, 1));
+}
+
+function mappedStateColor(
+  value: string,
+  palette: ReadonlyMap<string, string>,
+  invertUnknown: boolean,
+): string {
+  const direct = palette.get(value.trim().toLowerCase());
+  if (direct) return direct;
+  if (!invertUnknown) return value;
+  const parsed = parse(value);
+  if (!parsed) return value;
+  const lightness = lightnessOf(value);
+  return mapOklch(value, (color) => ({ ...color, l: clamp(1 - lightness, 0.04, 0.96) }));
+}
+
+function invertState(
+  state: ToggleStateStyle,
+  palette: ReadonlyMap<string, string>,
+  invertUnknown: boolean,
+): ToggleStateStyle {
+  const bg = mappedStateColor(state.bg, palette, invertUnknown);
+  const text = mappedStateColor(state.text, palette, invertUnknown);
+  return {
+    bg,
+    text: ensureReadableForeground(bg, text, '#ffffff', '#0a0a0a'),
+    border: mappedStateColor(state.border, palette, invertUnknown),
+    indicator: mappedStateColor(state.indicator, palette, invertUnknown),
+  };
+}
+
+/**
+ * Invert every component state colour as well. Preset states are baked from the
+ * authored palette, so leaving them untouched is what produced light beige
+ * cards under inverted dark page tokens.
+ */
+function invertGeometry(
+  geometry: ThemeGeometry,
+  palette: ReadonlyMap<string, string>,
+  invertUnknown: boolean,
+): ThemeGeometry {
+  const next = {} as ThemeGeometry;
+  for (const key of COMPONENT_KEYS) {
+    const component = geometry[key];
+    const { states } = component;
+    next[key] = {
+      ...component,
+      states: {
+        defaultState: invertState(states.defaultState, palette, invertUnknown),
+        hover: {
+          ...states.hover,
+          bg: mappedStateColor(states.hover.bg, palette, invertUnknown),
+          text: ensureReadableForeground(
+            mappedStateColor(states.hover.bg, palette, invertUnknown),
+            mappedStateColor(states.hover.text, palette, invertUnknown),
+            '#ffffff',
+            '#0a0a0a',
+          ),
+          border: mappedStateColor(states.hover.border, palette, invertUnknown),
+        },
+        active: {
+          ...states.active,
+          bg: mappedStateColor(states.active.bg, palette, invertUnknown),
+          text: ensureReadableForeground(
+            mappedStateColor(states.active.bg, palette, invertUnknown),
+            mappedStateColor(states.active.text, palette, invertUnknown),
+            '#ffffff',
+            '#0a0a0a',
+          ),
+          border: mappedStateColor(states.active.border, palette, invertUnknown),
+        },
+        focusRing: {
+          ...states.focusRing,
+          color: mappedStateColor(states.focusRing.color, palette, invertUnknown),
+        },
+        onState: invertState(states.onState, palette, invertUnknown),
+        offState: invertState(states.offState, palette, invertUnknown),
+      },
+    };
+  }
+  return next;
+}
+
 /**
  * Perceptual light/dark polarity inversion in OKLCH space.
- * Hues and chroma are preserved; lightness is re-seated per semantic role so
- * surfaces keep their hierarchy instead of naive channel inversion.
+ *
+ * Hues and chroma are preserved; every surface layer (page, card, alt, inset)
+ * and every baked component state colour is re-seated so a light card can never
+ * survive into a dark palette. Text layers then get a WCAG AA guardrail against
+ * both `bg-page` and `bg-surface`.
  */
 export function invertPolarity(tokens: ThemeTokens, target: Polarity): ThemeTokens {
   const pageLightness = lightnessOf(tokens.colors.page);
   const currentlyDark = pageLightness < 0.5;
-  if ((target === 'dark') === currentlyDark) return tokens;
+  const flipped = (target === 'dark') !== currentlyDark;
 
-  const pageL =
-    target === 'dark' ? clamp(1 - pageLightness, 0.05, 0.12) : clamp(1 - pageLightness, 0.9, 0.97);
+  const pageL = flipped
+    ? target === 'dark'
+      ? clamp(1 - pageLightness, 0.05, 0.12)
+      : clamp(1 - pageLightness, 0.9, 0.97)
+    : target === 'dark'
+      ? clamp(pageLightness, 0.05, 0.12)
+      : clamp(pageLightness, 0.9, 0.97);
 
-  const colors: ThemeColors = {
+  const invertedPage = setLightness(tokens.colors.page, pageL);
+  const initialColors: ThemeColors = {
     ...tokens.colors,
-    page: setLightness(tokens.colors.page, pageL),
-    surface: setLightness(tokens.colors.surface, target === 'dark' ? pageL + 0.06 : pageL - 0.05),
-    surfaceAlt: setLightness(
-      tokens.colors.surfaceAlt,
-      target === 'dark' ? pageL + 0.11 : pageL - 0.1,
-    ),
-    inset: setLightness(
-      tokens.colors.inset,
-      target === 'dark' ? Math.max(0.02, pageL - 0.04) : 0.14,
-    ),
-    textPrimary: setLightness(tokens.colors.textPrimary, target === 'dark' ? 0.95 : 0.13),
-    textSecondary: setLightness(tokens.colors.textSecondary, target === 'dark' ? 0.72 : 0.4),
-    textInverse: setLightness(tokens.colors.textInverse, target === 'dark' ? 0.08 : 0.96),
-    border: setLightness(tokens.colors.border, target === 'dark' ? 0.36 : 0.24),
-    accentPrimary: setLightness(
-      tokens.colors.accentPrimary,
-      target === 'dark'
-        ? clamp(Math.max(lightnessOf(tokens.colors.accentPrimary), 0.68), 0.62, 0.9)
-        : clamp(Math.min(lightnessOf(tokens.colors.accentPrimary), 0.5), 0.28, 0.55),
-    ),
-    accentSecondary: setLightness(
-      tokens.colors.accentSecondary,
-      target === 'dark'
-        ? clamp(Math.max(lightnessOf(tokens.colors.accentSecondary), 0.62), 0.55, 0.86)
-        : clamp(Math.min(lightnessOf(tokens.colors.accentSecondary), 0.48), 0.24, 0.55),
-    ),
-    accentHighlight: setLightness(
-      tokens.colors.accentHighlight,
-      target === 'dark'
-        ? clamp(Math.max(lightnessOf(tokens.colors.accentHighlight), 0.7), 0.6, 0.92)
-        : clamp(Math.min(lightnessOf(tokens.colors.accentHighlight), 0.52), 0.28, 0.6),
-    ),
-    success: setLightness(tokens.colors.success, target === 'dark' ? 0.72 : 0.42),
-    warning: setLightness(tokens.colors.warning, target === 'dark' ? 0.78 : 0.5),
-    danger: setLightness(tokens.colors.danger, target === 'dark' ? 0.7 : 0.44),
+    page: invertedPage,
+    surface: surfaceFor(tokens.colors.surface, target, pageL, 0.06, flipped),
+    surfaceAlt: surfaceFor(tokens.colors.surfaceAlt, target, pageL, 0.11, flipped),
+    inset: flipped
+      ? setLightness(tokens.colors.inset, target === 'dark' ? Math.max(0.02, pageL - 0.04) : 0.14)
+      : tokens.colors.inset,
+    textPrimary: flipped
+      ? setLightness(tokens.colors.textPrimary, target === 'dark' ? 0.95 : 0.13)
+      : tokens.colors.textPrimary,
+    textSecondary: flipped
+      ? setLightness(tokens.colors.textSecondary, target === 'dark' ? 0.72 : 0.4)
+      : tokens.colors.textSecondary,
+    textInverse: flipped
+      ? setLightness(tokens.colors.textInverse, target === 'dark' ? 0.08 : 0.96)
+      : tokens.colors.textInverse,
+    border: flipped
+      ? setLightness(tokens.colors.border, target === 'dark' ? 0.36 : 0.24)
+      : tokens.colors.border,
+    accentPrimary: flipped
+      ? setLightness(
+          tokens.colors.accentPrimary,
+          target === 'dark'
+            ? clamp(Math.max(lightnessOf(tokens.colors.accentPrimary), 0.68), 0.62, 0.9)
+            : clamp(Math.min(lightnessOf(tokens.colors.accentPrimary), 0.5), 0.28, 0.55),
+        )
+      : tokens.colors.accentPrimary,
+    accentSecondary: flipped
+      ? setLightness(
+          tokens.colors.accentSecondary,
+          target === 'dark'
+            ? clamp(Math.max(lightnessOf(tokens.colors.accentSecondary), 0.62), 0.55, 0.86)
+            : clamp(Math.min(lightnessOf(tokens.colors.accentSecondary), 0.48), 0.24, 0.55),
+        )
+      : tokens.colors.accentSecondary,
+    accentHighlight: flipped
+      ? setLightness(
+          tokens.colors.accentHighlight,
+          target === 'dark'
+            ? clamp(Math.max(lightnessOf(tokens.colors.accentHighlight), 0.7), 0.6, 0.92)
+            : clamp(Math.min(lightnessOf(tokens.colors.accentHighlight), 0.52), 0.28, 0.6),
+        )
+      : tokens.colors.accentHighlight,
+    success: flipped
+      ? setLightness(tokens.colors.success, target === 'dark' ? 0.72 : 0.42)
+      : tokens.colors.success,
+    warning: flipped
+      ? setLightness(tokens.colors.warning, target === 'dark' ? 0.78 : 0.5)
+      : tokens.colors.warning,
+    danger: flipped
+      ? setLightness(tokens.colors.danger, target === 'dark' ? 0.7 : 0.44)
+      : tokens.colors.danger,
   };
 
-  // Keep role hierarchy stable regardless of source polarity.
-  return { ...tokens, colors };
+  // WCAG guardrail: primary ink must clear AA on both page and card surfaces.
+  const backgrounds = [initialColors.page, initialColors.surface];
+  const ink = readableInk(initialColors.textPrimary, backgrounds);
+  const page = readableBackground(initialColors.page, ink);
+  const surface = readableBackground(initialColors.surface, ink);
+  const colors: ThemeColors = { ...initialColors, page, surface, textPrimary: ink };
+
+  const palette = new Map<string, string>();
+  const originals = tokens.colors as unknown as Record<string, string>;
+  const resolved = colors as unknown as Record<string, string>;
+  for (const key of Object.keys(originals)) {
+    const from = originals[key]?.trim().toLowerCase();
+    if (from && !palette.has(from)) palette.set(from, resolved[key]);
+  }
+
+  const texture = tokens.texture.color
+    ? {
+        ...tokens.texture,
+        color: mappedStateColor(tokens.texture.color, palette, flipped),
+      }
+    : tokens.texture;
+
+  return {
+    ...tokens,
+    colors,
+    geometry: invertGeometry(tokens.geometry, palette, flipped),
+    texture,
+  };
 }
 
 /** Apply hue rotation, chroma scaling and ink-vs-page contrast tuning. */
