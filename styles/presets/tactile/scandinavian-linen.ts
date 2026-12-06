@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const scandinavianLinen = defineKitPreset({
+  id: 'scandinavian-linen',
+  number: '89',
+  name: '89. Scandinavian Birch & Linen',
+  category: 'Tactile & Material',
+  era: '1950–present',
+  kicker: 'HEM // LJUS & LIN',
+  headline: 'Scandinavian Linen',
+  subline:
+    'Unbleached linen, pale birch, wool grey and muted sage. Quiet domestic modernism with visible weave and generous light.',
+  motifs: ['Unbleached Linen', 'Pale Birch', 'Wool Grey', 'Running Stitch'],
+  editorial: {
+    kicker: 'NORDIC EVERYDAY',
+    title: 'Warm Minimalism',
+    excerpt:
+      'Scandinavian material design is not cold: it is linen and birch and wool, softened by daylight and made to be used daily.',
+  },
+  fontsLabel: 'DM Sans + IBM Plex Mono',
+  rulesLabel: '1px linen edge // 12px card radius // running stitch',
+  display: "'DM Sans', sans-serif",
+  body: "'DM Sans', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#EFEAE0',
+    surface: '#F8F4EC',
+    surfaceAlt: '#E2DACB',
+    inset: '#4A4A44',
+    textPrimary: '#33322D',
+    textSecondary: '#6F6C63',
+    textInverse: '#F8F4EC',
+    accentPrimary: '#8A7A62',
+    accentSecondary: '#7E8F7C',
+    accentHighlight: '#C9A227',
+    border: '#C4BAAB',
+  },
+  cardRadius: 12,
+  controlRadius: 8,
+  borderWidth: 1,
+  shadow: '0 1px 0 rgba(51,50,45,0.08)',
+  weight: '500',
+  tracking: '0em',
+  texture: { kind: 'weave', opacity: 0.16, color: '#C4BAAB', scale: '6px' },
+  image: {
+    cssFilter: 'saturate(0.8) contrast(1.02) brightness(1.03)',
+    mixBlendMode: 'multiply',
+    overlay: 'weave',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('stitch-seam'),
+  vibe: 'Scandinavian birch and unbleached linen: warm pale surfaces, wool grey, muted sage and a visible woven stitch seam.',
+});

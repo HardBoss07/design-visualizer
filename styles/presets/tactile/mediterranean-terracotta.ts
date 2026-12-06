@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const mediterraneanTerracotta = defineKitPreset({
+  id: 'mediterranean-terracotta',
+  number: '88',
+  name: '88. Mediterranean Terracotta',
+  category: 'Tactile & Material',
+  era: 'timeless',
+  kicker: 'CASA // LIME & CLAY',
+  headline: 'Mediterranean Terracotta',
+  subline:
+    'Limewashed walls, terracotta clay, olive green and a shaded arch. Sun-baked material warmth with hand-built geometry.',
+  motifs: ['Terracotta Clay', 'Limewash Cream', 'Olive Green', 'Shaded Arch'],
+  editorial: {
+    kicker: 'MEDITERRANEAN COURTYARD',
+    title: 'Built by Hand',
+    excerpt:
+      'The palette comes from the courtyard: clay roofs, lime walls, olive leaves and the hard shadow of an arch at noon.',
+  },
+  fontsLabel: 'Cormorant Garamond + DM Mono',
+  rulesLabel: '1px clay edge // 16px card radius // limewash surface',
+  display: "'Cormorant Garamond', serif",
+  body: "'Inter', sans-serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#E8D9C0',
+    surface: '#F3E8D4',
+    surfaceAlt: '#D9C2A2',
+    inset: '#5C3A28',
+    textPrimary: '#4A2E1E',
+    textSecondary: '#7A5A42',
+    textInverse: '#F3E8D4',
+    accentPrimary: '#C96F4A',
+    accentSecondary: '#6B7F4E',
+    accentHighlight: '#E8B04A',
+    border: '#A98A66',
+  },
+  cardRadius: 16,
+  controlRadius: 10,
+  borderWidth: 1,
+  shadow: '0 2px 0 rgba(74,46,30,0.14)',
+  weight: '600',
+  tracking: '0.02em',
+  texture: { kind: 'paper', opacity: 0.2, color: '#A98A66', scale: '6px' },
+  image: {
+    cssFilter: 'sepia(0.22) saturate(1.05) contrast(1.02)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.14,
+    overlays: true,
+  },
+  ornament: ornamentById('arch-tile'),
+  vibe: 'Mediterranean terracotta and limewash: clay and cream surfaces, olive green, shaded arches and sun-baked hand-built texture.',
+});
