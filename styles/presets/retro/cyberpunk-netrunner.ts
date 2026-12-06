@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const cyberpunkNetrunner = defineKitPreset({
+  id: 'cyberpunk-netrunner',
+  number: '80',
+  name: '80. Cyberpunk Netrunner HUD',
+  category: 'Retro & Subculture',
+  era: '1984–present',
+  kicker: 'ICE // BREACH PROTOCOL',
+  headline: 'Cyberpunk Netrunner',
+  subline:
+    'Black glass, cyan wireframes, magenta alert states and hazardous yellow warning tape. A terminal built for intrusion.',
+  motifs: ['Cyan Wireframe', 'Magenta Alert', 'Hazard Yellow', 'Black Glass'],
+  editorial: {
+    kicker: 'NET // RUNNER INTERFACE',
+    title: 'Jack In',
+    excerpt:
+      'The netrunner HUD is all signal and threat: hex grids, scrolling code, and colour reserved for danger or access.',
+  },
+  fontsLabel: 'Share Tech Mono + Rajdhani',
+  rulesLabel: '1px cyan wire // 4px card radius // magenta alert state',
+  display: "'Rajdhani', sans-serif",
+  body: "'Share Tech Mono', monospace",
+  mono: "'Share Tech Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#05070A',
+    surface: '#0B1118',
+    surfaceAlt: '#12202B',
+    inset: '#020304',
+    textPrimary: '#D8F7FF',
+    textSecondary: '#6E9AAB',
+    textInverse: '#05070A',
+    accentPrimary: '#00F0FF',
+    accentSecondary: '#FF2A6D',
+    accentHighlight: '#F9F871',
+    border: '#1E4A5A',
+  },
+  cardRadius: 4,
+  controlRadius: 2,
+  borderWidth: 1,
+  shadow: '0 0 16px rgba(0,240,255,0.15)',
+  weight: '700',
+  tracking: '0.08em',
+  transform: 'uppercase',
+  texture: { kind: 'grid', opacity: 0.18, color: '#00F0FF', scale: '24px' },
+  image: {
+    cssFilter: 'saturate(1.4) contrast(1.2) hue-rotate(170deg)',
+    mixBlendMode: 'screen',
+    overlay: 'scanlines',
+    overlayOpacity: 0.2,
+    overlays: true,
+  },
+  ornament: ornamentById('breach-hex'),
+  vibe: 'Cyberpunk netrunner HUD: black glass, cyan wireframes, magenta alert accents, hazard yellow warnings and scanline grids.',
+});

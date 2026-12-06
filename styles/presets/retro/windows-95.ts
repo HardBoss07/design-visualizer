@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const windows95 = defineKitPreset({
+  id: 'windows-95',
+  number: '76',
+  name: '76. Windows 95 Classic',
+  category: 'Retro & Subculture',
+  era: '1995',
+  kicker: 'START // MY COMPUTER',
+  headline: 'Windows 95',
+  subline:
+    'Teal desktop, silver bevel chrome, navy title bars and MS Sans Serif at 8pt. The Win32 3D bevel made every button look pressable.',
+  motifs: ['Win95 Silver', 'Navy Title Bar', '3D Bevel', 'Teal Desktop'],
+  editorial: {
+    kicker: 'MICROSOFT WIN32',
+    title: 'Start Me Up',
+    excerpt:
+      'Windows 95 turned the PC into a consumer object. The bevel was a promise: this pixel is a button, and buttons go in and out.',
+  },
+  fontsLabel: 'Tahoma + Courier New',
+  rulesLabel: '2px Win32 bevel // 0px card radius // navy title bar',
+  display: "'Tahoma', 'Segoe UI', sans-serif",
+  body: "'Tahoma', 'Segoe UI', sans-serif",
+  mono: "'Courier New', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#008080',
+    surface: '#C0C0C0',
+    surfaceAlt: '#A8A8A8',
+    inset: '#FFFFFF',
+    textPrimary: '#000000',
+    textSecondary: '#404040',
+    textInverse: '#FFFFFF',
+    accentPrimary: '#000080',
+    accentSecondary: '#1084D0',
+    accentHighlight: '#FFFF00',
+    border: '#000000',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 2,
+  shadow: 'inset -2px -2px 0 #404040, inset 2px 2px 0 #FFFFFF',
+  weight: '700',
+  tracking: '0em',
+  texture: { kind: 'none', opacity: 0, color: '#000000', scale: '0' },
+  image: {
+    cssFilter: 'contrast(1.12) saturate(0.9)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.08,
+    overlays: true,
+  },
+  ornament: ornamentById('win95-titlebar'),
+  vibe: 'Windows 95 classic: teal desktop, silver 3D bevels, navy title bar and MS Sans Serif. Zero radius, hard bevel shadows.',
+});

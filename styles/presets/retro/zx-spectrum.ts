@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const zxSpectrum = defineKitPreset({
+  id: 'zx-spectrum',
+  number: '79',
+  name: '79. Sinclair ZX Spectrum 48K',
+  category: 'Retro & Subculture',
+  era: '1982',
+  kicker: 'ZX SPECTRUM // 48K',
+  headline: 'ZX Spectrum',
+  subline:
+    'Black rubber keys, a rainbow flash of colour and attribute-clash graphics. The most British computer ever built.',
+  motifs: ['Spectrum Rainbow', 'Rubber Key Black', 'Attribute Clash', 'Paper White'],
+  editorial: {
+    kicker: 'SINCLAIR RESEARCH',
+    title: 'Colour in Four Bars',
+    excerpt:
+      'The Spectrum’s rainbow stripe was a sticker on a black wedge. It became a national symbol of bedroom programming.',
+  },
+  fontsLabel: 'VT323 + Space Mono',
+  rulesLabel: '2px black case // 0px card radius // rainbow ribbon',
+  display: "'VT323', monospace",
+  body: "'VT323', monospace",
+  mono: "'Space Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#0B0B0B',
+    surface: '#161616',
+    surfaceAlt: '#232323',
+    inset: '#000000',
+    textPrimary: '#F2F2F2',
+    textSecondary: '#9A9A9A',
+    textInverse: '#0B0B0B',
+    accentPrimary: '#D62828',
+    accentSecondary: '#F2C14E',
+    accentHighlight: '#3DDC84',
+    border: '#4A4A4A',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 2,
+  shadow: '0 3px 0 #000000',
+  weight: '700',
+  tracking: '0.02em',
+  transform: 'uppercase',
+  texture: { kind: 'checker', opacity: 0.08, color: '#4A4A4A', scale: '8px' },
+  image: {
+    cssFilter: 'saturate(1.4) contrast(1.25)',
+    mixBlendMode: 'normal',
+    overlay: 'checker',
+    overlayOpacity: 0.12,
+    overlays: true,
+  },
+  ornament: ornamentById('spectrum-ribbon'),
+  vibe: 'Sinclair ZX Spectrum 48K: black rubber-key case, rainbow ribbon, attribute-clash colour and pixel type.',
+});

@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const nextstepCube = defineKitPreset({
+  id: 'nextstep-cube',
+  number: '77',
+  name: '77. NeXTSTEP Workstation 1990',
+  category: 'Retro & Subculture',
+  era: '1988–1996',
+  kicker: 'NEXTSTEP 2.0 // WORKSPACE',
+  headline: 'NeXTSTEP Cube',
+  subline:
+    'Magnesium black cube, grey beveled app tiles, a vertical dock and Display PostScript typography with severe monochrome discipline.',
+  motifs: ['Magnesium Black', 'NeXT Dock', 'Bevel Tile', 'Monochrome UI'],
+  editorial: {
+    kicker: 'NEXT COMPUTER INC.',
+    title: 'The Object-Oriented Cube',
+    excerpt:
+      'NeXTSTEP looked like no other workstation: precise greys, a vertical dock, and typography rendered with PostScript smoothness.',
+  },
+  fontsLabel: 'Helvetica + IBM Plex Mono',
+  rulesLabel: '2px bevel // 2px card radius // vertical dock',
+  display: "'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Helvetica Neue', Helvetica, sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#111214',
+    surface: '#1C1E21',
+    surfaceAlt: '#2A2D31',
+    inset: '#070809',
+    textPrimary: '#E6E7E8',
+    textSecondary: '#9A9DA1',
+    textInverse: '#111214',
+    accentPrimary: '#2A5DB0',
+    accentSecondary: '#6F7B8A',
+    accentHighlight: '#C8CDD2',
+    border: '#4A4F55',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 2,
+  shadow: 'inset -2px -2px 0 #070809, inset 2px 2px 0 #4A4F55',
+  weight: '700',
+  tracking: '0em',
+  texture: { kind: 'none', opacity: 0, color: '#4A4F55', scale: '0' },
+  image: {
+    cssFilter: 'grayscale(0.8) contrast(1.14)',
+    mixBlendMode: 'luminosity',
+    overlay: 'dots',
+    overlayOpacity: 0.08,
+    overlays: true,
+  },
+  ornament: ornamentById('next-dock'),
+  vibe: 'NeXTSTEP workstation 1990: magnesium black, beveled grey dock tiles, Display PostScript type and severe monochrome UI.',
+});

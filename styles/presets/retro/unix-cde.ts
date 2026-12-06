@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const unixCde = defineKitPreset({
+  id: 'unix-cde',
+  number: '82',
+  name: '82. Unix CDE / Motif Workstation',
+  category: 'Retro & Subculture',
+  era: '1993–2000',
+  kicker: 'CDE // MOTIF 2.1',
+  headline: 'Unix CDE',
+  subline:
+    'Grey Motif chrome, beveled front panels, a front-panel pager and a palette of sensible desktop colours. Serious workstation software.',
+  motifs: ['Motif Grey', 'Bevel Channel', 'Front Panel Pager', 'CDE Teal'],
+  editorial: {
+    kicker: 'COMMON DESKTOP ENVIRONMENT',
+    title: 'The Workstation Desktop',
+    excerpt:
+      'CDE was built for engineers, not consumers. Its grey bevels and pager buttons prioritized density, legibility and repeatable muscle memory.',
+  },
+  fontsLabel: 'Helvetica + Courier',
+  rulesLabel: '2px Motif bevel // 2px card radius // grey front panel',
+  display: "'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Helvetica Neue', Helvetica, sans-serif",
+  mono: "'Courier New', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#8A8F96',
+    surface: '#B8B8B8',
+    surfaceAlt: '#9A9A9A',
+    inset: '#E6E6E6',
+    textPrimary: '#1A1A1A',
+    textSecondary: '#3A3A3A',
+    textInverse: '#F2F2F2',
+    accentPrimary: '#2A5DB0',
+    accentSecondary: '#6F7B8A',
+    accentHighlight: '#C8A227',
+    border: '#4A4A4A',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 2,
+  shadow: 'inset -2px -2px 0 #6A6A6A, inset 2px 2px 0 #E6E6E6',
+  weight: '700',
+  tracking: '0em',
+  texture: { kind: 'none', opacity: 0, color: '#4A4A4A', scale: '0' },
+  image: {
+    cssFilter: 'grayscale(0.7) contrast(1.12)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.08,
+    overlays: true,
+  },
+  ornament: ornamentById('cde-pager'),
+  vibe: 'Unix CDE / Motif workstation: grey 3D bevels, front-panel pager buttons, dense desktop chrome and Helvetica labels.',
+});

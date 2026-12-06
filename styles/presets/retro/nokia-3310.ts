@@ -1,0 +1,56 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const nokia3310 = defineKitPreset({
+  id: 'nokia-3310',
+  number: '83',
+  name: '83. Nokia 3310 Monochrome',
+  category: 'Retro & Subculture',
+  era: '2000',
+  kicker: 'NOKIA // 3310',
+  headline: 'Nokia 3310',
+  subline:
+    'Grey-blue rubberised polycarbonate, an 84×48 monochrome LCD, chunky pixel icons and a battery that refused to die.',
+  motifs: ['LCD Green Grey', 'Rubber Blue', 'Pixel Icon', 'Signal Bars'],
+  editorial: {
+    kicker: 'NOKIA MOBILE PHONES',
+    title: 'Indestructible Pixels',
+    excerpt:
+      'The 3310 distilled mobile UI to a few lines of pixels. Its constraints produced one of the most legible interfaces ever made.',
+  },
+  fontsLabel: 'Nokia Sans + Silkscreen',
+  rulesLabel: '2px rubber edge // 10px card radius // LCD pixel grid',
+  display: "'Silkscreen', monospace",
+  body: "'Nokia Sans', 'Segoe UI', sans-serif",
+  mono: "'Silkscreen', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#B9C4CC',
+    surface: '#D9E1E4',
+    surfaceAlt: '#A7B3BC',
+    inset: '#C7D3B8',
+    textPrimary: '#20303A',
+    textSecondary: '#4E5D66',
+    textInverse: '#F2F6F7',
+    accentPrimary: '#2F5D7C',
+    accentSecondary: '#7C8B94',
+    accentHighlight: '#3DDC84',
+    border: '#5C6B74',
+  },
+  cardRadius: 10,
+  controlRadius: 8,
+  borderWidth: 2,
+  shadow: '0 3px 0 #7C8B94',
+  weight: '700',
+  tracking: '0.04em',
+  texture: { kind: 'dots', opacity: 0.12, color: '#5C6B74', scale: '4px' },
+  image: {
+    cssFilter: 'grayscale(0.55) contrast(1.1) brightness(1.02)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.14,
+    overlays: true,
+  },
+  ornament: ornamentById('nokia-bars'),
+  vibe: 'Nokia 3310 monochrome LCD: grey-blue rubber shell, green-grey screen, chunky pixel icons and signal bars.',
+});

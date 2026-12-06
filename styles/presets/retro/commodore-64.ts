@@ -1,0 +1,57 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const commodore64 = defineKitPreset({
+  id: 'commodore-64',
+  number: '78',
+  name: '78. Commodore 64 BASIC V2',
+  category: 'Retro & Subculture',
+  era: '1982',
+  kicker: 'COMMODORE 64 // BASIC V2',
+  headline: 'Commodore 64',
+  subline:
+    'Border blue, screen blue and a blinking block cursor. Forty columns of chunky PETSCII type on a beige breadbin keyboard.',
+  motifs: ['C64 Border Blue', 'PETSCII Type', 'Block Cursor', 'Breadbin Beige'],
+  editorial: {
+    kicker: '6510 MICROPROCESSOR',
+    title: 'READY.',
+    excerpt:
+      'The C64 booted into a prompt and handed you the machine. Its blue-on-blue screen is one of the most recognizable interfaces ever shipped.',
+  },
+  fontsLabel: 'VT323 + IBM Plex Mono',
+  rulesLabel: '2px border blue // 0px card radius // 40-column grid',
+  display: "'VT323', monospace",
+  body: "'VT323', monospace",
+  mono: "'VT323', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#3E31A2',
+    surface: '#4B3FB5',
+    surfaceAlt: '#5D51C4',
+    inset: '#2A2178',
+    textPrimary: '#B9B4F0',
+    textSecondary: '#8C86D6',
+    textInverse: '#3E31A2',
+    accentPrimary: '#7C70DA',
+    accentSecondary: '#D8CFA8',
+    accentHighlight: '#FFFFFF',
+    border: '#8C86D6',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 2,
+  shadow: 'none',
+  weight: '400',
+  tracking: '0.04em',
+  transform: 'uppercase',
+  texture: { kind: 'scanlines', opacity: 0.14, color: '#2A2178', scale: '4px' },
+  image: {
+    cssFilter: 'saturate(0.8) contrast(1.2) hue-rotate(210deg)',
+    mixBlendMode: 'screen',
+    overlay: 'scanlines',
+    overlayOpacity: 0.2,
+    overlays: true,
+  },
+  ornament: ornamentById('c64-cursor'),
+  vibe: 'Commodore 64 BASIC V2: border and screen blue, PETSCII uppercase type, block cursor and a beige breadbin silhouette.',
+});
