@@ -1,4 +1,3 @@
-import { shaderLayers } from '@/lib/shaders';
 import { escapeAttr, escapeHtml } from './html-escape';
 import { activeSampleMeta, inlineSamples } from './html-samples';
 import type { HtmlCompileInput } from './html-types';
@@ -85,20 +84,20 @@ function navigationSection(): string {
           <div class="ds-nav-brand"><span class="ds-nav-mark">DV</span><span class="u-xs" data-nav-brand-label>Workbench</span></div>
           <div class="ds-tab-row" role="tablist" aria-label="Sections">${tabs}</div>
         </nav>
-        <div class="ds-breadcrumbs" aria-label="Breadcrumbs">${crumb}<span style="margin-left:auto;opacity:0.6">04 / Navigation</span></div>
+        <div class="ds-breadcrumbs" aria-label="Breadcrumbs">${crumb}<span class="crumb-tail">04 / Navigation</span></div>
         <div class="ds-pill-row" role="group" aria-label="Filters">${pills}</div>
-        <p class="ds-mono u-muted" style="font-size:0.64rem;line-height:1.6;margin:0">SEGMENTED TABS · ON/OFF STATE TOKENS · PILL FILTERS · BREADCRUMB TRAIL</p>
+        <p class="ds-mono u-muted nav-caption">SEGMENTED TABS · ON/OFF STATE TOKENS · PILL FILTERS · BREADCRUMB TRAIL</p>
       </article>`;
 }
 
 function formControlsSection(): string {
   return `      <article class="ds-surface ds-panel">
-        <div class="u-row u-between" style="border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:0.75rem">
-          <span class="ds-eyebrow">07 / Form Controls</span><span class="ds-badge" style="padding:0.15rem 0.5rem;font-size:0.62rem">ON / OFF STATES</span>
+        <div class="panel-head">
+          <span class="ds-eyebrow">07 / Form Controls</span><span class="ds-badge ds-badge--xxs">ON / OFF STATES</span>
         </div>
         <div class="u-col u-gap-3">
-          <div class="u-row u-between"><div><div class="u-xs" style="font-weight:700">Notifications</div><div style="font-size:0.64rem;opacity:0.65">Surface state changes live</div></div><button type="button" class="ds-switch" role="switch" aria-checked="true" data-switch aria-label="Notifications"><span class="ds-switch-thumb"></span></button></div>
-          <div class="u-row u-between"><div><div class="u-xs" style="font-weight:700">Background Sync</div><div style="font-size:0.64rem;opacity:0.65">Keep tokens aligned</div></div><button type="button" class="ds-switch" role="switch" aria-checked="false" data-switch aria-label="Background Sync"><span class="ds-switch-thumb"></span></button></div>
+          <div class="u-row u-between"><div><div class="u-xs u-strong">Notifications</div><div class="u-xs-2 u-op-65">Surface state changes live</div></div><button type="button" class="ds-switch" role="switch" aria-checked="true" data-switch aria-label="Notifications"><span class="ds-switch-thumb"></span></button></div>
+          <div class="u-row u-between"><div><div class="u-xs u-strong">Background Sync</div><div class="u-xs-2 u-op-65">Keep tokens aligned</div></div><button type="button" class="ds-switch" role="switch" aria-checked="false" data-switch aria-label="Background Sync"><span class="ds-switch-thumb"></span></button></div>
         </div>
         <div class="ds-form-grid">
           <label class="ds-check-row"><input type="checkbox" class="ds-checkbox" checked /><span>Include texture</span></label>
@@ -107,7 +106,7 @@ function formControlsSection(): string {
           <label class="ds-check-row"><input type="radio" name="ds-plan" class="ds-radio" /><span>Comfortable</span></label>
         </div>
         <div class="ds-field">
-          <div class="u-row u-between"><span class="ds-label">Density</span><span class="ds-mono" style="font-size:0.64rem" data-range-output>64%</span></div>
+          <div class="u-row u-between"><span class="ds-label">Density</span><span class="ds-mono u-xs-2" data-range-output>64%</span></div>
           <input type="range" min="0" max="100" value="64" class="ds-range" data-range aria-label="Density" />
         </div>
         <div class="ds-form-grid">
@@ -122,34 +121,34 @@ function formControlsSection(): string {
 function dataLedgerSection(): string {
   const rows = LEDGER_ROWS.map((row) => {
     const bars = row.spark
-      .map((height) => `<span class="ds-spark-bar" style="height:${height * 10}%"></span>`)
+      .map((height) => `<span class="ds-spark-bar" style="--v:${height * 10}%"></span>`)
       .join('');
-    return `<tr><td style="font-weight:700">${row.id}</td><td>${row.label}</td><td><span class="ds-status" data-tone="${row.tone}">${row.status}</span></td><td>${row.value}%</td><td><span class="ds-spark" aria-hidden="true">${bars}</span></td></tr>`;
+    return `<tr><td class="u-strong">${row.id}</td><td>${row.label}</td><td><span class="ds-status" data-tone="${row.tone}">${row.status}</span></td><td>${row.value}%</td><td><span class="ds-spark" aria-hidden="true">${bars}</span></td></tr>`;
   }).join('');
   return `      <article class="ds-surface ds-panel">
-        <div class="u-row u-between" style="border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:0.75rem"><span class="ds-eyebrow">08 / Data Ledger</span><span class="ds-badge" style="padding:0.15rem 0.5rem;font-size:0.62rem">SORT: VALUE ↓</span></div>
-        <div style="overflow-x:auto"><table class="ds-table"><thead><tr><th scope="col">Index ⇅</th><th scope="col">Channel ⇅</th><th scope="col">Status</th><th scope="col">Load</th><th scope="col">Trend</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="ds-card-foot ds-mono" style="font-size:0.62rem;opacity:0.65"><span>ROWS 04 // TABULAR NUMERICS</span><span>HOVER TO INSPECT ROW STATE</span></div>
+        <div class="panel-head"><span class="ds-eyebrow">08 / Data Ledger</span><span class="ds-badge ds-badge--xxs">SORT: VALUE ↓</span></div>
+        <div class="u-scroll-x"><table class="ds-table"><thead><tr><th scope="col">Index ⇅</th><th scope="col">Channel ⇅</th><th scope="col">Status</th><th scope="col">Load</th><th scope="col">Trend</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="ds-card-foot ds-mono card-foot--xs"><span>ROWS 04 // TABULAR NUMERICS</span><span>HOVER TO INSPECT ROW STATE</span></div>
       </article>`;
 }
 
 function feedbackStackSection(): string {
   const alerts = ALERTS.map(
     (item) =>
-      `<div class="ds-alert" data-tone="${item.tone}"><span class="ds-alert-icon" aria-hidden="true">${item.icon}</span><span><strong style="display:block;font-size:0.68rem">${item.title}</strong><span style="opacity:0.85">${item.body}</span></span></div>`,
+      `<div class="ds-alert" data-tone="${item.tone}"><span class="ds-alert-icon" aria-hidden="true">${item.icon}</span><span><strong class="alert-title">${item.title}</strong><span class="u-op-85">${item.body}</span></span></div>`,
   ).join('');
   return `      <article class="ds-surface ds-panel">
-        <div class="u-row u-between" style="border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:0.75rem"><span class="ds-eyebrow">09 / Feedback Stack</span><span class="ds-badge" style="padding:0.15rem 0.5rem;font-size:0.62rem">LIVE STATES</span></div>
-        <div class="u-col" style="gap:0.5rem">${alerts}</div>
-        <div class="ds-toast" role="status"><span class="ds-toast-dot" aria-hidden="true"></span><span class="u-grow">Autosaved local token overrides · just now</span><span style="opacity:0.7">DISMISS</span></div>
-        <div class="ds-modal"><div class="ds-modal-scrim" aria-hidden="true"></div><div style="position:relative"><div class="u-row u-between"><span class="ds-eyebrow">Confirm export</span><span class="ds-mono" style="font-size:0.56rem;opacity:0.6">MODAL / DIALOG</span></div><p class="u-xs u-muted" style="margin:0.5rem 0 0;line-height:1.6">Export all compiled artifacts using the resolved token tree?</p><div class="u-row" style="justify-content:flex-end;margin-top:0.75rem"><button type="button" class="ds-btn-secondary">Cancel</button><button type="button" class="ds-btn-primary">Export all</button></div></div></div>
+        <div class="panel-head"><span class="ds-eyebrow">09 / Feedback Stack</span><span class="ds-badge ds-badge--xxs">LIVE STATES</span></div>
+        <div class="u-col u-gap-3">${alerts}</div>
+        <div class="ds-toast" role="status"><span class="ds-toast-dot" aria-hidden="true"></span><span class="u-grow">Autosaved local token overrides · just now</span><span class="u-op-70">DISMISS</span></div>
+        <div class="ds-modal"><div class="ds-modal-scrim" aria-hidden="true"></div><div class="modal-body"><div class="u-row u-between"><span class="ds-eyebrow">Confirm export</span><span class="ds-mono u-xs-2 u-op-70">MODAL / DIALOG</span></div><p class="u-xs u-muted modal-note">Export all compiled artifacts using the resolved token tree?</p><div class="u-row modal-actions"><button type="button" class="ds-btn-secondary">Cancel</button><button type="button" class="ds-btn-primary">Export all</button></div></div></div>
       </article>`;
 }
 
 function codeTerminalSection(): string {
   const command = 'npx design-visualizer export --preset swiss --format all';
   return `      <article class="ds-surface ds-panel">
-        <div class="u-row u-between" style="border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:0.75rem"><span class="ds-eyebrow">10 / Code Terminal</span><span class="ds-badge" style="padding:0.15rem 0.5rem;font-size:0.62rem">TOKENS v4</span></div>
+        <div class="panel-head"><span class="ds-eyebrow">10 / Code Terminal</span><span class="ds-badge ds-badge--xxs">TOKENS v4</span></div>
         <div class="ds-terminal"><div class="ds-terminal-bar"><span>design-visualizer - zsh</span><button type="button" class="ds-copy" data-copy-text="${escapeAttr(command)}" data-copy-label="Copy">Copy</button></div>
           <pre class="ds-terminal-body"><span class="ds-terminal-line"><span class="ds-line-no">1</span><span class="ds-code-comment">/* Generated tokens */</span></span><span class="ds-terminal-line"><span class="ds-line-no">2</span><span><span class="ds-code-key">export const </span><span class="ds-code-accent">theme</span> = {</span></span><span class="ds-terminal-line"><span class="ds-line-no">3</span><span>  <span class="ds-code-key">accent: </span><span class="ds-code-string">'#E32219'</span>,</span></span><span class="ds-terminal-line"><span class="ds-line-no">4</span><span>  <span class="ds-code-key">surface: </span><span class="ds-code-string">'#FFFFFF'</span>,</span></span><span class="ds-terminal-line"><span class="ds-line-no">5</span><span>  <span class="ds-code-key">radius: </span><span class="ds-code-string">'0px'</span>,</span></span><span class="ds-terminal-line"><span class="ds-line-no">6</span><span>  <span class="ds-code-key">states: </span><span class="ds-code-string">'hover active focus'</span></span></span><span class="ds-terminal-line"><span class="ds-line-no">7</span><span>};</span></span></pre>
         </div>
@@ -157,43 +156,32 @@ function codeTerminalSection(): string {
       </article>`;
 }
 
-function overlayStyle(input: HtmlCompileInput): string | null {
-  const { imageTreatment } = input.preset;
-  if (imageTreatment.overlays === false) return null;
-  const layers = shaderLayers(imageTreatment.overlay, 'var(--ds-text-primary)');
-  const parts: string[] = [];
-  if (layers.backgroundColor) parts.push(`background-color:${layers.backgroundColor}`);
-  if (layers.backgroundImage) parts.push(`background-image:${layers.backgroundImage}`);
-  if (layers.backgroundSize) parts.push(`background-size:${layers.backgroundSize}`);
-  if (layers.backgroundPosition) parts.push(`background-position:${layers.backgroundPosition}`);
-  parts.push(`opacity:${imageTreatment.overlayOpacity}`);
-  return parts.join(';');
-}
-
 function mediaLabSection(input: HtmlCompileInput): string {
   const active = activeSampleMeta(input.activeSampleUrl);
-  const overlay = overlayStyle(input);
-  const overlayMarkup = overlay
-    ? `<div class="ds-media-overlay" style="${escapeAttr(overlay)}" aria-hidden="true"></div>`
-    : '';
+  const activeSrc = active.id === '__upload__' ? ` src="${escapeAttr(active.dataUri)}"` : '';
+  const overlay = input.preset.imageTreatment;
+  const overlayMarkup =
+    overlay.overlays === false || overlay.overlay === 'none'
+      ? ''
+      : '<div class="ds-media-overlay" aria-hidden="true"></div>';
   const thumbs = inlineSamples()
     .map(
       (sample) =>
-        `<button type="button" class="ds-surface-alt" data-sample data-sample-src="${escapeAttr(sample.dataUri)}" data-sample-label="${escapeAttr(sample.label)}" data-sample-credit="${escapeAttr(sample.credit)}" style="overflow:hidden;padding:0.25rem;text-align:left;font-size:0.62rem"><img src="${escapeAttr(sample.dataUri)}" alt="${escapeAttr(sample.label)}" style="display:block;height:3.5rem;width:100%;object-fit:cover;filter:var(--ds-image-filter)" /><span class="ds-mono" style="display:block;margin-top:0.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(sample.label)}</span></button>`,
+        `<button type="button" class="ds-surface-alt ds-sample" data-sample data-sample-id="${escapeAttr(sample.id)}" data-sample-label="${escapeAttr(sample.label)}" data-sample-credit="${escapeAttr(sample.credit)}"><img data-sample-img alt="${escapeAttr(sample.label)}" class="ds-sample-img" /><span class="ds-mono ds-sample-label">${escapeHtml(sample.label)}</span></button>`,
     )
     .join('');
   return `      <section class="ds-surface ds-panel" aria-label="Creative Commons media lab">
-        <div class="u-row u-between" style="align-items:flex-end;border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:1rem">
-          <div><span class="ds-eyebrow">06 / Creative Commons Lab</span><h2 class="ds-headline ds-heading" style="margin-top:0.25rem">Image Treatment Studio</h2><p class="u-xs u-muted" style="margin:0.25rem 0 0">CC0 imagery with live ${escapeHtml(input.preset.imageTreatment.overlay)} overlay, ${escapeHtml(input.preset.imageTreatment.mixBlendMode)} blend and filter.</p></div>
-          <div class="ds-badge" style="padding:0.25rem 0.6rem;font-size:0.62rem">${escapeHtml(input.preset.imageTreatment.cssFilter)}</div>
+        <div class="u-row u-between media-head">
+          <div><span class="ds-eyebrow">06 / Creative Commons Lab</span><h2 class="ds-headline ds-heading u-mt-1">Image Treatment Studio</h2><p class="u-xs u-muted u-mt-1 u-m0">CC0 imagery with live ${escapeHtml(input.preset.imageTreatment.overlay)} overlay, ${escapeHtml(input.preset.imageTreatment.mixBlendMode)} blend and filter.</p></div>
+          <div class="ds-badge media-badge">${escapeHtml(input.preset.imageTreatment.cssFilter)}</div>
         </div>
-        <div class="u-grid-2" style="grid-template-columns:1.6fr 1fr;gap:1rem;margin-top:1rem">
+        <div class="u-grid-2 media-grid">
           <div class="ds-media-frame">
-            <img class="ds-media-img" data-media-img src="${escapeAttr(active.dataUri)}" alt="${escapeAttr(active.label)}" style="display:block;width:100%;height:100%;min-height:16rem;object-fit:cover;filter:var(--ds-image-filter);mix-blend-mode:var(--ds-image-blend)" />
+            <img class="ds-media-img" data-media-img data-media-id="${escapeAttr(active.id)}"${activeSrc} alt="${escapeAttr(active.label)}" />
             ${overlayMarkup}
             <div class="ds-media-note" data-media-note>${escapeHtml(active.credit)}</div>
           </div>
-          <div class="u-col u-gap-3"><button type="button" class="ds-btn-primary" style="width:100%">Upload reference image</button><p class="ds-mono u-muted" style="font-size:0.62rem;line-height:1.6;margin:0">CC0 samples are inlined into this file. Your own uploads stay in the browser; export again with a local file selected to embed it.</p><div class="u-grid-2" style="gap:0.5rem">${thumbs}</div></div>
+          <div class="u-col u-gap-3"><button type="button" class="ds-btn-primary u-full">Upload reference image</button><p class="ds-mono u-muted u-m0">CC0 samples are inlined into this file. Your own uploads stay in the browser; export again with a local file selected to embed it.</p><div class="u-grid-2 u-gap-2">${thumbs}</div></div>
         </div>
       </section>`;
 }
@@ -227,8 +215,9 @@ const SURFACE_SCOPED = new Set([
 function ornamentSection(input: HtmlCompileInput): string {
   const { ornament } = input.preset;
   if (!input.trinketsEnabled || ornament.id === 'none' || !ornament.svgMarkup) return '';
-  if (SURFACE_SCOPED.has(ornament.id)) return `      <style>${ornament.cssRules}</style>`;
-  return `      <style>${ornament.cssRules}</style>\n      <div class="dv-ornament" data-ornament="${escapeAttr(ornament.id)}" data-placement="${escapeAttr(ornament.placement)}" aria-hidden="true">${ornament.svgMarkup}</div>`;
+  // The ornament CSS is already inside the embedded style.css; never inline it twice.
+  if (SURFACE_SCOPED.has(ornament.id)) return '';
+  return `      <div class="dv-ornament" data-ornament="${escapeAttr(ornament.id)}" data-placement="${escapeAttr(ornament.placement)}" aria-hidden="true">${ornament.svgMarkup}</div>`;
 }
 
 export function renderExtendedSections(input: HtmlCompileInput): string {

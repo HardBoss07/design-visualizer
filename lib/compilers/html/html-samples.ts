@@ -107,6 +107,15 @@ export function sampleDataUri(url: string): string {
   return svgToDataUri(fallback);
 }
 
+/** Every built-in SVG data URI, keyed by sample id. Emitted once into <script>. */
+export function sampleDataUriById(): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const sample of CC0_SAMPLES) {
+    map[sample.id] = svgToDataUri(SVG_BY_ID[sample.id] ?? SVG_BY_ID.geometric);
+  }
+  return map;
+}
+
 /** All built-in CC0 samples, pre-inlined so the export works from file://. */
 export function inlineSamples(): InlineSample[] {
   return CC0_SAMPLES.map((sample) => ({
@@ -119,12 +128,14 @@ export function inlineSamples(): InlineSample[] {
 }
 
 export function activeSampleMeta(activeSampleUrl: string): {
+  id: string;
   label: string;
   credit: string;
   dataUri: string;
 } {
   if (activeSampleUrl.startsWith('data:')) {
     return {
+      id: '__upload__',
       label: 'Uploaded reference',
       credit: 'UPLOAD // local file',
       dataUri: activeSampleUrl,
@@ -134,12 +145,14 @@ export function activeSampleMeta(activeSampleUrl: string): {
   if (!sample) {
     const first = CC0_SAMPLES[0];
     return {
+      id: first.id,
       label: first.label,
       credit: first.credit,
       dataUri: svgToDataUri(SVG_BY_ID[first.id] ?? SVG_BY_ID.geometric),
     };
   }
   return {
+    id: sample.id,
     label: sample.label,
     credit: sample.credit,
     dataUri: sampleDataUri(activeSampleUrl),

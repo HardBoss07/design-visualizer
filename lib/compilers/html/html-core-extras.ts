@@ -64,7 +64,7 @@ function frameDecoration(frame: IconStyle['frame']): string {
     return '<circle cx="12" cy="12" r="11" stroke="var(--ds-accent-primary)" stroke-width="1.25" fill="none" opacity="0.6" />';
   }
   if (frame === 'square') {
-    return '<rect x="2" y="2" width="20" height="20" stroke="var(--ds-border-color)" stroke-width="1" fill="none" opacity="0.5" />';
+    return '';
   }
   if (frame === 'offset') {
     return '<rect x="3.5" y="3.5" width="17" height="17" stroke="var(--ds-accent-secondary)" stroke-width="1.2" fill="none" opacity="0.7" />';
@@ -74,27 +74,29 @@ function frameDecoration(frame: IconStyle['frame']): string {
 
 export function iconGridSection(preset: ThemePreset): string {
   const { stroke, cap, join, frame, fillAccent, glow } = preset.iconStyle;
-  const filter = glow !== 'none' ? ` style="filter: drop-shadow(0 0 6px ${escapeHtml(glow)})"` : '';
-  const stageStyle = fillAccent ? ' style="color: var(--ds-accent-primary)"' : '';
+  const stageClass = glow !== 'none' ? ' has-glow' : '';
+  const frameClass = frame === 'square' ? ' has-frame' : '';
+  const stageStyle = glow !== 'none' ? ` style="--glow:${escapeHtml(glow)}"` : '';
+  const accentClass = fillAccent ? ' is-accent' : '';
   const cards = GLYPHS.map(
     (glyph) => `        <div class="ds-surface-alt ds-icon-card">
-          <div class="ds-mono u-xs u-muted" style="width:100%;text-align:left">${glyph.code}</div>
-          <div class="ds-icon-stage"${stageStyle}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="${cap}" stroke-linejoin="${join}"${filter} aria-hidden="true">${frameDecoration(frame)}${glyph.paths}</svg>
+          <div class="ds-mono u-xs u-muted glyph-code">${glyph.code}</div>
+          <div class="ds-icon-stage${stageClass}${frameClass}${accentClass}"${stageStyle}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="${cap}" stroke-linejoin="${join}" aria-hidden="true">${frameDecoration(frame)}${glyph.paths}</svg>
           </div>
-          <div class="u-xs" style="font-weight:700;line-height:1.15">${glyph.name}</div>
+          <div class="u-xs glyph-name">${glyph.name}</div>
         </div>`,
   ).join('\n');
 
   return `      <section class="ds-surface ds-panel" aria-label="Adaptive iconography">
-        <div class="u-row u-between" style="align-items:flex-end;border-bottom:1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);padding-bottom:1rem">
+        <div class="panel-head panel-head--end">
           <div>
             <span class="ds-eyebrow">04 / Vector &amp; Bitmap Glyphs</span>
-            <h2 class="ds-headline ds-heading" style="margin-top:0.25rem">Adaptive Iconography Set</h2>
+            <h2 class="ds-headline ds-heading u-mt-1">Adaptive Iconography Set</h2>
           </div>
-          <div class="ds-badge" style="padding:0.25rem 0.75rem;font-size:0.62rem">STROKE: ${stroke}px // CAPS: ${cap.toUpperCase()} // FRAME: ${frame.toUpperCase()}</div>
+          <div class="ds-badge media-badge">STROKE: ${stroke}px // CAPS: ${cap.toUpperCase()} // FRAME: ${frame.toUpperCase()}</div>
         </div>
-        <div class="u-grid-3" style="grid-template-columns:repeat(6,minmax(0,1fr));margin-top:1.25rem">
+        <div class="u-grid-3 glyph-grid">
 ${cards}
         </div>
       </section>`;
@@ -120,26 +122,26 @@ function colorRows(tokens: ThemeTokens): string {
 export function specimenSection(preset: ThemePreset, tokens: ThemeTokens): string {
   const swatches = SWATCHES.map(
     (swatch) => `          <div class="ds-swatch">
-            <div class="ds-swatch-dot" style="background-color: var(${swatch.variable})"></div>
-            <span style="margin-top:0.5rem;opacity:0.7">${swatch.label}</span>
+            <div class="ds-swatch-dot" style="--c:var(${swatch.variable})"></div>
+            <span class="u-mt-2 u-op-70">${swatch.label}</span>
           </div>`,
   ).join('\n');
 
   return `      <section class="ds-surface ds-panel" aria-label="Typography and palette specimen">
-        <div class="u-row u-between u-gap-4" style="align-items:center">
-          <div style="max-width:34rem">
+        <div class="u-row u-between u-gap-4">
+          <div class="spec-copy">
             <span class="ds-eyebrow">05 / Design Tokens &amp; Palette</span>
-            <h3 class="ds-headline" style="font-size:1.4rem;margin:0.3rem 0">${escapeHtml(preset.fontsLabel)}</h3>
-            <p class="u-xs u-muted" style="margin:0">${escapeHtml(preset.rulesLabel)}</p>
-            <p class="ds-mono u-xs u-muted" style="margin:0.4rem 0 0">DISPLAY: ${escapeHtml(tokens.typography.display)}</p>
-            <p class="ds-mono u-xs u-muted" style="margin:0.15rem 0 0">BODY: ${escapeHtml(tokens.typography.body)}</p>
-            <p class="ds-mono u-xs u-muted" style="margin:0.15rem 0 0">MONO: ${escapeHtml(tokens.typography.mono)} · ${escapeHtml(tokens.typography.headlineTransform)} / ${escapeHtml(tokens.typography.headlineTracking)} / ${escapeHtml(tokens.typography.headlineWeight)}</p>
+            <h3 class="ds-headline spec-title">${escapeHtml(preset.fontsLabel)}</h3>
+            <p class="u-xs u-muted u-m0">${escapeHtml(preset.rulesLabel)}</p>
+            <p class="ds-mono u-xs u-muted u-mt-1">DISPLAY: ${escapeHtml(tokens.typography.display)}</p>
+            <p class="ds-mono u-xs u-muted u-mt-1">BODY: ${escapeHtml(tokens.typography.body)}</p>
+            <p class="ds-mono u-xs u-muted u-mt-1">MONO: ${escapeHtml(tokens.typography.mono)} · ${escapeHtml(tokens.typography.headlineTransform)} / ${escapeHtml(tokens.typography.headlineTracking)} / ${escapeHtml(tokens.typography.headlineWeight)}</p>
           </div>
-          <div class="ds-specimen-grid u-grow" style="max-width:34rem">
+          <div class="ds-specimen-grid u-grow spec-swatches">
 ${swatches}
           </div>
         </div>
-        <div style="overflow-x:auto">
+        <div class="u-scroll-x">
           <table class="ds-table" aria-label="Resolved palette HEX and RGB values">
             <thead><tr><th scope="col">Token</th><th scope="col">HEX</th><th scope="col">RGB</th><th scope="col">Alpha</th></tr></thead>
             <tbody>

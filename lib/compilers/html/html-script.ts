@@ -1,6 +1,7 @@
 /** Lightweight vanilla interactivity for the exported specimen. */
-export function htmlInlineScript(): string {
+export function htmlInlineScript(sampleUris: Record<string, string> = {}): string {
   return `(function () {
+  var SAMPLE_URIS = ${JSON.stringify(sampleUris)};
   function each(selector, callback) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), callback);
   }
@@ -103,11 +104,24 @@ export function htmlInlineScript(): string {
       });
     });
   });
+  each('[data-sample-img]', function (img) {
+    var host = img.closest('[data-sample]');
+    var id = host && host.getAttribute('data-sample-id');
+    var src = id && SAMPLE_URIS[id];
+    if (src) img.setAttribute('src', src);
+  });
+  var mediaImage = document.querySelector('[data-media-img]');
+  if (mediaImage) {
+    var mediaId = mediaImage.getAttribute('data-media-id');
+    var mediaSrc = mediaId && SAMPLE_URIS[mediaId];
+    if (mediaSrc) mediaImage.setAttribute('src', mediaSrc);
+  }
   each('[data-sample]', function (sample) {
     sample.addEventListener('click', function () {
       var image = document.querySelector('[data-media-img]');
       var note = document.querySelector('[data-media-note]');
-      var src = sample.getAttribute('data-sample-src');
+      var id = sample.getAttribute('data-sample-id');
+      var src = (id && SAMPLE_URIS[id]) || sample.getAttribute('data-sample-src');
       if (image && src) {
         image.setAttribute('src', src);
         image.setAttribute('alt', sample.getAttribute('data-sample-label') || 'CC0 sample');

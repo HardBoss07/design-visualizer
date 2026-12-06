@@ -1,6 +1,7 @@
 import { renderCoreSections } from './html/html-core-sections';
 import { renderExtendedSections, renderOrnamentLayer } from './html/html-extended-sections';
 import { renderHead } from './html/html-head';
+import { sampleDataUriById } from './html/html-samples';
 import { htmlInlineScript } from './html/html-script';
 import type { HtmlCompileInput } from './html/html-types';
 import { escapeAttr } from './html/html-escape';
@@ -30,7 +31,7 @@ ${renderExtendedSections(input)}
       <noscript><p style="padding:1rem;font-family:monospace">This specimen is fully styled without JavaScript; interactive controls need JavaScript enabled.</p></noscript>
     </div>
     <script>
-${htmlInlineScript()}
+${htmlInlineScript(sampleDataUriById())}
     </script>
   </body>
 </html>
