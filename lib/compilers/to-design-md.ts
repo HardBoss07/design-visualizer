@@ -1,10 +1,12 @@
 import { contrastRatio, hexToRgb } from '@/lib/color-math';
 import { flattenTokens, getLeafPath } from '@/lib/merge-tokens';
-import { borderSummary } from '@/lib/shape-utils';
-import { radiusShorthand } from '@/lib/token-utils';
 import type { ColorAdjust, DeepPartial, Polarity, ThemePreset, ThemeTokens } from '@/types/theme';
 import { COMPONENT_KEYS } from '@/types/theme';
 import { COMPONENT_LABELS } from '@/lib/token-utils';
+import { compactDesignSpec } from './compact-tokens';
+import { paletteAliasMap } from './to-css-vars';
+import type { CompactedComponent, CompactedDesignSpec } from './compactor/types';
+import { GEOMETRY_CSS_PROP } from './compactor/types';
 import { ornamentDesignSection } from './ornament-export';
 import { siteChromeDesignSection } from './site-chrome-md';
 
@@ -43,7 +45,7 @@ function paletteTable(tokens: ThemeTokens): string {
     const rgb = hexToRgb(value);
     return `| ${name} | \`${value}\` | \`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})\` | ${rgb.a.toFixed(2)} |`;
   });
-  return `| Token | HEX | RGB (0–255) | Alpha |\n| --- | --- | --- | --- |\n${rows.join('\n')}`;
+  return `| Token | HEX | RGB (0-255) | Alpha |\n| --- | --- | --- | --- |\n${rows.join('\n')}`;
 }
 
 function contrastCallout(tokens: ThemeTokens): string {
@@ -54,26 +56,129 @@ function contrastCallout(tokens: ThemeTokens): string {
 - Target WCAG 2.1: AAA ≥ 7:1, AA ≥ 4.5:1 for body copy.`;
 }
 
-function geometryTable(tokens: ThemeTokens): string {
-  const rows = COMPONENT_KEYS.map((key) => {
-    const geometry = tokens.geometry[key];
-    return `| ${COMPONENT_LABELS[key]} | \`${geometry.cornerShape}\` | \`${radiusShorthand(geometry.radius)}\` | \`${borderSummary(geometry.borderWidth, geometry.borderStyle)}\` | \`${geometry.shadow}\` |`;
+function geometryGroups(spec: CompactedDesignSpec): CompactedComponent[][] {
+  const groups: CompactedComponent[][] = [];
+  const index = new Map<string, CompactedComponent[]>();
+  for (const component of spec.components) {
+    const { geometry } = component;
+    const tuple = [
+      geometry.cornerShape,
+      geometry.radius,
+      `${geometry.borderWidth} ${geometry.borderStyle}`,
+      geometry.shadow,
+    ].join('|');
+    const existing = index.get(tuple);
+    if (existing) {
+      existing.push(component);
+    } else {
+      const group = [component];
+      index.set(tuple, group);
+      groups.push(group);
+    }
+  }
+  return groups;
+}
+
+function geometryTable(spec: CompactedDesignSpec): string {
+  const rows = geometryGroups(spec).map((group) => {
+    const names = group.map((component) => COMPONENT_LABELS[component.key]);
+    const label =
+      group.length === spec.components.length
+        ? `All Components (${names.join(', ')})`
+        : names.join(', ');
+    const { geometry } = group[0];
+    return `| ${label} | \`${geometry.cornerShape}\` | \`${geometry.radius}\` | \`${geometry.borderWidth} ${geometry.borderStyle}\` | \`${geometry.shadow}\` |`;
   });
   return `| Component | Corner Shape | Radius (tl tr br bl) | Border | Shadow |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
 }
 
-function stateTable(tokens: ThemeTokens): string {
+function geometryNotes(spec: CompactedDesignSpec): string {
+  const notes: string[] = [];
+  const asymmetric = spec.components.some((component) => component.geometry.radius.includes(' '));
+  const squircle = spec.components.some(
+    (component) => component.geometry.cornerShape === 'squircle',
+  );
+  const clipped = spec.components.some((component) => component.geometry.clipPath !== 'none');
+  if (asymmetric) {
+    notes.push(
+      'Asymmetric corners are active; keep all four corners independent and never flatten them to a single shorthand.',
+    );
+  }
+  if (squircle) {
+    notes.push('`squircle` uses `corner-shape: squircle` with a high-order radius.');
+  }
+  if (clipped) {
+    notes.push('`chamfer` and `notched` components emit an explicit `clip-path` polygon fallback.');
+  }
+  if (notes.length === 0) {
+    notes.push(
+      'All eight components share one uniform geometry tuple; apply the base radius, border and shadow everywhere.',
+    );
+  }
+  return notes.join('\n\n');
+}
+
+function tokenArchitecture(spec: CompactedDesignSpec): string {
+  const base = spec.componentBaseVars;
+  const deltas = spec.components.flatMap((component) =>
+    component.deltas.map((delta) => {
+      const suffix = delta === 'border' ? 'border' : GEOMETRY_CSS_PROP[delta];
+      const name = `--ds-${component.slug}-${suffix}`;
+      return `- \`${name}\` = \`${component.vars[name]}\``;
+    }),
+  );
+  const deltaLines =
+    deltas.length > 0
+      ? deltas.join('\n')
+      : '- No component geometry deltas; every component inherits the base tokens above.';
+  return `### Token Architecture
+
+Base geometry is emitted once: \`--ds-comp-radius\` (\`${base['--ds-comp-radius']}\`),
+\`--ds-comp-border\` (\`${base['--ds-comp-border']}\`), \`--ds-comp-shadow\`
+(\`${base['--ds-comp-shadow']}\`), plus \`--ds-comp-corner-shape\`, \`--ds-comp-clip-path\`,
+\`--ds-comp-focus-width\` and \`--ds-comp-focus-offset\`.
+
+Component deltas present in this export:
+${deltaLines}`;
+}
+
+function vibeSection(preset: ThemePreset): string {
+  const vibe = preset.aiDirectives.vibe.trim();
+  const subline = preset.subline.trim();
+  if (!subline) return vibe;
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const normalizedVibe = normalize(vibe);
+  const normalizedSubline = normalize(subline);
+  if (normalizedVibe.includes(normalizedSubline)) return vibe;
+  if (normalizedSubline.includes(normalizedVibe)) return subline;
+  return `${vibe}\n\n${subline}`;
+}
+
+function colorCell(value: string, palette: ReadonlyMap<string, string>): string {
+  const name = palette.get(value.toLowerCase());
+  return name ? `\`var(${name})\`` : `\`${value}\``;
+}
+
+function stateTable(spec: CompactedDesignSpec): string {
+  const { tokens } = spec;
+  const palette = paletteAliasMap(spec.baseVars);
   const rows = COMPONENT_KEYS.map((key) => {
     const s = tokens.geometry[key].states;
-    return `| ${COMPONENT_LABELS[key]} | \`${s.defaultState.bg}\` | \`${s.hover.bg}\` / \`${s.hover.text}\` | \`${s.active.bg}\` / \`${s.active.text}\` | \`${s.focusRing.color}\` ${s.focusRing.width} |`;
+    return `| ${COMPONENT_LABELS[key]} | ${colorCell(s.defaultState.bg, palette)} | ${colorCell(s.hover.bg, palette)} / ${colorCell(s.hover.text, palette)} | ${colorCell(s.active.bg, palette)} / ${colorCell(s.active.text, palette)} | ${colorCell(s.focusRing.color, palette)} ${s.focusRing.width} |`;
   });
   return `| Component | Default fill | Hover fill / ink | Active fill / ink | Focus ring |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
 }
 
-function statefulTable(tokens: ThemeTokens): string {
+function statefulTable(spec: CompactedDesignSpec): string {
+  const { tokens } = spec;
+  const palette = paletteAliasMap(spec.baseVars);
   const rows = (['toggle', 'tab', 'alert'] as const).map((key) => {
     const s = tokens.geometry[key].states;
-    return `| ${COMPONENT_LABELS[key]} | \`${s.offState.bg}\` / \`${s.offState.indicator}\` | \`${s.onState.bg}\` / \`${s.onState.indicator}\` |`;
+    return `| ${COMPONENT_LABELS[key]} | ${colorCell(s.offState.bg, palette)} / ${colorCell(s.offState.indicator, palette)} | ${colorCell(s.onState.bg, palette)} / ${colorCell(s.onState.indicator, palette)} |`;
   });
   return `| Component | Off fill / indicator | On fill / indicator |\n| --- | --- | --- |\n${rows.join('\n')}`;
 }
@@ -104,6 +209,11 @@ visual density of the aesthetic is high.`;
 export function compileDesignMd(input: DesignMdInput): string {
   const { preset, tokens } = input;
   const { aiDirectives } = preset;
+  const spec = compactDesignSpec(tokens, {
+    imageTreatment: preset.imageTreatment,
+    ornament: preset.ornament,
+    trinketsEnabled: input.trinketsEnabled ?? true,
+  });
   const bullets = (items: string[]): string => items.map((item) => `- ${item}`).join('\n');
 
   return `# ${preset.headline} - Design Specification
@@ -111,9 +221,7 @@ export function compileDesignMd(input: DesignMdInput): string {
 > ${preset.name} · ${preset.category} · ${preset.era} · preset \`${preset.id}\`
 
 ## Vibe
-${aiDirectives.vibe}
-
-${preset.subline}
+${vibeSection(preset)}
 
 ## Color Tokens
 ${paletteTable(tokens)}
@@ -131,17 +239,17 @@ ${contrastCallout(tokens)}
 - Motion: \`${tokens.typography.transitionSpeed}\` for color, border, shadow and radius transitions.
 
 ## Geometry & Components
-${geometryTable(tokens)}
+${geometryTable(spec)}
 
-Keep all four corners independent. Never round a component with a single shorthand when
-the token table specifies different corners. \`squircle\` uses \`corner-shape: squircle\` with a
-high-order radius; \`chamfer\` and \`notched\` emit a \`clip-path\` polygon fallback.
+${geometryNotes(spec)}
+
+${tokenArchitecture(spec)}
 
 ## Interactive States
-${stateTable(tokens)}
+${stateTable(spec)}
 
 ### Toggle, Tab & Alert On/Off
-${statefulTable(tokens)}
+${statefulTable(spec)}
 
 Hover, active and focus-visible rules must read from the generated state tokens. Force a
 state with \`[data-state="on"]\` / \`[data-state="off"]\` on toggle, tab and alert elements.

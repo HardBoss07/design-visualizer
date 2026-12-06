@@ -4,6 +4,15 @@ export function hasOrnament(ornament: PresetOrnament | undefined): ornament is P
   return Boolean(ornament && ornament.id !== 'none' && ornament.svgMarkup);
 }
 
+/** Trim indentation and collapse blank lines without changing CSS semantics. */
+function compactCss(css: string): string {
+  return css
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
 /** Dedicated DESIGN.md section with verbatim CSS and inline SVG geometry. */
 export function ornamentDesignSection(
   ornament: PresetOrnament | undefined,
@@ -27,7 +36,7 @@ Render it through a dedicated \`.dv-ornament[data-ornament="${ornament.id}"]\` l
 ### CSS implementation
 
 \`\`\`css
-${ornament.cssRules}
+${compactCss(ornament.cssRules)}
 \`\`\`
 
 ### Inline SVG (verbatim)

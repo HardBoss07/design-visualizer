@@ -1,117 +1,112 @@
-import type { ComponentKey, ThemeTokens } from '@/types/theme';
+import type { CompactedComponent, CompactedDesignSpec } from './compactor/types';
 
-const SLUG: Record<ComponentKey, string> = {
-  card: 'card',
-  buttonPrimary: 'button-primary',
-  buttonSecondary: 'button-secondary',
-  badge: 'badge',
-  input: 'input',
-  toggle: 'toggle',
-  tab: 'tab',
-  alert: 'alert',
+interface Rule {
+  selector: string;
+  declarations: Array<[string, string]>;
+}
+
+function declarationBody(declarations: Array<[string, string]>): string {
+  return declarations.map(([property, value]) => `  ${property}: ${value};`).join('\n');
+}
+
+function valueRef(component: CompactedComponent, property: string): string | null {
+  const name = `--ds-${component.slug}-${property}`;
+  const value = component.vars[name];
+  if (value === undefined || value === 'none') return null;
+  return value.startsWith('var(') ? value : `var(${name})`;
+}
+
+function geometryRef(component: CompactedComponent, property: string): string {
+  const name = `--ds-${component.slug}-${property}`;
+  return component.vars[name] ?? `var(--ds-comp-${property})`;
+}
+
+function colorDeclarations(component: CompactedComponent, prefix: string): Array<[string, string]> {
+  const declarations: Array<[string, string]> = [];
+  const background = valueRef(component, `${prefix}-bg`);
+  const text = valueRef(component, `${prefix}-text`);
+  const border = valueRef(component, `${prefix}-border`);
+  if (background) declarations.push(['background-color', background]);
+  if (text) declarations.push(['color', text]);
+  if (border) declarations.push(['border-color', border]);
+  return declarations;
+}
+
+function push(ruleList: Rule[], selector: string, declarations: Array<[string, string]>): void {
+  if (declarations.length > 0) ruleList.push({ selector, declarations });
+}
+
+/** Merge rules whose resolved declaration bodies are identical. */
+function mergeRules(rules: Rule[]): string {
+  const groups = new Map<string, string[]>();
+  for (const rule of rules) {
+    const body = declarationBody(rule.declarations);
+    const selectors = groups.get(body);
+    if (selectors) selectors.push(rule.selector);
+    else groups.set(body, [rule.selector]);
+  }
+  return [...groups]
+    .map(([body, selectors]) => `${selectors.join(',\n')} {\n${body}\n}`)
+    .join('\n');
+}
+
+const SELECTORS: Record<string, string> = {
+  card: '.ds-surface',
+  'button-primary': '.ds-btn-primary',
+  'button-secondary': '.ds-btn-secondary',
+  toggle: '.ds-switch',
 };
 
-function stateVars(key: ComponentKey): {
-  slug: string;
-  bg: string;
-  text: string;
-  border: string;
-  indicator: string;
-} {
-  const slug = SLUG[key];
-  return {
-    slug,
-    bg: `var(--ds-${slug}-bg)`,
-    text: `var(--ds-${slug}-text)`,
-    border: `var(--ds-${slug}-border-color)`,
-    indicator: `var(--ds-${slug}-indicator)`,
-  };
+function selectorFor(slug: string): string {
+  return SELECTORS[slug] ?? `.ds-${slug}`;
 }
 
-/** Shared corner-shape / clip-path declarations for exported components. */
-export function shapeRules(): string {
-  return `.ds-surface, .ds-surface-alt, .ds-inset, .ds-badge, .ds-kicker, .ds-btn-primary,
-.ds-btn-secondary, .ds-input, .ds-switch, .ds-tab, .ds-alert {
-  corner-shape: var(--ds-corner-shape, round);
-  clip-path: var(--ds-card-clip-path, none);
-}`;
+function componentStateRules(ruleList: Rule[], component: CompactedComponent): void {
+  const selector = selectorFor(component.slug);
+
+  const hover = colorDeclarations(component, 'hover');
+  const hoverShadow = valueRef(component, 'hover-shadow');
+  const hoverTransform = valueRef(component, 'hover-transform');
+  if (hoverShadow) hover.push(['box-shadow', hoverShadow]);
+  if (hoverTransform) hover.push(['transform', hoverTransform]);
+  push(ruleList, `${selector}:hover`, hover);
+
+  const active = colorDeclarations(component, 'active');
+  const activeShadow = valueRef(component, 'active-shadow');
+  if (activeShadow) active.push(['box-shadow', activeShadow]);
+  // Only reset the transform when a hover transform actually needs cancelling.
+  if (hoverTransform) active.push(['transform', 'none']);
+  push(ruleList, `${selector}:active`, active);
+
+  const focusColor = valueRef(component, 'focus-color');
+  if (focusColor) {
+    push(ruleList, `${selector}:focus-visible`, [
+      ['outline', `${geometryRef(component, 'focus-width')} solid ${focusColor}`],
+      ['outline-offset', geometryRef(component, 'focus-offset')],
+    ]);
+  }
 }
 
-function componentStateRule(key: ComponentKey, selector: string): string {
-  const v = stateVars(key);
-  return `${selector} {
-  background-color: ${v.bg};
-  color: ${v.text};
-  border-color: ${v.border};
-  border-radius: var(--ds-${v.slug}-radius);
-  corner-shape: var(--ds-${v.slug}-corner-shape);
-  clip-path: var(--ds-${v.slug}-clip-path);
-}
-${selector}:hover {
-  background-color: var(--ds-${v.slug}-hover-bg);
-  color: var(--ds-${v.slug}-hover-text);
-  border-color: var(--ds-${v.slug}-hover-border);
-  box-shadow: var(--ds-${v.slug}-hover-shadow);
-  transform: var(--ds-${v.slug}-hover-transform);
-}
-${selector}:active {
-  background-color: var(--ds-${v.slug}-active-bg);
-  color: var(--ds-${v.slug}-active-text);
-  border-color: var(--ds-${v.slug}-active-border);
-  box-shadow: var(--ds-${v.slug}-active-shadow);
-  transform: none;
-}
-${selector}:focus-visible {
-  outline: var(--ds-${v.slug}-focus-width) solid var(--ds-${v.slug}-focus-color);
-  outline-offset: var(--ds-${v.slug}-focus-offset);
-}`;
+function statefulRules(ruleList: Rule[], component: CompactedComponent): void {
+  const selector = selectorFor(component.slug);
+  push(ruleList, `${selector}[data-state="on"]`, colorDeclarations(component, 'on'));
+  push(ruleList, `${selector}[data-state="off"]`, colorDeclarations(component, 'off'));
 }
 
-function toggleRule(key: 'toggle' | 'tab' | 'alert', selector: string): string {
-  const slug = SLUG[key];
-  return `${selector} {
-  border-radius: var(--ds-${slug}-radius);
-  corner-shape: var(--ds-${slug}-corner-shape);
-  clip-path: var(--ds-${slug}-clip-path);
-}
-${selector}[data-state="on"] {
-  background-color: var(--ds-${slug}-on-bg);
-  color: var(--ds-${slug}-on-text);
-  border-color: var(--ds-${slug}-on-border);
-}
-${selector}[data-state="off"] {
-  background-color: var(--ds-${slug}-off-bg);
-  color: var(--ds-${slug}-off-text);
-  border-color: var(--ds-${slug}-off-border);
-}`;
-}
-
-/**
- * Standalone :hover, :active, :focus-visible and [data-state] rules shared by
- * style.css. Values come exclusively from the generated custom properties.
- */
-export function interactiveStateRules(tokens: ThemeTokens): string {
-  const g = tokens.geometry;
-  return [
-    shapeRules(),
-    componentStateRule('buttonPrimary', '.ds-btn-primary'),
-    componentStateRule('buttonSecondary', '.ds-btn-secondary'),
-    componentStateRule('input', '.ds-input'),
-    componentStateRule('badge', '.ds-badge'),
-    componentStateRule('card', '.ds-surface'),
-    componentStateRule('tab', '.ds-tab'),
-    componentStateRule('alert', '.ds-alert'),
-    toggleRule('toggle', '.ds-switch'),
-    toggleRule('tab', '.ds-tab'),
-    toggleRule('alert', '.ds-alert'),
-    `.ds-switch-indicator {
-  background-color: var(--ds-toggle-off-indicator);
-}
-.ds-switch[data-state="on"] .ds-switch-indicator {
-  background-color: var(--ds-toggle-on-indicator);
-}
-.ds-switch[data-state="on"] {
-  border-radius: ${g.toggle.radius.tl};
-}`,
-  ].join('\n\n');
+/** Shared :hover, :active, :focus-visible and [data-state] rules for style.css. */
+export function interactiveStateRules(spec: CompactedDesignSpec): string {
+  const rules: Rule[] = [];
+  for (const component of spec.components) {
+    componentStateRules(rules, component);
+  }
+  for (const component of spec.components) {
+    if (spec.statefulSlugs.includes(component.slug)) statefulRules(rules, component);
+  }
+  push(rules, '.ds-switch[data-state="on"] .ds-switch-thumb', [
+    ['background-color', 'var(--ds-toggle-on-indicator)'],
+  ]);
+  push(rules, '.ds-switch[data-state="off"] .ds-switch-thumb', [
+    ['background-color', 'var(--ds-toggle-off-indicator)'],
+  ]);
+  return mergeRules(rules);
 }

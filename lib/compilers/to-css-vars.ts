@@ -4,9 +4,53 @@ import { cornerShapeDeclarations } from '@/lib/shape-utils';
 import { deriveColors, radiusCssVars } from '@/lib/token-utils';
 import type { ThemeTokens } from '@/types/theme';
 import { COMPONENT_KEYS } from '@/types/theme';
+import type { CompactedDesignSpec } from './compactor/types';
 
 export type CssVariableName = `--ds-${string}`;
 export type ThemeCssVars = CSSProperties & Record<CssVariableName, string>;
+
+/** Canonical palette order: authored colours win over derived aliases. */
+export const PALETTE_ORDER = [
+  '--ds-bg-page',
+  '--ds-bg-surface',
+  '--ds-bg-surface-alt',
+  '--ds-bg-inset',
+  '--ds-text-primary',
+  '--ds-text-secondary',
+  '--ds-text-inverse',
+  '--ds-accent-primary',
+  '--ds-accent-secondary',
+  '--ds-accent-highlight',
+  '--ds-border-color',
+  '--ds-success',
+  '--ds-warning',
+  '--ds-danger',
+  '--ds-on-accent',
+  '--ds-on-highlight',
+  '--ds-on-secondary',
+  '--ds-inset-text',
+] as const;
+
+const HEX_LITERAL = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+
+/** Map each palette colour literal to its canonical `--ds-*` token name. */
+export function paletteAliasMap(baseVars: Record<string, string>): Map<string, string> {
+  const byValue = new Map<string, string>();
+  for (const name of PALETTE_ORDER) {
+    const value = baseVars[name];
+    if (!value) continue;
+    const key = value.toLowerCase();
+    if (!byValue.has(key)) byValue.set(key, name);
+  }
+  return byValue;
+}
+
+/** Rewrite a hex literal to `var(--ds-*)` when it repeats a palette token. */
+export function paletteReference(value: string, aliases: ReadonlyMap<string, string>): string {
+  if (!HEX_LITERAL.test(value)) return value;
+  const name = aliases.get(value.toLowerCase());
+  return name ? `var(${name})` : value;
+}
 
 function componentVars(tokens: ThemeTokens): Record<string, string> {
   const vars: Record<string, string> = {};
@@ -144,6 +188,14 @@ export function tokensToCssVars(tokens: ThemeTokens): ThemeCssVars {
   vars['--ds-button-secondary-text'] = secondaryInk;
   vars['--ds-btn-secondary-text'] = secondaryInk;
 
+  // Replace every repeated palette literal with a reference to its canonical token.
+  const palette = paletteAliasMap(vars);
+  const definitions = new Set<string>(PALETTE_ORDER);
+  for (const [name, value] of Object.entries(vars)) {
+    if (definitions.has(name)) continue;
+    vars[name] = paletteReference(value, palette);
+  }
+
   return vars as ThemeCssVars;
 }
 
@@ -152,6 +204,53 @@ export const tokensToStyle = tokensToCssVars;
 /** Serialise all custom properties for the standalone style.css export. */
 export function tokensToDeclarationBlock(tokens: ThemeTokens, selector = ':root'): string {
   const vars = tokensToCssVars(tokens) as unknown as Record<string, string>;
+  const lines = Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`);
+  return `${selector} {\n${lines.join('\n')}\n}`;
+}
+
+/**
+ * Serialise the compacted token set into a single `:root` block: global base
+ * variables, shared component base, per-component deltas, aliases and image
+ * treatment variables. No duplicate root blocks are ever emitted.
+ */
+export function compactedDeclarationBlock(
+  spec: CompactedDesignSpec,
+  selector = ':root',
+  referencedCss?: string,
+): string {
+  const vars: Record<string, string> = {};
+  Object.assign(vars, spec.baseVars, spec.componentBaseVars);
+  for (const component of spec.components) Object.assign(vars, component.vars);
+  Object.assign(vars, spec.aliases, spec.imageVars);
+
+  if (referencedCss !== undefined) {
+    // Keep only variables the emitted rules actually resolve, then walk their
+    // values so aliases such as `--ds-card-bg: var(--ds-bg-surface)` survive.
+    const defined = new Set(Object.keys(vars));
+    const referenced = new Set<string>();
+    const collect = (text: string): void => {
+      for (const match of text.matchAll(/var\((--[\w-]+)/g)) {
+        if (defined.has(match[1])) referenced.add(match[1]);
+      }
+    };
+    collect(referencedCss);
+    const queue = [...referenced];
+    while (queue.length > 0) {
+      const name = queue.pop();
+      if (name === undefined) continue;
+      const value = vars[name];
+      if (!value) continue;
+      const before = referenced.size;
+      collect(value);
+      if (referenced.size > before) {
+        for (const next of referenced) if (!queue.includes(next)) queue.push(next);
+      }
+    }
+    for (const name of Object.keys(vars)) {
+      if (!referenced.has(name)) delete vars[name];
+    }
+  }
+
   const lines = Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`);
   return `${selector} {\n${lines.join('\n')}\n}`;
 }
