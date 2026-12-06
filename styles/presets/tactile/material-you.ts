@@ -6,7 +6,7 @@ export const materialYou = defineKitPreset({
   number: '85',
   name: '85. Google Material 3 Expressive',
   category: 'Tactile & Material',
-  era: '2021–present',
+  era: '2021-present',
   kicker: 'MATERIAL YOU // DYNAMIC COLOR',
   headline: 'Material You',
   subline:

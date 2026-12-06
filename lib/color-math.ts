@@ -193,7 +193,7 @@ export interface RgbColor {
   a: number;
 }
 
-/** Parse any CSS colour into 0–255 RGB + 0–1 alpha. */
+/** Parse any CSS colour into 0-255 RGB + 0-1 alpha. */
 export function hexToRgb(value: string): RgbColor {
   const parsed = parse(value);
   const rgb = parsed ? converter('rgb')(parsed) : undefined;

@@ -29,7 +29,7 @@ export const dazzle = definePreset({
   number: '51',
   name: '51. Dazzle Camouflage (WWI Razzle-Dazzle)',
   category: 'Esoteric & Fringe',
-  era: '1917–1919',
+  era: '1917-1919',
   kicker: 'ADMIRALTY // RAZZLE-DAZZLE',
   headline: 'DAZZLE CAMOUFLAGE',
   subline:

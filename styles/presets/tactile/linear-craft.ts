@@ -6,7 +6,7 @@ export const linearCraft = defineKitPreset({
   number: '84',
   name: '84. Linear Craft Obsidian',
   category: 'Tactile & Material',
-  era: '2019–present',
+  era: '2019-present',
   kicker: 'ISSUE LIN-104 // IN PROGRESS',
   headline: 'Linear Craft',
   subline:

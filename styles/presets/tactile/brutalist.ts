@@ -29,7 +29,7 @@ export const brutalist = definePreset({
   number: '40',
   name: '40. Brutalist Concrete & Monolith',
   category: 'Tactile & Material',
-  era: '1950s–1970s',
+  era: '1950s-1970s',
   kicker: 'BÉTON BRUT // MONOLITH 40',
   headline: 'RAW CONCRETE',
   subline:

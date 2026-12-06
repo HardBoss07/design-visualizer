@@ -6,7 +6,7 @@ export const memphisMilano = defineKitPreset({
   number: '69',
   name: '69. Memphis Milano',
   category: 'Print & Editorial',
-  era: '1981–1988',
+  era: '1981-1988',
   kicker: 'SOTTSASS // MILANO 1981',
   headline: 'Memphis Milano',
   subline:

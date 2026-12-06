@@ -30,7 +30,7 @@ export const frutiger = definePreset({
   number: '27',
   name: '27. Frutiger Metro / Vector Flourish (2000s)',
   category: 'Retro & Subculture',
-  era: '2004–2011',
+  era: '2004-2011',
   kicker: 'VECTOR GROOVE // WII & IPOD ERA',
   headline: 'Frutiger Metro',
   subline:

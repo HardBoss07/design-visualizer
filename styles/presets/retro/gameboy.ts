@@ -29,7 +29,7 @@ export const gameboy = definePreset({
   number: '32',
   name: '32. Game Boy DMG-01 Dot-Matrix LCD',
   category: 'Retro & Subculture',
-  era: '1989–1996',
+  era: '1989-1996',
   kicker: 'DOT MATRIX WITH STEREO SOUND',
   headline: 'DMG-01 POCKET LCD',
   subline:

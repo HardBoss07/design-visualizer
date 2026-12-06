@@ -30,7 +30,7 @@ export const glassmorphism = definePreset({
   number: '46',
   name: '46. Glassmorphism & Frosted Acrylic',
   category: 'Tactile & Material',
-  era: '2020–Present',
+  era: '2020-Present',
   kicker: 'BACKDROP-BLUR(18PX) // ACRYLIC',
   headline: 'Frosted Glassmorphism',
   subline:

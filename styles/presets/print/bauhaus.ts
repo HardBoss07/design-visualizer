@@ -29,7 +29,7 @@ export const bauhaus = definePreset({
   number: '11',
   name: '11. Constructivism & Bauhaus',
   category: 'Print & Editorial',
-  era: '1919–1933',
+  era: '1919-1933',
   kicker: 'FORM + FUNKTION // WEIMAR',
   headline: 'Bauhaus & Avant-Garde',
   subline:

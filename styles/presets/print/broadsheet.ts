@@ -29,7 +29,7 @@ export const broadsheet = definePreset({
   number: '13',
   name: '13. Newspaper Broadsheet & Financial Ledger',
   category: 'Print & Editorial',
-  era: '1888–Present',
+  era: '1888-Present',
   kicker: 'LONDON & ZÜRICH // FINAL EDITION',
   headline: 'The Financial Broadsheet',
   subline:

@@ -29,7 +29,7 @@ export const agitprop = definePreset({
   number: '17',
   name: '17. Soviet Space Propaganda / Agitprop',
   category: 'Print & Editorial',
-  era: '1957–1975',
+  era: '1957-1975',
   kicker: 'КОСМОС // SPUTNIK ORBIT 1957',
   headline: 'FORWARD TO THE STARS',
   subline:

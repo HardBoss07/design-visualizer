@@ -29,7 +29,7 @@ export const academia = definePreset({
   number: '42',
   name: '42. Dark Academia & Archival Museum',
   category: 'Tactile & Material',
-  era: '18th–19th Century',
+  era: '18th-19th Century',
   kicker: 'BIBLIOTHECA // SPECIMEN XXIV',
   headline: 'Archival Cabinet',
   subline:

@@ -6,7 +6,7 @@ export const deStijl = defineKitPreset({
   number: '68',
   name: '68. De Stijl Mondrian Grid',
   category: 'Print & Editorial',
-  era: '1917–1931',
+  era: '1917-1931',
   kicker: 'NIEUWE BEELDING // 1917',
   headline: 'De Stijl',
   subline:

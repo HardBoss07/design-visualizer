@@ -30,7 +30,7 @@ export const medieval = definePreset({
   number: '16',
   name: '16. Illuminated Medieval Manuscript',
   category: 'Print & Editorial',
-  era: '12th–15th Century',
+  era: '12th-15th Century',
   kicker: 'SCRIPTORIUM // FOLIO XII VERSO',
   headline: 'Codex Illuminatus',
   subline:

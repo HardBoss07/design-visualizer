@@ -29,7 +29,7 @@ export const japanese = definePreset({
   number: '14',
   name: '14. Japanese Packaging & Editorial Grid',
   category: 'Print & Editorial',
-  era: '1980s–Present',
+  era: '1980s-Present',
   kicker: '東京仕様 // MODULAR SPEC 14',
   headline: 'Tokyo Editorial Grid',
   subline:

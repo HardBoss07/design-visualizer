@@ -29,7 +29,7 @@ export const swiss = definePreset({
   number: '15',
   name: '15. Swiss Typographic Poster (International Style)',
   category: 'Print & Editorial',
-  era: '1950s–1960s',
+  era: '1950s-1960s',
   kicker: 'ZÜRICH // TONHALLE QUARTETT',
   headline: 'SWISS GRID SYSTEM',
   subline:

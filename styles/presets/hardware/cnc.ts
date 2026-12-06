@@ -29,7 +29,7 @@ export const cnc = definePreset({
   number: '08',
   name: '8. CNC & Industrial G-Code Pendant',
   category: 'Hardware & Tech',
-  era: '1990s–Present',
+  era: '1990s-Present',
   kicker: 'G01 X142.80 Y-04.12 Z0.00',
   headline: 'CNC Mill Controller',
   subline:

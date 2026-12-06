@@ -6,7 +6,7 @@ export const artNouveau = defineKitPreset({
   number: '67',
   name: '67. Art Nouveau Mucha Poster',
   category: 'Print & Editorial',
-  era: '1890–1910',
+  era: '1890-1910',
   kicker: 'SALON DES CENT // 1896',
   headline: 'Art Nouveau',
   subline:

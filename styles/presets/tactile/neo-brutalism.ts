@@ -6,7 +6,7 @@ export const neoBrutalism = defineKitPreset({
   number: '87',
   name: '87. Gumroad / Figma Neo-Brutalism',
   category: 'Tactile & Material',
-  era: '2020–present',
+  era: '2020-present',
   kicker: 'NO BS // BUY NOW',
   headline: 'Neo-Brutalism',
   subline:

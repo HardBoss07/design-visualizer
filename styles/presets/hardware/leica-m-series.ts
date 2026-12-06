@@ -6,7 +6,7 @@ export const leicaMSeries = defineKitPreset({
   number: '62',
   name: '62. Leica M-Series Rangefinder',
   category: 'Hardware & Tech',
-  era: '1954–present',
+  era: '1954-present',
   kicker: 'ISO 400 // f/2 // 1/125',
   headline: 'Leica M-Series',
   subline:

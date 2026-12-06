@@ -30,7 +30,7 @@ export const hifi = definePreset({
   number: '04',
   name: '4. Analog Hi-Fi & Rackmount Audio',
   category: 'Hardware & Tech',
-  era: '1972–1979',
+  era: '1972-1979',
   kicker: 'STEREO RECEIVER // 104.5 MHz',
   headline: 'Analog Hi-Fi',
   subline:

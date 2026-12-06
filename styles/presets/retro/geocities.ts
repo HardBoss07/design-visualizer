@@ -29,7 +29,7 @@ export const geocities = definePreset({
   number: '25',
   name: '25. Early Web / Geocities Brutalism (Web 1.0)',
   category: 'Retro & Subculture',
-  era: '1994–1999',
+  era: '1994-1999',
   kicker: '★ WELCOME TO MY HOMEPAGE ★ [HIT COUNTER: 004819]',
   headline: 'Web 1.0 CyberZone',
   subline:

@@ -6,7 +6,7 @@ export const celestialAstrolabe = defineKitPreset({
   number: '97',
   name: '97. Celestial Astrolabe & Star Atlas',
   category: 'Esoteric & Fringe',
-  era: '900–1600',
+  era: '900-1600',
   kicker: 'ASTROLABIUM // LAT 48°',
   headline: 'Celestial Astrolabe',
   subline:

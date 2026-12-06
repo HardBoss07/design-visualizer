@@ -29,7 +29,7 @@ export const chalkboard = definePreset({
   number: '50',
   name: '50. Chalkboard & Classroom Slate',
   category: 'Tactile & Material',
-  era: '1801–Present',
+  era: '1801-Present',
   kicker: 'LECTURE HALL IV // CHALK & SLATE',
   headline: 'Slate & Pastel Chalk',
   subline:

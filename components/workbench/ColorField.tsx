@@ -22,7 +22,7 @@ interface ColorFieldProps {
   defaultOpen?: boolean;
 }
 
-/** Native wheel + HEX + full RGB 0–255 + alpha for any token. */
+/** Native wheel + HEX + full RGB 0-255 + alpha for any token. */
 export function ColorField({
   label,
   value,

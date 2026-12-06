@@ -29,7 +29,7 @@ export const neumorphism = definePreset({
   number: '39',
   name: '39. Neumorphism 2.0 / Soft Clay',
   category: 'Tactile & Material',
-  era: '2020–Present',
+  era: '2020-Present',
   kicker: 'EXTRUDED POLYMER // SOFT UI',
   headline: 'Neumorphism 2.0',
   subline:

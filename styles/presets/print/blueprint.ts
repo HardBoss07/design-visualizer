@@ -29,7 +29,7 @@ export const blueprint = definePreset({
   number: '12',
   name: '12. Blueprint & Architectural Drafting',
   category: 'Print & Editorial',
-  era: '1842–1980s',
+  era: '1842-1980s',
   kicker: 'DWG NO. A-104 // SCALE 1:50',
   headline: 'Cyanotype Blueprint',
   subline:

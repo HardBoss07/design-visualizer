@@ -6,7 +6,7 @@ export const cdjMixer = defineKitPreset({
   number: '65',
   name: '65. Pioneer CDJ / DJ Mixer',
   category: 'Hardware & Tech',
-  era: '2001–present',
+  era: '2001-present',
   kicker: 'BPM 128.0 // MASTER OUT',
   headline: 'Club CDJ Mixer',
   subline:

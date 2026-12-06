@@ -29,7 +29,7 @@ export const braille = definePreset({
   number: '54',
   name: '54. Braille & Tactile Embossed Plate',
   category: 'Esoteric & Fringe',
-  era: '1824–Present',
+  era: '1824-Present',
   kicker: '⠞⠁⠉⠞⠊⠇⠑ // EMBOSSED 6-DOT CELL',
   headline: 'Tactile Embossed Relief',
   subline:

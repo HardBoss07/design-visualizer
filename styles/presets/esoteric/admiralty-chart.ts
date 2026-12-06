@@ -6,7 +6,7 @@ export const admiraltyChart = defineKitPreset({
   number: '94',
   name: '94. Admiralty Nautical Chart',
   category: 'Esoteric & Fringe',
-  era: '1795–present',
+  era: '1795-present',
   kicker: 'ADMIRALTY // CHART 2450',
   headline: 'Admiralty Chart',
   subline:

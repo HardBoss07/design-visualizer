@@ -30,7 +30,7 @@ export const winamp = definePreset({
   number: '36',
   name: '36. Winamp 2.9 Classic Skin',
   category: 'Retro & Subculture',
-  era: '1997–2003',
+  era: '1997-2003',
   kicker: '128 KBPS // 44 KHZ // STEREO',
   headline: 'WINAMP CLASSIC 2.9',
   subline:

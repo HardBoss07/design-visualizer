@@ -29,7 +29,7 @@ export const boardingpass = definePreset({
   number: '18',
   name: '18. Vintage Airline Boarding Pass & Baggage Tag',
   category: 'Print & Editorial',
-  era: '1970s–1990s',
+  era: '1970s-1990s',
   kicker: 'ZRH ✈ JFK // SEAT 04A // GATE B12',
   headline: 'BOARDING PASS // PAN-AM',
   subline:

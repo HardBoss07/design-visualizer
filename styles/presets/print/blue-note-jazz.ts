@@ -6,7 +6,7 @@ export const blueNoteJazz = defineKitPreset({
   number: '73',
   name: '73. Blue Note Jazz / Reid Miles',
   category: 'Print & Editorial',
-  era: '1956–1967',
+  era: '1956-1967',
   kicker: 'BLUE NOTE // 1500 SERIES',
   headline: 'Blue Note Jazz',
   subline:

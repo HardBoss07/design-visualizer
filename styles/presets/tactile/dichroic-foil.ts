@@ -6,7 +6,7 @@ export const dichroicFoil = defineKitPreset({
   number: '91',
   name: '91. Iridescent Dichroic Foil',
   category: 'Tactile & Material',
-  era: '2020–present',
+  era: '2020-present',
   kicker: 'PRISM // FOLIO 07',
   headline: 'Dichroic Foil',
   subline:

@@ -6,7 +6,7 @@ export const fluentMica = defineKitPreset({
   number: '86',
   name: '86. Windows 11 Fluent Mica',
   category: 'Tactile & Material',
-  era: '2021–present',
+  era: '2021-present',
   kicker: 'FLUENT // MICA MATERIAL',
   headline: 'Fluent Mica',
   subline:

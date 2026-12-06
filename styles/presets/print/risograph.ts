@@ -29,7 +29,7 @@ export const risograph = definePreset({
   number: '10',
   name: '10. Risograph & Indie Zine',
   category: 'Print & Editorial',
-  era: '1986–Present',
+  era: '1986-Present',
   kicker: 'SOY INK // DRUM 01 + 02',
   headline: 'Risograph Zine',
   subline:

@@ -30,7 +30,7 @@ export const oscilloscope = definePreset({
   number: '05',
   name: '5. Oscilloscope & Vector CRT (Tektronix)',
   category: 'Hardware & Tech',
-  era: '1960s–1980s',
+  era: '1960s-1980s',
   kicker: 'CH1 50mV/DIV // TIME 10µs',
   headline: 'Phosphor Oscilloscope',
   subline:

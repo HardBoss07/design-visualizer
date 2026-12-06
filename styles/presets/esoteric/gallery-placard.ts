@@ -6,7 +6,7 @@ export const galleryPlacard = defineKitPreset({
   number: '98',
   name: '98. White-Cube Museum Placard',
   category: 'Esoteric & Fringe',
-  era: '1970–present',
+  era: '1970-present',
   kicker: 'ROOM 04 // CAT. 118',
   headline: 'Gallery Placard',
   subline:

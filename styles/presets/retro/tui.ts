@@ -29,7 +29,7 @@ export const tui = definePreset({
   number: '24',
   name: '24. TUI (Text User Interface) / Ncurses',
   category: 'Retro & Subculture',
-  era: '1980s–Present',
+  era: '1980s-Present',
   kicker: '[F1] HELP  [F2] MENU  [F10] QUIT',
   headline: '┌─ NCURSES TUI ─┐',
   subline:

@@ -30,7 +30,7 @@ export const cassette = definePreset({
   number: '01',
   name: '1. Cassette Futurism (Formicapunk)',
   category: 'Hardware & Tech',
-  era: '1970s–1982',
+  era: '1970s-1982',
   kicker: 'NOSTROMO // DECK-04',
   headline: 'Cassette Futurism',
   subline:

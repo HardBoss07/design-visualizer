@@ -6,7 +6,7 @@ export const popArtBenday = defineKitPreset({
   number: '70',
   name: '70. Pop Art Ben-Day Halftone',
   category: 'Print & Editorial',
-  era: '1962–1970',
+  era: '1962-1970',
   kicker: 'POP! // 25¢',
   headline: 'Pop Art Ben-Day',
   subline:

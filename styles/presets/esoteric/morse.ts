@@ -29,7 +29,7 @@ export const morse = definePreset({
   number: '53',
   name: '53. Morse Code & Telegraph Ticker Tape',
   category: 'Esoteric & Fringe',
-  era: '1844–1950s',
+  era: '1844-1950s',
   kicker: '−·−· −−·− // WESTERN UNION',
   headline: 'TELEGRAPH TICKER',
   subline:

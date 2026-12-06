@@ -28,9 +28,9 @@ const ai: AiDirectives = {
 export const vaporwave = definePreset({
   id: 'vaporwave',
   number: '28',
-  name: '28. Vaporwave / Mallsoft (1980s–90s Nostalgia)',
+  name: '28. Vaporwave / Mallsoft (1980s-90s Nostalgia)',
   category: 'Retro & Subculture',
-  era: '1988–1995 / 2012',
+  era: '1988-1995 / 2012',
   kicker: 'エステティック // PLAZA VIRTUAL 1994',
   headline: 'VAPORWAVE PLAZA',
   subline:

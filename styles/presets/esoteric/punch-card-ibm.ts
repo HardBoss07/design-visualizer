@@ -6,7 +6,7 @@ export const punchCardIbm = defineKitPreset({
   number: '99',
   name: '99. IBM Hollerith Punch Card',
   category: 'Esoteric & Fringe',
-  era: '1928–1970',
+  era: '1928-1970',
   kicker: 'IBM 80-COL // JOB 0421',
   headline: 'IBM Punch Card',
   subline:

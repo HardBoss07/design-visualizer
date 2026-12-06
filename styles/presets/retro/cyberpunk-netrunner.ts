@@ -6,7 +6,7 @@ export const cyberpunkNetrunner = defineKitPreset({
   number: '80',
   name: '80. Cyberpunk Netrunner HUD',
   category: 'Retro & Subculture',
-  era: '1984–present',
+  era: '1984-present',
   kicker: 'ICE // BREACH PROTOCOL',
   headline: 'Cyberpunk Netrunner',
   subline:

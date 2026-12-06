@@ -29,7 +29,7 @@ export const topographic = definePreset({
   number: '48',
   name: '48. Topographic Relief Map (Cartography)',
   category: 'Tactile & Material',
-  era: '18th Century–Present',
+  era: '18th Century-Present',
   kicker: "SWISSTOPO // ELEV. 2,840m // 47°30'N",
   headline: 'Topographic Survey',
   subline:

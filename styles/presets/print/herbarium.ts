@@ -29,7 +29,7 @@ export const herbarium = definePreset({
   number: '21',
   name: '21. Botanical Herbarium & Apothecary Label',
   category: 'Print & Editorial',
-  era: '18th–19th Century',
+  era: '18th-19th Century',
   kicker: 'FLORA HELVETICA // SPECIMEN No. 412',
   headline: 'Herbarium Catalog',
   subline:

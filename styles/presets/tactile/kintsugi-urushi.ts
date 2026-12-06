@@ -6,7 +6,7 @@ export const kintsugiUrushi = defineKitPreset({
   number: '90',
   name: '90. Kintsugi Gold-Repaired Lacquer',
   category: 'Tactile & Material',
-  era: '15th century–present',
+  era: '15th century-present',
   kicker: 'URUSHI // KIN-TSUGI',
   headline: 'Kintsugi Urushi',
   subline:

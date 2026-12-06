@@ -6,7 +6,7 @@ export const penguinTriband = defineKitPreset({
   number: '72',
   name: '72. Penguin Tri-Band Paperback',
   category: 'Print & Editorial',
-  era: '1935–1960',
+  era: '1935-1960',
   kicker: 'PENGUIN BOOKS // 1935',
   headline: 'Penguin Tri-Band',
   subline:

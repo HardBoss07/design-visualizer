@@ -6,7 +6,7 @@ export const macOsAqua = defineKitPreset({
   number: '75',
   name: '75. Mac OS X Tiger Aqua',
   category: 'Retro & Subculture',
-  era: '2001–2009',
+  era: '2001-2009',
   kicker: 'AQUA // MAC OS X 10.4',
   headline: 'Mac OS X Aqua',
   subline:

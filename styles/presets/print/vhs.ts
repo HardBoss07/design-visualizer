@@ -29,7 +29,7 @@ export const vhs = definePreset({
   number: '19',
   name: '19. VHS Sleeve & Rental Store Sticker',
   category: 'Print & Editorial',
-  era: '1982–1998',
+  era: '1982-1998',
   kicker: 'BE KIND, PLEASE REWIND // T-120',
   headline: 'HI-FI STEREO VHS',
   subline:

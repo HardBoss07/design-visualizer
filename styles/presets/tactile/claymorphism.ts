@@ -29,7 +29,7 @@ export const claymorphism = definePreset({
   number: '45',
   name: '45. Claymorphism / Tactile Toy Plastic',
   category: 'Tactile & Material',
-  era: '2021–Present',
+  era: '2021-Present',
   kicker: 'SOFT VINYL // PLAYFUL 3D',
   headline: 'Claymorphism 3D',
   subline:

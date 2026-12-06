@@ -30,7 +30,7 @@ export const solarpunk = definePreset({
   number: '43',
   name: '43. Solarpunk / Botanical Tech',
   category: 'Tactile & Material',
-  era: '2030s–Future',
+  era: '2030s-Future',
   kicker: 'MICROGRID // CANOPY HARVEST',
   headline: 'Solarpunk Canopy',
   subline:

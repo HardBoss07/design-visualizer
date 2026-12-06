@@ -6,7 +6,7 @@ export const scandinavianLinen = defineKitPreset({
   number: '89',
   name: '89. Scandinavian Birch & Linen',
   category: 'Tactile & Material',
-  era: '1950–present',
+  era: '1950-present',
   kicker: 'HEM // LJUS & LIN',
   headline: 'Scandinavian Linen',
   subline:

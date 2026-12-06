@@ -29,7 +29,7 @@ export const eink = definePreset({
   number: '38',
   name: '38. E-Ink & Paperlike Calm Tech',
   category: 'Tactile & Material',
-  era: '2007–Present',
+  era: '2007-Present',
   kicker: 'REFLECTIVE DISPLAY // 300 PPI',
   headline: 'E-Ink Calm Tech',
   subline:

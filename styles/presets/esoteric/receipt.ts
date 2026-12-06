@@ -29,7 +29,7 @@ export const receipt = definePreset({
   number: '56',
   name: '56. Supermarket Receipt / Thermal POS Printout',
   category: 'Esoteric & Fringe',
-  era: '1980s–Present',
+  era: '1980s-Present',
   kicker: 'REG #04 // CASHIER: 019 // THANK YOU',
   headline: 'THERMAL POS RECEIPT',
   subline:

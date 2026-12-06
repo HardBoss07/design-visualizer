@@ -6,7 +6,7 @@ export const teenageOp1 = defineKitPreset({
   number: '58',
   name: '58. Teenage Engineering OP-1',
   category: 'Hardware & Tech',
-  era: '2010–present',
+  era: '2010-present',
   kicker: 'PORTABLE SYNTHESIZER // OP-1',
   headline: 'Teenage Engineering',
   subline:

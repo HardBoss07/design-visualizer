@@ -6,7 +6,7 @@ export const xeroxPunkZine = defineKitPreset({
   number: '74',
   name: '74. 1977 Xerox Punk Zine',
   category: 'Print & Editorial',
-  era: '1976–1979',
+  era: '1976-1979',
   kicker: 'SNIFFIN’ GLUE // ISSUE 01',
   headline: 'Xerox Punk Zine',
   subline:

@@ -30,7 +30,7 @@ export const acid = definePreset({
   number: '26',
   name: '26. Gen-X Soft Club / Acid Graphics (90s)',
   category: 'Retro & Subculture',
-  era: '1995–2001',
+  era: '1995-2001',
   kicker: 'WIPEOUT // ANTI-GRAVITY LEAGUE',
   headline: 'ACID CHROME 99',
   subline:

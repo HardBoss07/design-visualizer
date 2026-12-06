@@ -29,7 +29,7 @@ export const wabisabi = definePreset({
   number: '41',
   name: '41. Wabi-Sabi & Organic Craft',
   category: 'Tactile & Material',
-  era: '15th Century–Present',
+  era: '15th Century-Present',
   kicker: '侘寂 // HANDMADE WASHI & CLAY',
   headline: 'Wabi-Sabi Craft',
   subline:

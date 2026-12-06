@@ -6,7 +6,7 @@ export const artDeco1925 = defineKitPreset({
   number: '66',
   name: '66. Art Deco Gatsby 1925',
   category: 'Print & Editorial',
-  era: '1925–1939',
+  era: '1925-1939',
   kicker: 'THE GREAT GATSBY // 1925',
   headline: 'Art Deco 1925',
   subline:

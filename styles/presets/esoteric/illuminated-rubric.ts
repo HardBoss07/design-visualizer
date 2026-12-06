@@ -6,7 +6,7 @@ export const illuminatedRubric = defineKitPreset({
   number: '96',
   name: '96. Medieval Illuminated Rubrication',
   category: 'Esoteric & Fringe',
-  era: '1100–1450',
+  era: '1100-1450',
   kicker: 'INCIPIT // FOLIO 12R',
   headline: 'Illuminated Rubric',
   subline:

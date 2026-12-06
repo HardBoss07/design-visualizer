@@ -6,7 +6,7 @@ export const vinylTestPress = defineKitPreset({
   number: '100',
   name: '100. White-Label Vinyl Test Pressing',
   category: 'Esoteric & Fringe',
-  era: '1950–present',
+  era: '1950-present',
   kicker: 'TEST PRESS // TP-004',
   headline: 'Vinyl Test Press',
   subline:

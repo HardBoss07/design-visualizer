@@ -30,7 +30,7 @@ export const sonar = definePreset({
   number: '09',
   name: '9. Submarine Sonar & Bathymetry',
   category: 'Hardware & Tech',
-  era: 'Cold War–Present',
+  era: 'Cold War-Present',
   kicker: 'BEARING 248° // DEPTH 1,420m',
   headline: 'Abyssal Sonar Sweep',
   subline:

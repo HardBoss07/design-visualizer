@@ -6,7 +6,7 @@ export const biometricPassport = defineKitPreset({
   number: '93',
   name: '93. Swiss Biometric Passport',
   category: 'Esoteric & Fringe',
-  era: '2006–present',
+  era: '2006-present',
   kicker: 'PASSPORT // CHE-0000000',
   headline: 'Biometric Passport',
   subline:

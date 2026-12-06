@@ -29,7 +29,7 @@ export const splitflap = definePreset({
   number: '37',
   name: '37. Flip-Dot / Split-Flap Departure Board',
   category: 'Retro & Subculture',
-  era: '1956–1990s',
+  era: '1956-1990s',
   kicker: 'TRACK 04 // ZÜRICH HB // ON TIME',
   headline: 'SOLARI DEPARTURES',
   subline:

@@ -29,7 +29,7 @@ export const eurorack = definePreset({
   number: '07',
   name: '7. Modular Eurorack Synthesizer',
   category: 'Hardware & Tech',
-  era: '1995–Present',
+  era: '1995-Present',
   kicker: '3U // 84HP // CV/GATE PATCH',
   headline: 'Modular Eurorack',
   subline:

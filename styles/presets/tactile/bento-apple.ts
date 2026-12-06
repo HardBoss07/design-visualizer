@@ -6,7 +6,7 @@ export const bentoApple = defineKitPreset({
   number: '92',
   name: '92. Modular Bento Grid',
   category: 'Tactile & Material',
-  era: '2022–present',
+  era: '2022-present',
   kicker: 'BENTO // SYSTEM 04',
   headline: 'Bento Grid',
   subline:

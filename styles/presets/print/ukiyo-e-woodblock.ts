@@ -6,7 +6,7 @@ export const ukiyoEWoodblock = defineKitPreset({
   number: '71',
   name: '71. Ukiyo-e Woodblock Print',
   category: 'Print & Editorial',
-  era: '1750–1850',
+  era: '1750-1850',
   kicker: 'KANAGAWA // GREAT WAVE',
   headline: 'Ukiyo-e Woodblock',
   subline:

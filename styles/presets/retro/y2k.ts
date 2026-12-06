@@ -30,7 +30,7 @@ export const y2k = definePreset({
   number: '29',
   name: '29. Y2K Liquid Chrome & Cybercore',
   category: 'Retro & Subculture',
-  era: '1999–2003',
+  era: '1999-2003',
   kicker: 'MILLENNIUM // CYBERCORE 2000',
   headline: 'Liquid Chrome Y2K',
   subline:

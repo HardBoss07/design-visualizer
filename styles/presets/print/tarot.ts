@@ -29,7 +29,7 @@ export const tarot = definePreset({
   number: '20',
   name: '20. Tarot & Occult Woodcut Engraving',
   category: 'Print & Editorial',
-  era: '15th–19th Century',
+  era: '15th-19th Century',
   kicker: 'ARCANA MAJOR // XXI - THE WORLD',
   headline: 'Woodcut Arcana',
   subline:
