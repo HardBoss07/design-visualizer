@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Design Visualizer preview stage.
+   Every rule below consumes ONLY CSS custom properties injected by
+   lib/compilers/to-css-vars.ts. No preset-specific selectors live here.
+   ========================================================================== */
+
+.ds-stage {
+  position: relative;
+  min-height: 100%;
+  background-color: var(--ds-bg-page);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-body);
+  isolation: isolate;
+}
+
+.ds-stage *,
+.ds-stage *::before,
+.ds-stage *::after {
+  box-sizing: border-box;
+}
+
+.ds-stage-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--ds-texture-opacity);
+}
+
+.ds-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ds-surface,
+.ds-surface-alt,
+.ds-inset {
+  position: relative;
+  transition:
+    background-color var(--ds-transition-speed) ease,
+    color var(--ds-transition-speed) ease,
+    border-color var(--ds-transition-speed) ease,
+    box-shadow var(--ds-transition-speed) ease,
+    border-radius var(--ds-transition-speed) ease;
+}
+
+.ds-surface {
+  background-color: var(--ds-card-bg);
+  border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color);
+  border-radius: var(--ds-card-radius);
+  corner-shape: var(--ds-card-corner-shape);
+  clip-path: var(--ds-card-clip-path);
+  box-shadow: var(--ds-card-shadow);
+}
+
+.ds-surface-alt {
+  background-color: var(--ds-bg-surface-alt);
+  border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-border-color);
+  border-radius: var(--ds-card-radius);
+  corner-shape: var(--ds-card-corner-shape);
+  clip-path: var(--ds-card-clip-path);
+}
+
+.ds-inset {
+  background-color: var(--ds-bg-inset);
+  color: var(--ds-inset-text);
+  border: var(--ds-input-border-width) var(--ds-input-border-style) var(--ds-border-color);
+  border-radius: var(--ds-input-radius);
+  corner-shape: var(--ds-input-corner-shape);
+  clip-path: var(--ds-input-clip-path);
+  font-family: var(--ds-font-mono);
+}
+
+.ds-headline {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  text-transform: var(--ds-headline-transform);
+  letter-spacing: var(--ds-headline-tracking);
+  font-weight: var(--ds-headline-weight);
+  line-height: 0.98;
+}
+
+.ds-display {
+  font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+}
+
+.ds-heading {
+  font-size: 1.5rem;
+}
+
+.ds-eyebrow {
+  font-family: var(--ds-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.ds-mono {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--ds-accent-primary);
+  color: var(--ds-kicker-text, var(--ds-on-accent));
+  border: var(--ds-badge-border-width) var(--ds-badge-border-style) var(--ds-border-color);
+  border-radius: var(--ds-badge-radius);
+  corner-shape: var(--ds-badge-corner-shape);
+  clip-path: var(--ds-badge-clip-path);
+  font-family: var(--ds-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--ds-badge-bg);
+  color: var(--ds-badge-text);
+  border: var(--ds-badge-border-width) var(--ds-badge-border-style) var(--ds-badge-border-color);
+  border-radius: var(--ds-badge-radius);
+  corner-shape: var(--ds-badge-corner-shape);
+  clip-path: var(--ds-badge-clip-path);
+  font-family: var(--ds-font-mono);
+  font-size: 0.7rem;
+}
+
+.ds-btn-primary,
+.ds-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: var(--ds-font-mono);
+  font-size: 0.74rem;
+  padding: 0.55rem 0.9rem;
+  transition:
+    transform 120ms ease,
+    background-color var(--ds-transition-speed) ease,
+    box-shadow var(--ds-transition-speed) ease;
+}
+
+.ds-btn-primary {
+  background-color: var(--ds-button-primary-bg);
+  color: var(--ds-btn-primary-text, var(--ds-button-primary-text));
+  border: var(--ds-button-primary-border-width) var(--ds-button-primary-border-style)
+    var(--ds-button-primary-border-color);
+  border-radius: var(--ds-button-primary-radius);
+  corner-shape: var(--ds-button-primary-corner-shape);
+  clip-path: var(--ds-button-primary-clip-path);
+  box-shadow: var(--ds-button-primary-shadow);
+  font-weight: 700;
+}
+
+.ds-btn-secondary {
+  background-color: var(--ds-button-secondary-bg);
+  color: var(--ds-btn-secondary-text, var(--ds-button-secondary-text));
+  border: var(--ds-button-secondary-border-width) var(--ds-button-secondary-border-style)
+    var(--ds-button-secondary-border-color);
+  border-radius: var(--ds-button-secondary-radius);
+  corner-shape: var(--ds-button-secondary-corner-shape);
+  clip-path: var(--ds-button-secondary-clip-path);
+  box-shadow: var(--ds-button-secondary-shadow);
+  font-weight: 600;
+}
+
+.ds-btn-primary:hover,
+.ds-btn-secondary:hover {
+  filter: brightness(1.06);
+}
+
+.ds-btn-primary:active,
+.ds-btn-secondary:active {
+  transform: translateY(2px);
+}
+
+.ds-input {
+  width: 100%;
+  background-color: var(--ds-input-bg);
+  color: var(--ds-input-text);
+  border: var(--ds-input-border-width) var(--ds-input-border-style) var(--ds-input-border-color);
+  border-radius: var(--ds-input-radius);
+  corner-shape: var(--ds-input-corner-shape);
+  clip-path: var(--ds-input-clip-path);
+  font-family: var(--ds-font-mono);
+  font-size: 0.74rem;
+  padding: 0.55rem 0.7rem;
+  outline: none;
+}
+
+.ds-input:focus {
+  border-color: var(--ds-input-hover-border);
+  outline: var(--ds-input-focus-width) solid var(--ds-input-focus-color);
+  outline-offset: var(--ds-input-focus-offset);
+}

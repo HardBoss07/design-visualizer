@@ -1,0 +1,81 @@
+@media (max-width: 1024px) {
+  .ds-canvas {
+    max-width: var(--ds-tablet-container-max);
+    padding: var(--ds-tablet-padding);
+    gap: 1.15rem;
+  }
+  .ds-grid-3 {
+    grid-template-columns: repeat(var(--ds-tablet-columns), minmax(0, 1fr));
+  }
+  .ds-grid-2,
+  .ds-grid-4,
+  .ds-form-grid {
+    grid-template-columns: repeat(var(--ds-tablet-columns), minmax(0, 1fr));
+  }
+  .ds-display {
+    font-size: var(--ds-tablet-display-size);
+  }
+  .ds-heading {
+    font-size: var(--ds-tablet-heading-size);
+  }
+  .ds-stage {
+    font-size: var(--ds-tablet-body-size);
+  }
+  .ds-hero-body,
+  .ds-panel {
+    padding: var(--ds-tablet-surface-padding);
+  }
+  .ds-specimen-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-canvas {
+    max-width: var(--ds-mobile-container-max);
+    padding: var(--ds-mobile-padding);
+  }
+  .ds-grid-3,
+  .ds-grid-2,
+  .ds-grid-4,
+  .ds-form-grid,
+  .ds-specimen-grid {
+    grid-template-columns: repeat(var(--ds-mobile-columns), minmax(0, 1fr));
+  }
+  .ds-display {
+    font-size: var(--ds-mobile-display-size);
+  }
+  .ds-heading {
+    font-size: var(--ds-mobile-heading-size);
+  }
+  .ds-stage {
+    font-size: var(--ds-mobile-body-size);
+  }
+  .ds-hero-body,
+  .ds-panel {
+    padding: var(--ds-mobile-surface-padding);
+  }
+  .ds-hero-top {
+    flex-direction: column;
+  }
+  .ds-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ds-tab-row {
+    width: 100%;
+  }
+  .ds-hero-stamp {
+    width: 100%;
+    text-align: left;
+  }
+  .ds-btn-primary,
+  .ds-btn-secondary,
+  .ds-input,
+  .ds-switch {
+    min-height: var(--ds-touch-target);
+  }
+  .ds-switch {
+    min-width: var(--ds-touch-target);
+  }
+}

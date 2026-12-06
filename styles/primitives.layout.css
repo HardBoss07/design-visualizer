@@ -1,0 +1,140 @@
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Uniform card rhythm across all 100 presets. */
+.ds-panel {
+  padding: var(--card-pad, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ds-panel > * {
+  margin-block: 0;
+}
+
+.ds-panel h2,
+.ds-panel h3,
+.ds-panel p {
+  margin-block: 0;
+}
+
+.ds-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);
+}
+
+.ds-card-title,
+.ds-card-desc {
+  margin: 0;
+}
+
+.ds-card-widget {
+  margin-block: 8px;
+}
+
+.ds-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ds-hero {
+  overflow: hidden;
+}
+
+.ds-hero-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ds-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ds-hero-motifs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);
+  padding-top: 0.85rem;
+}
+
+.ds-hero-stamp {
+  min-width: 10.5rem;
+  padding: 0.55rem 0.8rem;
+  text-align: right;
+}
+
+.ds-metric-track {
+  height: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--ds-border-color) 55%, transparent);
+  padding: 2px;
+}
+
+.ds-metric-fill {
+  height: 100%;
+  background-color: var(--ds-accent-highlight);
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ds-specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ds-swatch {
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-badge-radius);
+  padding: 0.5rem;
+  min-height: 4.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--ds-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ds-swatch-dot {
+  height: 1.15rem;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ds-border-color) 55%, transparent);
+}

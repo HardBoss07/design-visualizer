@@ -1,0 +1,194 @@
+/* Navigation, form controls and data ledger primitives. */
+
+.ds-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 45%, transparent);
+}
+
+.ds-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--ds-font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ds-nav-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--ds-accent-primary);
+  color: var(--ds-on-accent);
+  border: var(--ds-badge-border-width) var(--ds-badge-border-style)
+    var(--ds-button-primary-border-color);
+  border-radius: var(--ds-badge-radius);
+  corner-shape: var(--ds-badge-corner-shape);
+  clip-path: var(--ds-badge-clip-path);
+  font-family: var(--ds-font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.ds-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ds-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--ds-tab-bg);
+  color: var(--ds-tab-text);
+  border: var(--ds-tab-border-width) var(--ds-tab-border-style) var(--ds-tab-border-color);
+  border-radius: var(--ds-tab-radius);
+  corner-shape: var(--ds-tab-corner-shape);
+  clip-path: var(--ds-tab-clip-path);
+  padding: 0.42rem 0.72rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-transition-speed) ease,
+    color var(--ds-transition-speed) ease;
+}
+
+.ds-tab[data-state='on'] {
+  background-color: var(--ds-tab-on-bg);
+  color: var(--ds-tab-on-text);
+  border-color: var(--ds-tab-on-border);
+}
+
+.ds-tab-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+  opacity: 0.7;
+}
+
+.ds-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.ds-breadcrumbs span[aria-current='page'] {
+  color: var(--ds-accent-primary);
+  opacity: 1;
+}
+
+.ds-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--ds-border-color) 60%, transparent);
+  border-radius: 9999px;
+  background-color: var(--ds-bg-surface-alt);
+  color: var(--ds-text-secondary);
+  font-family: var(--ds-font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ds-pill[aria-pressed='true'] {
+  background-color: var(--ds-accent-primary);
+  color: var(--ds-on-accent);
+  border-color: var(--ds-accent-primary);
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ds-font-mono);
+  font-size: 0.66rem;
+}
+
+.ds-table th {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.ds-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 30%, transparent);
+}
+
+.ds-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.ds-table tbody tr:hover {
+  background-color: var(--ds-card-hover-bg);
+  color: var(--ds-card-hover-text);
+}
+
+.ds-status {
+  display: inline-flex;
+  padding: 0.12rem 0.4rem;
+  border-radius: 9999px;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-status[data-tone='success'] {
+  background-color: var(--ds-success);
+  color: #fff;
+}
+
+.ds-status[data-tone='warning'] {
+  background-color: var(--ds-warning);
+  color: #111;
+}
+
+.ds-status[data-tone='danger'] {
+  background-color: var(--ds-danger);
+  color: #fff;
+}
+
+.ds-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1.1rem;
+}
+
+.ds-spark-bar {
+  flex: 1;
+  min-width: 2px;
+  background-color: var(--ds-accent-primary);
+  border-radius: 1px 1px 0 0;
+}

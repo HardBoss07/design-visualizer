@@ -1,0 +1,19 @@
+/* Opt-in signature trinket layer. Nothing here renders unless
+   <PresetOrnamentLayer /> is mounted with trinketsEnabled = true.
+   The layer always sits behind the preview canvas and never captures input. */
+
+.dv-ornament {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dv-ornament svg {
+  display: block;
+}
+
+.dv-ornament > * {
+  pointer-events: none;
+}

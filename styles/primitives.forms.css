@@ -1,0 +1,116 @@
+/* Form controls: fields, valid/error states, checkboxes, radios and ranges. */
+
+.ds-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.ds-label {
+  font-family: var(--ds-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.ds-select {
+  width: 100%;
+  background-color: var(--ds-input-bg);
+  color: var(--ds-input-text);
+  border: var(--ds-input-border-width) var(--ds-input-border-style) var(--ds-input-border-color);
+  border-radius: var(--ds-input-radius);
+  corner-shape: var(--ds-input-corner-shape);
+  font-family: var(--ds-font-mono);
+  font-size: 0.7rem;
+  padding: 0.5rem 0.6rem;
+  outline: none;
+}
+
+.ds-select:focus-visible {
+  outline: var(--ds-input-focus-width) solid var(--ds-input-focus-color);
+  outline-offset: var(--ds-input-focus-offset);
+}
+
+.ds-input[data-tone='error'],
+.ds-select[data-tone='error'] {
+  border-color: var(--ds-danger);
+  box-shadow: 0 0 0 1px var(--ds-danger);
+}
+
+.ds-input[data-tone='valid'],
+.ds-select[data-tone='valid'] {
+  border-color: var(--ds-success);
+}
+
+.ds-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.ds-checkbox,
+.ds-radio {
+  appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  background-color: var(--ds-toggle-off-bg);
+  border: var(--ds-toggle-border-width) var(--ds-toggle-border-style) var(--ds-toggle-border-color);
+  border-radius: 3px;
+  corner-shape: var(--ds-toggle-corner-shape);
+  cursor: pointer;
+}
+
+.ds-radio {
+  border-radius: 50%;
+}
+
+.ds-checkbox::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  transform: scale(0);
+  transition: transform 120ms ease;
+  background-color: var(--ds-toggle-on-indicator);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+
+.ds-radio::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 120ms ease;
+  background-color: var(--ds-toggle-on-indicator);
+}
+
+.ds-checkbox:checked,
+.ds-radio:checked {
+  background-color: var(--ds-toggle-on-bg);
+  border-color: var(--ds-toggle-on-border);
+}
+
+.ds-checkbox:checked::before,
+.ds-radio:checked::before {
+  transform: scale(1);
+}
+
+.ds-range {
+  width: 100%;
+  accent-color: var(--ds-accent-primary);
+  cursor: pointer;
+}

@@ -1,0 +1,140 @@
+/* Interactive state forcing + double-click inspection affordances. */
+
+.ds-stage [data-inspectable] {
+  position: relative;
+}
+
+.ds-stage [data-inspectable]:hover {
+  outline: 1px dashed color-mix(in srgb, var(--ds-accent-primary) 70%, transparent);
+  outline-offset: 3px;
+}
+
+.ds-stage [data-inspectable]:hover::after {
+  content: attr(data-inspect-label);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 40;
+  pointer-events: none;
+  background-color: #0a0e14;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-stage[data-highlight-targets='true'] [data-inspectable] {
+  outline: 1px dashed color-mix(in srgb, var(--ds-accent-highlight) 75%, transparent);
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+
+.ds-stage[data-force-state='hover'] .ds-btn-primary {
+  background-color: var(--ds-button-primary-hover-bg);
+  color: var(--ds-button-primary-hover-text);
+  border-color: var(--ds-button-primary-hover-border);
+  box-shadow: var(--ds-button-primary-hover-shadow);
+  transform: var(--ds-button-primary-hover-transform);
+}
+
+.ds-stage[data-force-state='hover'] .ds-btn-secondary {
+  background-color: var(--ds-button-secondary-hover-bg);
+  color: var(--ds-button-secondary-hover-text);
+  border-color: var(--ds-button-secondary-hover-border);
+  transform: var(--ds-button-secondary-hover-transform);
+}
+
+.ds-stage[data-force-state='hover'] .ds-surface,
+.ds-stage[data-force-state='hover'] .ds-surface-alt {
+  background-color: var(--ds-card-hover-bg);
+  color: var(--ds-card-hover-text);
+  border-color: var(--ds-card-hover-border);
+}
+
+.ds-stage[data-force-state='hover'] .ds-badge {
+  background-color: var(--ds-badge-hover-bg);
+  color: var(--ds-badge-hover-text);
+  border-color: var(--ds-badge-hover-border);
+}
+
+.ds-stage[data-force-state='hover'] .ds-input {
+  background-color: var(--ds-input-hover-bg);
+  color: var(--ds-input-hover-text);
+  border-color: var(--ds-input-hover-border);
+}
+
+.ds-stage[data-force-state='active'] .ds-btn-primary {
+  background-color: var(--ds-button-primary-active-bg);
+  color: var(--ds-button-primary-active-text);
+  border-color: var(--ds-button-primary-active-border);
+  transform: none;
+}
+
+.ds-stage[data-force-state='active'] .ds-btn-secondary {
+  background-color: var(--ds-button-secondary-active-bg);
+  color: var(--ds-button-secondary-active-text);
+  border-color: var(--ds-button-secondary-active-border);
+  transform: none;
+}
+
+.ds-stage[data-force-state='active'] .ds-input {
+  background-color: var(--ds-input-active-bg);
+  color: var(--ds-input-active-text);
+  border-color: var(--ds-input-active-border);
+}
+
+.ds-stage[data-force-state='on'] .ds-switch,
+.ds-stage[data-force-state='off'] .ds-switch,
+.ds-switch[aria-checked='true'] {
+  border-color: var(--ds-toggle-on-border);
+}
+
+.ds-stage[data-force-state='on'] .ds-switch,
+.ds-switch[aria-checked='true'] {
+  background-color: var(--ds-toggle-on-bg);
+}
+
+.ds-stage[data-force-state='on'] .ds-switch .ds-switch-thumb,
+.ds-switch[aria-checked='true'] .ds-switch-thumb {
+  background-color: var(--ds-toggle-on-indicator);
+  transform: translateX(19px);
+}
+
+.ds-stage[data-force-state='off'] .ds-switch {
+  background-color: var(--ds-toggle-off-bg);
+}
+
+.ds-stage[data-force-state='off'] .ds-switch .ds-switch-thumb {
+  background-color: var(--ds-toggle-off-indicator);
+  transform: none;
+}
+
+.ds-stage[data-force-state='on'] .ds-tab,
+.ds-tab[data-state='on'] {
+  background-color: var(--ds-tab-on-bg);
+  color: var(--ds-tab-on-text);
+  border-color: var(--ds-tab-on-border);
+}
+
+.ds-stage[data-force-state='off'] .ds-tab,
+.ds-tab[data-state='off'] {
+  background-color: var(--ds-tab-off-bg);
+  color: var(--ds-tab-off-text);
+  border-color: var(--ds-tab-off-border);
+}
+
+.ds-stage[data-force-state='on'] .ds-alert {
+  background-color: var(--ds-alert-on-bg);
+  color: var(--ds-alert-on-text);
+  border-color: var(--ds-alert-on-border);
+}
+
+.ds-stage[data-force-state='off'] .ds-alert {
+  background-color: var(--ds-alert-off-bg);
+  color: var(--ds-alert-off-text);
+  border-color: var(--ds-alert-off-border);
+}

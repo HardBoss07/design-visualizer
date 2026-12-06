@@ -1,0 +1,190 @@
+/* Alert stack, toast, modal and code terminal primitives. */
+
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  background-color: var(--ds-alert-bg);
+  color: var(--ds-alert-text);
+  border: var(--ds-alert-border-width) var(--ds-alert-border-style) var(--ds-alert-border-color);
+  border-radius: var(--ds-alert-radius);
+  corner-shape: var(--ds-alert-corner-shape);
+  clip-path: var(--ds-alert-clip-path);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ds-alert-icon {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--ds-alert-indicator);
+  color: var(--ds-alert-bg);
+  font-family: var(--ds-font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.ds-alert[data-tone='info'] {
+  border-left: 4px solid var(--ds-accent-secondary);
+}
+
+.ds-alert[data-tone='success'] {
+  border-left: 4px solid var(--ds-success);
+}
+
+.ds-alert[data-tone='warning'] {
+  border-left: 4px solid var(--ds-warning);
+}
+
+.ds-alert[data-tone='danger'] {
+  border-left: 4px solid var(--ds-danger);
+}
+
+.ds-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  background-color: var(--ds-alert-on-bg);
+  color: var(--ds-alert-on-text);
+  border: var(--ds-alert-border-width) var(--ds-alert-border-style) var(--ds-alert-on-border);
+  border-radius: var(--ds-alert-radius);
+  corner-shape: var(--ds-alert-corner-shape);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  font-family: var(--ds-font-mono);
+  font-size: 0.68rem;
+}
+
+.ds-toast-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.ds-modal {
+  position: relative;
+  padding: 0.95rem;
+  background-color: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+  border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color);
+  border-radius: var(--ds-card-radius);
+  corner-shape: var(--ds-card-corner-shape);
+  clip-path: var(--ds-card-clip-path);
+  box-shadow: var(--ds-card-shadow);
+}
+
+.ds-modal-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--ds-bg-page) 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ds-terminal {
+  background-color: var(--ds-bg-inset);
+  color: var(--ds-inset-text);
+  border: var(--ds-input-border-width) var(--ds-input-border-style) var(--ds-input-border-color);
+  border-radius: var(--ds-input-radius);
+  corner-shape: var(--ds-input-corner-shape);
+  clip-path: var(--ds-input-clip-path);
+  font-family: var(--ds-font-mono);
+  font-size: 0.68rem;
+  overflow: hidden;
+}
+
+.ds-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 40%, transparent);
+  background-color: color-mix(in srgb, var(--ds-bg-inset) 80%, var(--ds-border-color));
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ds-terminal-body {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  overflow-x: auto;
+}
+
+.ds-terminal-line {
+  display: flex;
+  gap: 0.65rem;
+  white-space: pre;
+}
+
+.ds-line-no {
+  opacity: 0.4;
+  user-select: none;
+  min-width: 1.2rem;
+  text-align: right;
+}
+
+.ds-code-key {
+  color: var(--ds-accent-highlight);
+}
+
+.ds-code-string {
+  color: var(--ds-success);
+}
+
+.ds-code-comment {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.ds-code-accent {
+  color: var(--ds-accent-primary);
+}
+
+.ds-copy {
+  border: 1px solid color-mix(in srgb, var(--ds-border-color) 60%, transparent);
+  border-radius: 3px;
+  background-color: transparent;
+  color: inherit;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ds-copy:hover {
+  background-color: var(--ds-accent-primary);
+  color: var(--ds-on-accent);
+}
+
+.ds-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ds-border-color) 35%, transparent);
+  padding-top: 0.55rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.58rem;
+}
+
+.ds-meta-strip dt {
+  opacity: 0.55;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ds-meta-strip dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+}
