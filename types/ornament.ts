@@ -56,6 +56,7 @@ export type OrnamentId =
   | 'groove-rings';
 
 export type OrnamentPlacement =
+  | 'window-bar'
   | 'hero-top-bar'
   | 'hero-edges'
   | 'hero-badge'

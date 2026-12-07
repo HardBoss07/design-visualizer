@@ -289,10 +289,21 @@ ${interactiveStateRules(spec)}
 /* 4. Site Chrome & Ornaments */
 .dv-ornament {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
+}
+
+.dv-ornament[data-placement="window-bar"] {
+  position: sticky;
+  top: var(--dv-sticky-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 ${siteChromeBaseCss(spec)}

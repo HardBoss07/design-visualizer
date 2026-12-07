@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .ds-stage {
+  --dv-sticky-top: 2.25rem;
   position: relative;
   min-height: 100%;
   background-color: var(--ds-bg-page);
