@@ -27,9 +27,10 @@ function downloadBlob(filename: string, blob: Blob) {
 }
 
 export function ExportBar() {
-  const { state, preset, tokens, overrideCount, toggleTrinkets } = useWorkbench();
+  const { state, preset, tokens, overrideCount, toggleOrnaments } = useWorkbench();
   const [status, setStatus] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [includeBothPolarities, setIncludeBothPolarities] = useState(true);
   const statusTimer = useRef<number | null>(null);
   const copiedTimer = useRef<number | null>(null);
 
@@ -49,7 +50,7 @@ export function ExportBar() {
         filename: `${preset.id}-specimen.html`,
         subtitle: 'Full interactive preview page',
         whatsInside:
-          'Single self-contained HTML5 file with embedded CSS, Google Fonts, all 12 UI preview sections, working interactive controls, image filters, and active trinkets-ready to open in any browser.',
+          'Single self-contained HTML5 file with embedded CSS, Google Fonts, all 12 UI preview sections, working interactive controls, image filters, and active ornaments-ready to open in any browser.',
         bestFor:
           'Sharing a live visual mockup, archiving a customized theme, or inspecting rendered HTML/CSS.',
         mime: 'text/html',
@@ -57,10 +58,11 @@ export function ExportBar() {
           preset,
           tokens,
           polarity: state.polarity,
-          trinketsEnabled: state.trinketsEnabled,
+          ornamentsEnabled: state.ornamentsEnabled,
           activeSampleUrl: state.activeSampleUrl,
           overrideCount,
           textureVisible: state.textureVisible,
+          includeBothPolarities,
         }),
       },
       {
@@ -77,7 +79,8 @@ export function ExportBar() {
           tokens,
           preset.imageTreatment,
           preset.ornament,
-          state.trinketsEnabled,
+          state.ornamentsEnabled,
+          includeBothPolarities,
         ),
       },
       {
@@ -90,7 +93,12 @@ export function ExportBar() {
         bestFor:
           'Adding the aesthetic to a Tailwind CSS v4 app or composing the tokens with existing utilities.',
         mime: 'text/css',
-        content: compileTailwind(tokens, preset.ornament, state.trinketsEnabled),
+        content: compileTailwind(
+          tokens,
+          preset.ornament,
+          state.ornamentsEnabled,
+          includeBothPolarities,
+        ),
       },
       {
         id: 'design',
@@ -98,7 +106,7 @@ export function ExportBar() {
         filename: 'DESIGN.md',
         subtitle: 'LLM-ready tokens, rules & SVGs',
         whatsInside:
-          "Full DESIGN.md with vibe, color/contrast tables, geometry, interactive states, texture, image treatment, do/don't rules, iconography, trinkets and responsive breakpoints.",
+          "Full DESIGN.md with vibe, color/contrast tables, geometry, interactive states, texture, image treatment, do/don't rules, iconography, ornaments and responsive breakpoints.",
         bestFor:
           'Feeding an AI coding agent a precise, token-accurate brief for implementing the aesthetic.',
         mime: 'text/markdown',
@@ -108,16 +116,21 @@ export function ExportBar() {
           overrides: state.overrides,
           colorAdjust: state.colorAdjust,
           polarity: state.polarity,
-          trinketsEnabled: state.trinketsEnabled,
+          ornamentsEnabled: state.ornamentsEnabled,
+          includeBothPolarities,
         }),
       },
     ],
-    [preset, tokens, state, overrideCount],
+    [preset, tokens, state, overrideCount, includeBothPolarities],
   );
 
-  const summary = `${state.polarity === 'dark' ? 'Dark' : 'Light'} polarity · ${overrideCount} custom override${
-    overrideCount === 1 ? '' : 's'
-  } · Trinkets ${state.trinketsEnabled ? 'Included' : 'Omitted'}`;
+  const summary = `${
+    includeBothPolarities
+      ? 'Both polarities (Light + Dark)'
+      : `${state.polarity === 'dark' ? 'Dark' : 'Light'} polarity only`
+  } · ${overrideCount} custom override${overrideCount === 1 ? '' : 's'} · Ornaments ${
+    state.ornamentsEnabled ? 'Included' : 'Omitted'
+  }`;
 
   const announce = (message: string) => {
     setStatus(message);
@@ -166,15 +179,30 @@ export function ExportBar() {
     >
       <button
         type="button"
-        onClick={toggleTrinkets}
-        aria-pressed={state.trinketsEnabled}
+        onClick={() => setIncludeBothPolarities((value) => !value)}
+        aria-pressed={includeBothPolarities}
         className={`mb-2 w-full rounded-md border px-2 py-1.5 font-mono text-[10px] font-bold tracking-wide transition ${
-          state.trinketsEnabled
+          includeBothPolarities
+            ? 'border-sky-300 bg-sky-400 text-slate-950'
+            : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+        }`}
+      >
+        Polarity:{' '}
+        {includeBothPolarities
+          ? 'BOTH (LIGHT + DARK)'
+          : `ACTIVE ONLY (${state.polarity.toUpperCase()})`}
+      </button>
+      <button
+        type="button"
+        onClick={toggleOrnaments}
+        aria-pressed={state.ornamentsEnabled}
+        className={`mb-2 w-full rounded-md border px-2 py-1.5 font-mono text-[10px] font-bold tracking-wide transition ${
+          state.ornamentsEnabled
             ? 'border-emerald-300 bg-emerald-400 text-slate-950'
             : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
         }`}
       >
-        Trinkets: {state.trinketsEnabled ? 'ON' : 'OFF'} · {preset.ornament.name}
+        Ornaments: {state.ornamentsEnabled ? 'ON' : 'OFF'} · {preset.ornament.name}
       </button>
       <div className="space-y-1.5">
         {options.map((option) => (

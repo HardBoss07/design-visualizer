@@ -19,6 +19,7 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
     toggleTexture,
     toggleHighlightTargets,
     overrideCount,
+    generateRandomAesthetic,
   } = useWorkbench();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -51,7 +52,7 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <span className="rounded bg-sky-400 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
-              {preset.number} / 100
+              {preset.id.startsWith('random-') ? 'RANDOM' : `${preset.number} / 100`}
             </span>
             <span className="truncate text-xs font-semibold text-slate-100 sm:text-sm">
               {preset.name}
@@ -66,7 +67,7 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
           <TinyButton
             active={state.highlightTargets}
             onClick={toggleHighlightTargets}
-            title="Highlight every double-click inspection target"
+            title="Highlight every inspectable stage target"
           >
             Targets
           </TinyButton>
@@ -121,6 +122,17 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
             </div>
             <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-2.5">
               <ThemeSelector />
+              <button
+                type="button"
+                onClick={generateRandomAesthetic}
+                title="Generate a brand-new hybrid aesthetic from every preset"
+                className="w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-[0_0_22px_rgba(16,185,129,0.28)] transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 active:bg-emerald-600 active:text-white"
+              >
+                <span aria-hidden="true" className="mr-1.5">
+                  ✦
+                </span>
+                Generate Random Aesthetic
+              </button>
               <PolarityToggle />
               <ElementInspector />
               <ColorTuner />

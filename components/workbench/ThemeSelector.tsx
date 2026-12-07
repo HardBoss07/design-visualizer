@@ -15,7 +15,9 @@ export function ThemeSelector() {
   return (
     <PanelSection
       title="Aesthetic Library"
-      hint={`${results.length} of ${CATEGORY_SUMMARIES[0].count} styles · ${preset.number}/100`}
+      hint={`${results.length} of ${CATEGORY_SUMMARIES[0].count} styles · ${
+        preset.id.startsWith('random-') ? 'random hybrid' : `${preset.number}/100`
+      }`}
       action={
         <div className="flex items-center gap-1">
           <TinyButton onClick={() => stepPreset(-1)} title="Previous style">
