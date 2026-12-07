@@ -5,8 +5,9 @@ export interface HtmlCompileInput {
   preset: ThemePreset;
   tokens: ThemeTokens;
   polarity: Polarity;
-  trinketsEnabled: boolean;
+  ornamentsEnabled: boolean;
   activeSampleUrl: string;
   overrideCount?: number;
   textureVisible?: boolean;
+  includeBothPolarities?: boolean;
 }

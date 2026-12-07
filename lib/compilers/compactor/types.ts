@@ -4,7 +4,7 @@ import type { ComponentKey, ImageTreatment, PresetOrnament, ThemeTokens } from '
 export interface ExportOptions {
   imageTreatment?: ImageTreatment;
   ornament?: PresetOrnament;
-  trinketsEnabled?: boolean;
+  ornamentsEnabled?: boolean;
 }
 
 /** The nine shared geometry properties tracked by the base + delta model. */

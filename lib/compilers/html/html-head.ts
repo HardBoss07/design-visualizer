@@ -63,7 +63,7 @@ export function googleFontsHref(families: readonly string[]): string | null {
 
 /** <head> with meta, Google Fonts and the complete compiled CSS. */
 export function renderHead(input: HtmlCompileInput): string {
-  const { preset, tokens, trinketsEnabled } = input;
+  const { preset, tokens, ornamentsEnabled } = input;
   const families = googleFontFamilies(input);
   const href = googleFontsHref(families);
   const title = `${preset.name} - Design Visualizer Specimen`;
@@ -72,7 +72,8 @@ export function renderHead(input: HtmlCompileInput): string {
     tokens,
     preset.imageTreatment,
     preset.ornament,
-    trinketsEnabled,
+    ornamentsEnabled,
+    input.includeBothPolarities ?? false,
   );
   const fontLinks = href
     ? [
@@ -85,9 +86,10 @@ export function renderHead(input: HtmlCompileInput): string {
   return `  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="${input.polarity}" />
+    <meta name="color-scheme" content="${input.includeBothPolarities ? 'light dark' : input.polarity}" />
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="generator" content="Design Visualizer" />
+    <meta name="author" content="Matteo Bosshard (m4tt3o) - https://m4tt3o.dev" />
     <title>${escapeHtml(title)}</title>
 ${fontLinks}
     <style>

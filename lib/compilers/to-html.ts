@@ -11,15 +11,15 @@ export type { HtmlCompileInput } from './html/html-types';
 /**
  * Compile a complete, self-contained HTML5 specimen.
  * Inlines the compiled style.css, Google Fonts, all preview sections, the
- * active image treatment and the opt-in trinket layer.
+ * active image treatment and the opt-in ornament layer.
  */
 export function compileHtmlDocument(input: HtmlCompileInput): string {
-  const { preset, polarity, trinketsEnabled } = input;
+  const { preset, polarity, ornamentsEnabled } = input;
   const textureStyle = input.textureVisible === false ? ' style="display:none"' : '';
   const ornament = renderOrnamentLayer(input);
 
   return `<!DOCTYPE html>
-<html lang="en" data-preset="${escapeAttr(preset.id)}" data-polarity="${escapeAttr(polarity)}" data-trinkets="${trinketsEnabled ? 'on' : 'off'}">
+<html lang="en" data-preset="${escapeAttr(preset.id)}" data-polarity="${escapeAttr(polarity)}" data-ornaments="${ornamentsEnabled ? 'on' : 'off'}">
 ${renderHead(input)}
   <body>
     <div class="ds-stage" data-polarity="${escapeAttr(polarity)}">

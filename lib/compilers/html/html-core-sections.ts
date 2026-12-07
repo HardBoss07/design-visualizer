@@ -5,11 +5,14 @@ import type { HtmlCompileInput } from './html-types';
 
 const NAV_LINKS = ['Overview', 'Systems', 'Archive', 'Specs'] as const;
 
-function navbarSection(): string {
+function navbarSection(includeBothPolarities: boolean): string {
   const links = NAV_LINKS.map(
     (link, index) =>
       `          <button type="button" class="dv-navbar-link" data-nav-link data-active="${index === 0}">${link}</button>`,
   ).join('\n');
+  const themeToggle = includeBothPolarities
+    ? `          <button type="button" class="dv-navbar-search" data-theme-toggle aria-label="Toggle light and dark theme"><span aria-hidden="true">◐</span><span data-theme-toggle-label>Light / Dark</span></button>\n`
+    : '';
   return `      <header class="dv-navbar" aria-label="Site navbar">
         <div class="dv-navbar-brand">
           <span class="dv-navbar-mark" aria-hidden="true">DV</span>
@@ -19,7 +22,7 @@ function navbarSection(): string {
 ${links}
         </nav>
         <div class="dv-navbar-actions">
-          <button type="button" class="dv-navbar-search" title="Search tokens"><span class="dv-navbar-kbd" aria-hidden="true">⌘K</span><span>Search</span></button>
+${themeToggle}          <button type="button" class="dv-navbar-search" title="Search tokens"><span class="dv-navbar-kbd" aria-hidden="true">⌘K</span><span>Search</span></button>
           <button type="button" class="dv-navbar-cta">Launch</button>
         </div>
       </header>`;
@@ -143,7 +146,7 @@ ${switchRow('High-Alert Accent', 'Boost primary signal state', false, 'alert')}
 
 export function renderCoreSections(input: HtmlCompileInput): string {
   return [
-    navbarSection(),
+    navbarSection(input.includeBothPolarities ?? false),
     heroSection(input.preset),
     `      <div class="ds-grid-3">`,
     telemetrySection(),

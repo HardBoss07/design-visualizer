@@ -5,6 +5,22 @@ export function htmlInlineScript(sampleUris: Record<string, string> = {}): strin
   function each(selector, callback) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), callback);
   }
+  each('[data-theme-toggle]', function (button) {
+    var label = button.querySelector('[data-theme-toggle-label]');
+    function current() {
+      var pinned = document.documentElement.getAttribute('data-theme');
+      if (pinned === 'light' || pinned === 'dark') return pinned;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function paint() {
+      if (label) label.textContent = current() === 'dark' ? 'Dark' : 'Light';
+    }
+    paint();
+    button.addEventListener('click', function () {
+      document.documentElement.setAttribute('data-theme', current() === 'dark' ? 'light' : 'dark');
+      paint();
+    });
+  });
   each('[data-nav-link]', function (link) {
     link.addEventListener('click', function () {
       each('[data-nav-link]', function (other) {
