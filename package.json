@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "npx --yes tsx --test lib/compilers/__tests__/compactor.test.ts",
+    "test": "npx --yes tsx --test lib/compilers/__tests__/compactor.test.ts && npm run verify:ornaments",
+    "verify:ornaments": "npx --yes tsx scripts/verify-ornaments.mts",
+    "export": "npx --yes tsx scripts/export.mts",
     "format": "prettier --write \".\"",
     "format:check": "prettier --check \".\""
   },
