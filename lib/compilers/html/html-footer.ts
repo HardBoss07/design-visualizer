@@ -15,9 +15,9 @@ const COLUMNS = [
   {
     title: 'Resources',
     links: [
-      { label: 'Documentation', href: `${REPO}/blob/main/README.md` },
+      { label: 'README', href: `${REPO}/blob/main/README.md` },
       { label: 'Token Schema', href: `${REPO}/blob/main/types/theme.ts` },
-      { label: 'Outputs', href: `${REPO}/tree/main/reference/outputs` },
+      { label: 'Documentation', href: `${REPO}/tree/main/docs` },
       { label: 'License', href: `${REPO}/blob/main/LICENSE` },
     ],
   },
