@@ -14,34 +14,12 @@
   "plugins": ["prettier-plugin-tailwindcss"],
   "overrides": [
     {
-      "files": ["*.java"],
-      "options": {
-        "tabWidth": 4,
-        "printWidth": 120,
-        "useTabs": false
-      }
-    },
-    {
-      "files": ["*.ts", "*.tsx"],
+      "files": ["*.ts", "*.tsx", "*.mts"],
       "options": {
         "tabWidth": 2,
         "singleQuote": true,
         "jsxSingleQuote": false,
         "trailingComma": "all"
-      }
-    },
-    {
-      "files": ["*.sql"],
-      "options": {
-        "tabWidth": 4,
-        "useTabs": false,
-        "keywords": "uppercase"
-      }
-    },
-    {
-      "files": ["*.xml", "*.properties", "*.yml", "*.yaml"],
-      "options": {
-        "tabWidth": 2
       }
     },
     {

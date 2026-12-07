@@ -75,7 +75,7 @@ function parseFormats(raw: string[] | undefined): Set<ExportFormat> {
     }
     if (!['svg', 'html', 'css', 'tailwind', 'design', 'zip'].includes(item)) {
       throw new Error(
-        `Unknown format "${item}". Valid formats: svg, html, css, tailwind, design, zip`
+        `Unknown format "${item}". Valid formats: svg, html, css, tailwind, design, zip`,
       );
     }
     selected.add(item as ExportFormat);
@@ -120,7 +120,7 @@ function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]): string
   </header>
   <div class="preview">${item.svgMarkup}</div>
   <p>${escapeHtml(item.description)}</p>
-</article>`
+</article>`,
     )
     .join('\n');
 
@@ -162,7 +162,7 @@ async function exportPreset(
   outRoot: string,
   formats: ReadonlySet<ExportFormat>,
   polarityMode: PolarityMode,
-  ornamentsEnabled: boolean
+  ornamentsEnabled: boolean,
 ): Promise<void> {
   const dir = join(outRoot, preset.id);
   mkdirSync(dir, { recursive: true });
@@ -296,7 +296,7 @@ if (selectedOrnaments.length > 0) {
   writeFileSync(
     join(ornamentDir, 'index.html'),
     buildOrnamentContactSheet(selectedOrnaments),
-    'utf8'
+    'utf8',
   );
   console.log(`Exported ${selectedOrnaments.length} ornament SVG(s) to ${ornamentDir}`);
 }
