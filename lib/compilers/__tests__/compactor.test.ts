@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import JSZip from 'jszip';
 import { deepMerge } from '@/lib/merge-tokens';
-import { getPresetById } from '@/styles/registry';
+import { contrastRatio, invertPolarity, lightnessOf } from '@/lib/color-math';
+import { PRESETS, getPresetById } from '@/styles/registry';
 import type { ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from '../compact-tokens';
 import { buildExportArchive, designSystemArchiveName } from '../compactor/archive';
@@ -343,12 +344,14 @@ test('specimen.html embeds one stylesheet and one copy of each sample URI', () =
     preset: ZX,
     tokens: ZX.tokens,
     polarity: ZX.polarity,
-    trinketsEnabled: true,
+    ornamentsEnabled: true,
     activeSampleUrl: '/samples/geometric-architecture.svg',
   });
 
   assert.equal((html.match(/:root\s*\{/g) ?? []).length, 1);
   assert.equal((html.match(/<style>/g) ?? []).length, 1, 'duplicate ornament style block');
+  assert.ok(html.includes('/*!'), 'embedded style.css missing author banner');
+  assert.match(html, /Design Visualizer — Token Stylesheet/);
   assert.ok(!html.includes('<style>.dv-ornament'));
   assert.ok(!html.includes('0px 0px 0px 0px'));
   assert.match(html, /data-sample-id=/);
@@ -372,6 +375,138 @@ test('theme.css stays under the size budget', () => {
   assert.ok(Buffer.byteLength(theme, 'utf8') < 14 * 1024, 'theme.css exceeds 14 KB');
 });
 
+test('style.css and theme.css start with the author/project/license banner', () => {
+  const style = compileStylesheet(ZX.tokens, ZX.imageTreatment, ZX.ornament, true);
+  const theme = compileTailwind(ZX.tokens, ZX.ornament, true);
+
+  for (const [label, css] of [
+    ['style.css', style],
+    ['theme.css', theme],
+  ] as const) {
+    assert.ok(css.startsWith('/*!'), `${label} does not start with a banner comment`);
+    const header = css.slice(0, css.indexOf('*/') + 2);
+    assert.match(header, /m4tt3o\.dev/, `${label} banner missing author site`);
+    assert.match(header, /github\.com\/HardBoss07/, `${label} banner missing GitHub profile`);
+    assert.match(
+      header,
+      /github\.com\/HardBoss07\/design-visualizer/,
+      `${label} banner missing repository`,
+    );
+    assert.match(header, /MIT License/, `${label} banner missing license`);
+  }
+});
+
+test('exported HTML footer uses real links and no dead anchors', () => {
+  const html = compileHtmlDocument({
+    preset: ZX,
+    tokens: ZX.tokens,
+    polarity: ZX.polarity,
+    ornamentsEnabled: true,
+    activeSampleUrl: '/samples/geometric-architecture.svg',
+  });
+  const start = html.indexOf('<footer class="dv-footer"');
+  const end = html.indexOf('</footer>', start);
+  const footer = html.slice(start, end);
+
+  for (const href of [
+    'https://m4tt3o.dev',
+    'https://m4tt3o.dev/contact',
+    'https://github.com/HardBoss07',
+    'https://github.com/HardBoss07/design-visualizer',
+    'https://github.com/HardBoss07/design-visualizer/tree/main/lib/compilers',
+    'https://github.com/HardBoss07/design-visualizer/blob/main/LICENSE',
+    'https://github.com/HardBoss07/design-visualizer/blob/main/types/theme.ts',
+  ]) {
+    assert.ok(footer.includes(`href="${href}"`), `footer missing link ${href}`);
+  }
+  assert.ok(!footer.includes('href="#"'), 'footer contains a dead # link');
+  assert.match(footer, /target="_blank"/);
+  assert.match(footer, /rel="noopener noreferrer"/);
+  assert.match(
+    html,
+    /<meta name="author" content="Matteo Bosshard \(m4tt3o\) - https:\/\/m4tt3o\.dev" \/>/,
+  );
+});
+
+test('polarity inversion keeps AA contrast across all presets', () => {
+  for (const preset of PRESETS) {
+    for (const target of ['light', 'dark'] as const) {
+      const tokens = invertPolarity(preset.tokens, target);
+      const onPage = contrastRatio(tokens.colors.textPrimary, tokens.colors.page);
+      const onSurface = contrastRatio(tokens.colors.textPrimary, tokens.colors.surface);
+      assert.ok(onPage >= 4.5, `${preset.id} (${target}) text/page contrast ${onPage.toFixed(2)}`);
+      assert.ok(
+        onSurface >= 4.5,
+        `${preset.id} (${target}) text/surface contrast ${onSurface.toFixed(2)}`,
+      );
+      if (target === 'dark') {
+        assert.ok(
+          lightnessOf(tokens.colors.surface) < 0.5,
+          `${preset.id} kept a light surface in dark mode`,
+        );
+      }
+    }
+  }
+
+  for (const id of ['cassette', 'tactile']) {
+    const preset = getPresetById(id);
+    const dark = invertPolarity(preset.tokens, 'dark');
+    assert.ok(lightnessOf(dark.colors.surface) < 0.5, `${id} dark surface is not dark`);
+    assert.ok(
+      lightnessOf(dark.geometry.card.states.defaultState.bg) < 0.5,
+      `${id} card state bg did not invert`,
+    );
+    assert.ok(
+      contrastRatio(dark.colors.textPrimary, dark.geometry.card.states.defaultState.bg) >= 4.5,
+      `${id} card state ink is unreadable`,
+    );
+  }
+});
+
+test('dual-polarity exports emit light, dark and system switching rules', () => {
+  const preset = getPresetById('cassette');
+  const style = compileStylesheet(
+    preset.tokens,
+    preset.imageTreatment,
+    preset.ornament,
+    true,
+    true,
+  );
+  assert.match(style, /:root\s*\{\n\s*color-scheme: light;/);
+  assert.match(style, /@media \(prefers-color-scheme: dark\)/);
+  assert.match(style, /:root:not\(\[data-theme="light"\]\):not\(\.light\)/);
+  assert.match(style, /:root\[data-theme="dark"\], :root\.dark/);
+  assert.match(style, /color-scheme: dark;/);
+  assert.match(style, /--ds-bg-surface:\s*#[0-9a-f]{6}/i);
+
+  const theme = compileTailwind(preset.tokens, preset.ornament, true, true);
+  assert.match(theme, /@custom-variant dark/);
+  assert.match(theme, /@media \(prefers-color-scheme: dark\)/);
+  assert.match(theme, /:root\[data-theme="dark"\], :root\.dark/);
+  assert.match(theme, /--color-ds-surface:\s*#[0-9a-f]{6}/i);
+
+  const design = compileDesignMd({
+    preset,
+    tokens: preset.tokens,
+    includeBothPolarities: true,
+  });
+  assert.match(design, /\| Token \| Light \| Dark \|/);
+  assert.match(design, /Polarity Switching Contract/);
+  assert.match(design, /prefers-color-scheme: dark/);
+
+  const html = compileHtmlDocument({
+    preset,
+    tokens: preset.tokens,
+    polarity: preset.polarity,
+    ornamentsEnabled: true,
+    activeSampleUrl: '/samples/geometric-architecture.svg',
+    includeBothPolarities: true,
+  });
+  assert.match(html, /data-theme-toggle/);
+  assert.match(html, /@media \(prefers-color-scheme: dark\)/);
+  assert.match(html, /setAttribute\('data-theme'/);
+});
+
 test('zip archive contains all four non-empty exports', async () => {
   const files = [
     { name: 'DESIGN.md', content: compileDesignMd({ preset: ZX, tokens: ZX.tokens }) },
@@ -386,7 +521,7 @@ test('zip archive contains all four non-empty exports', async () => {
         preset: ZX,
         tokens: ZX.tokens,
         polarity: ZX.polarity,
-        trinketsEnabled: true,
+        ornamentsEnabled: true,
         activeSampleUrl: '/samples/geometric-architecture.svg',
       }),
     },
