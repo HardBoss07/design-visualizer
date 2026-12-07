@@ -1,7 +1,8 @@
 import { shaderDeclarations } from '@/lib/shaders';
 import type { ImageTreatment, PresetOrnament, ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
-import { compactedDeclarationBlock } from './to-css-vars';
+import { compactedVariableMap, serializeDeclarationBlock } from './to-css-vars';
+import { resolvePolarityPair } from './polarity';
 import { isNoopGeometryValue } from './compactor/geometry';
 import type { CompactedDesignSpec, CompactedGeometryKey } from './compactor/types';
 import { interactiveStateRules } from './state-rules';
@@ -117,6 +118,14 @@ function toggleThumbRadius(spec: CompactedDesignSpec): string {
   return toggle?.deltas.includes('radius') ? 'var(--ds-toggle-radius)' : 'var(--ds-comp-radius)';
 }
 
+const AUTHOR_BANNER = `/*!
+ * Design Visualizer — Token Stylesheet
+ * Author: Matteo Bosshard (m4tt3o) — [https://m4tt3o.dev](https://m4tt3o.dev)
+ * GitHub: [https://github.com/HardBoss07](https://github.com/HardBoss07)
+ * Repository: [https://github.com/HardBoss07/design-visualizer](https://github.com/HardBoss07/design-visualizer)
+ * License: MIT License
+ */`;
+
 /**
  * Standalone style.css: one :root token block, components wired entirely to
  * fallback chains, deduplicated state rules and merged breakpoints.
@@ -125,10 +134,17 @@ export function compileStylesheet(
   tokens: ThemeTokens,
   treatment?: ImageTreatment,
   ornament?: PresetOrnament,
-  trinketsEnabled = true,
+  ornamentsEnabled = true,
+  includeBothPolarities = false,
 ): string {
-  const spec = compactDesignSpec(tokens, { imageTreatment: treatment, ornament, trinketsEnabled });
-  const { responsive } = tokens;
+  const pair = includeBothPolarities ? resolvePolarityPair(tokens) : null;
+  const baseTokens = pair?.light ?? tokens;
+  const spec = compactDesignSpec(baseTokens, {
+    imageTreatment: treatment,
+    ornament,
+    ornamentsEnabled,
+  });
+  const { responsive } = baseTokens;
   const chrome = siteChromeResponsiveCss();
   const thumbRadius = toggleThumbRadius(spec);
 
@@ -266,7 +282,7 @@ ${groupedMono()}
 .ds-media-img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--ds-image-filter); mix-blend-mode: var(--ds-image-blend); }
 .ds-media-overlay { position: absolute; inset: 0; pointer-events: none; opacity: var(--ds-image-overlay-opacity); --ds-pattern-color: var(--ds-text-primary); }
 
-${patternRules(tokens, treatment)}
+${patternRules(baseTokens, treatment)}
 
 ${interactiveStateRules(spec)}
 
@@ -281,7 +297,7 @@ ${interactiveStateRules(spec)}
 
 ${siteChromeBaseCss(spec)}
 
-${ornamentCssBlock(ornament, trinketsEnabled)}
+${ornamentCssBlock(ornament, ornamentsEnabled)}
 
 /* 5. Responsive Breakpoints */
 @media (max-width: ${responsive.tablet.maxWidth}) {
@@ -306,10 +322,50 @@ ${chrome.mobile}
 }
 `;
 
-  return `/* Design Visualizer - generated style.css */
+  const lightVars = compactedVariableMap(spec, body);
+  const lightBlock = pair
+    ? serializeDeclarationBlock(lightVars, ':root', ['color-scheme: light;'])
+    : serializeDeclarationBlock(lightVars, ':root');
+
+  let darkBlock = '';
+  if (pair) {
+    const darkSpec = compactDesignSpec(pair.dark, {
+      imageTreatment: treatment,
+      ornament,
+      ornamentsEnabled,
+    });
+    const darkVars = compactedVariableMap(darkSpec, body);
+    const changed: Record<string, string> = {};
+    for (const [name, value] of Object.entries(darkVars)) {
+      if (lightVars[name] !== value) changed[name] = value;
+    }
+    const mediaBlock = serializeDeclarationBlock(
+      changed,
+      '  :root:not([data-theme="light"]):not(.light)',
+      ['color-scheme: dark;'],
+    );
+    const indentedMedia = mediaBlock
+      .split('\n')
+      .map((line, index) => (index === 0 ? line : `  ${line}`))
+      .join('\n');
+    const explicitBlock = serializeDeclarationBlock(
+      changed,
+      ':root[data-theme="dark"], :root.dark',
+      ['color-scheme: dark;'],
+    );
+    darkBlock = `
+/* Dark palette: follows the OS unless the page pins a theme. */
+@media (prefers-color-scheme: dark) {
+${indentedMedia}
+}
+${explicitBlock}
+`;
+  }
+
+  return `${AUTHOR_BANNER}
 
 /* 1. Tokens & Base Variables */
-${compactedDeclarationBlock(spec, ':root', body)}
-
+${lightBlock}
+${darkBlock}
 ${body}`;
 }

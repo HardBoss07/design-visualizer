@@ -208,16 +208,11 @@ export function tokensToDeclarationBlock(tokens: ThemeTokens, selector = ':root'
   return `${selector} {\n${lines.join('\n')}\n}`;
 }
 
-/**
- * Serialise the compacted token set into a single `:root` block: global base
- * variables, shared component base, per-component deltas, aliases and image
- * treatment variables. No duplicate root blocks are ever emitted.
- */
-export function compactedDeclarationBlock(
+/** Resolved variable map for the compacted token set, optionally pruned. */
+export function compactedVariableMap(
   spec: CompactedDesignSpec,
-  selector = ':root',
   referencedCss?: string,
-): string {
+): Record<string, string> {
   const vars: Record<string, string> = {};
   Object.assign(vars, spec.baseVars, spec.componentBaseVars);
   for (const component of spec.components) Object.assign(vars, component.vars);
@@ -251,6 +246,31 @@ export function compactedDeclarationBlock(
     }
   }
 
-  const lines = Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`);
+  return vars;
+}
+
+/** Serialise a variable map into a deterministic CSS declaration block. */
+export function serializeDeclarationBlock(
+  vars: Record<string, string>,
+  selector = ':root',
+  extraDeclarations: readonly string[] = [],
+): string {
+  const lines = [
+    ...extraDeclarations.map((line) => `  ${line}`),
+    ...Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`),
+  ];
   return `${selector} {\n${lines.join('\n')}\n}`;
+}
+
+/**
+ * Serialise the compacted token set into a single `:root` block: global base
+ * variables, shared component base, per-component deltas, aliases and image
+ * treatment variables. No duplicate root blocks are ever emitted.
+ */
+export function compactedDeclarationBlock(
+  spec: CompactedDesignSpec,
+  selector = ':root',
+  referencedCss?: string,
+): string {
+  return serializeDeclarationBlock(compactedVariableMap(spec, referencedCss), selector);
 }

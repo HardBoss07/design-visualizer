@@ -9,6 +9,7 @@ import type { CompactedComponent, CompactedDesignSpec } from './compactor/types'
 import { GEOMETRY_CSS_PROP } from './compactor/types';
 import { ornamentDesignSection } from './ornament-export';
 import { siteChromeDesignSection } from './site-chrome-md';
+import { resolvePolarityPair } from './polarity';
 
 export interface DesignMdInput {
   preset: ThemePreset;
@@ -16,7 +17,8 @@ export interface DesignMdInput {
   overrides?: DeepPartial<ThemeTokens>;
   colorAdjust?: ColorAdjust;
   polarity?: Polarity;
-  trinketsEnabled?: boolean;
+  ornamentsEnabled?: boolean;
+  includeBothPolarities?: boolean;
 }
 
 function overrideSection(input: DesignMdInput): string {
@@ -55,6 +57,47 @@ function contrastCallout(tokens: ThemeTokens): string {
 - Muted ink on surface: **${muted.toFixed(2)}:1**
 - Target WCAG 2.1: AAA ≥ 7:1, AA ≥ 4.5:1 for body copy.`;
 }
+
+function dualPaletteTable(light: ThemeTokens, dark: ThemeTokens): string {
+  const rows = Object.entries(light.colors).map(([name, lightValue]) => {
+    const darkValue = dark.colors[name as keyof typeof dark.colors];
+    const lightRgb = hexToRgb(lightValue);
+    const darkRgb = hexToRgb(darkValue);
+    return `| ${name} | \`${lightValue}\` | \`${darkValue}\` | \`rgb(${lightRgb.r}, ${lightRgb.g}, ${lightRgb.b})\` | \`rgb(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b})\` |`;
+  });
+  return `| Token | Light | Dark | Light RGB | Dark RGB |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
+}
+
+function dualContrastCallout(light: ThemeTokens, dark: ThemeTokens): string {
+  const line = (label: string, tokens: ThemeTokens): string => {
+    const page = contrastRatio(tokens.colors.textPrimary, tokens.colors.page);
+    const surface = contrastRatio(tokens.colors.textPrimary, tokens.colors.surface);
+    return `- ${label}: primary ink on page **${page.toFixed(2)}:1**, on surface **${surface.toFixed(2)}:1**`;
+  };
+  return `${line('Light', light)}
+${line('Dark', dark)}
+- Target WCAG 2.1: AAA ≥ 7:1, AA ≥ 4.5:1 for body copy.`;
+}
+
+const POLARITY_CONTRACT = `### Polarity Switching Contract
+
+Emit the light palette in \`:root\` and keep the dark palette in overrides:
+
+\`\`\`css
+:root { color-scheme: light; /* light tokens */ }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) { color-scheme: dark; /* changed tokens */ }
+}
+
+:root[data-theme="dark"], :root.dark { color-scheme: dark; /* changed tokens */ }
+\`\`\`
+
+- System preference selects dark automatically.
+- \`data-theme="light"\` (or \`.light\`) pins light even when the OS is dark.
+- \`data-theme="dark"\` (or \`.dark\`) pins dark regardless of the OS.
+- Every surface, border, text and component state token switches together; never
+  override only \`bg-page\` or \`text-primary\`.`;
 
 function geometryGroups(spec: CompactedDesignSpec): CompactedComponent[][] {
   const groups: CompactedComponent[][] = [];
@@ -212,8 +255,15 @@ export function compileDesignMd(input: DesignMdInput): string {
   const spec = compactDesignSpec(tokens, {
     imageTreatment: preset.imageTreatment,
     ornament: preset.ornament,
-    trinketsEnabled: input.trinketsEnabled ?? true,
+    ornamentsEnabled: input.ornamentsEnabled ?? true,
   });
+  const pair = input.includeBothPolarities ? resolvePolarityPair(tokens) : null;
+  const colorTable = pair ? dualPaletteTable(pair.light, pair.dark) : paletteTable(tokens);
+  const contrast = pair ? dualContrastCallout(pair.light, pair.dark) : contrastCallout(tokens);
+  const polarityLine = pair
+    ? '**Text polarity:** Both (Light + Dark), authored as ' + preset.polarity + '.'
+    : `**Text polarity:** ${input.polarity ?? preset.polarity} (authored as ${preset.polarity}).`;
+  const polarityContract = pair ? `\n\n${POLARITY_CONTRACT}` : '';
   const bullets = (items: string[]): string => items.map((item) => `- ${item}`).join('\n');
 
   return `# ${preset.headline} - Design Specification
@@ -224,12 +274,12 @@ export function compileDesignMd(input: DesignMdInput): string {
 ${vibeSection(preset)}
 
 ## Color Tokens
-${paletteTable(tokens)}
+${colorTable}
 
 ### Contrast
-${contrastCallout(tokens)}
+${contrast}
 
-**Text polarity:** ${input.polarity ?? preset.polarity} (authored as ${preset.polarity}).
+${polarityLine}${polarityContract}
 
 ## Typography
 - Display: \`${tokens.typography.display}\`
@@ -277,7 +327,7 @@ ${bullets(aiDirectives.dontRules)}
 ## Iconography
 ${aiDirectives.iconography}
 
-${ornamentDesignSection(preset.ornament, input.trinketsEnabled ?? true)}
+${ornamentDesignSection(preset.ornament, input.ornamentsEnabled ?? true)}
 
 ${siteChromeDesignSection()}
 

@@ -3,6 +3,7 @@ import type { PresetOrnament, ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
 import { isNoopGeometryValue } from './compactor/geometry';
 import type { CompactedComponent, CompactedDesignSpec } from './compactor/types';
+import { resolvePolarityPair } from './polarity';
 
 interface ThemeAlias {
   [name: string]: string;
@@ -68,28 +69,37 @@ function utilityColor(value: string): string {
   return match ? (SOURCE_THEME_COLORS[match[1]] ?? value) : value;
 }
 
-function themeColors(tokens: ThemeTokens, spec: CompactedDesignSpec): string {
+function paletteColorEntries(
+  tokens: ThemeTokens,
+  spec: CompactedDesignSpec,
+): Array<[string, string]> {
   const { colors } = tokens;
   return [
-    `  --color-ds-page: ${colors.page};`,
-    `  --color-ds-surface: ${colors.surface};`,
-    `  --color-ds-surface-alt: ${colors.surfaceAlt};`,
-    `  --color-ds-inset: ${colors.inset};`,
-    `  --color-ds-ink: ${colors.textPrimary};`,
-    `  --color-ds-ink-soft: ${colors.textSecondary};`,
-    `  --color-ds-inverse: ${colors.textInverse};`,
-    `  --color-ds-accent: ${colors.accentPrimary};`,
-    `  --color-ds-accent-2: ${colors.accentSecondary};`,
-    `  --color-ds-highlight: ${colors.accentHighlight};`,
-    `  --color-ds-border: ${colors.border};`,
-    `  --color-ds-success: ${colors.success};`,
-    `  --color-ds-warning: ${colors.warning};`,
-    `  --color-ds-danger: ${colors.danger};`,
-    `  --color-ds-inset-text: ${spec.baseVars['--ds-inset-text']};`,
-    `  --color-ds-on-accent: ${spec.baseVars['--ds-on-accent']};`,
-    `  --color-ds-on-highlight: ${spec.baseVars['--ds-on-highlight']};`,
-    `  --color-ds-on-secondary: ${spec.baseVars['--ds-on-secondary']};`,
-  ].join('\n');
+    ['--color-ds-page', colors.page],
+    ['--color-ds-surface', colors.surface],
+    ['--color-ds-surface-alt', colors.surfaceAlt],
+    ['--color-ds-inset', colors.inset],
+    ['--color-ds-ink', colors.textPrimary],
+    ['--color-ds-ink-soft', colors.textSecondary],
+    ['--color-ds-inverse', colors.textInverse],
+    ['--color-ds-accent', colors.accentPrimary],
+    ['--color-ds-accent-2', colors.accentSecondary],
+    ['--color-ds-highlight', colors.accentHighlight],
+    ['--color-ds-border', colors.border],
+    ['--color-ds-success', colors.success],
+    ['--color-ds-warning', colors.warning],
+    ['--color-ds-danger', colors.danger],
+    ['--color-ds-inset-text', spec.baseVars['--ds-inset-text'] ?? colors.textPrimary],
+    ['--color-ds-on-accent', spec.baseVars['--ds-on-accent'] ?? colors.textPrimary],
+    ['--color-ds-on-highlight', spec.baseVars['--ds-on-highlight'] ?? colors.textPrimary],
+    ['--color-ds-on-secondary', spec.baseVars['--ds-on-secondary'] ?? colors.textPrimary],
+  ];
+}
+
+function themeColors(tokens: ThemeTokens, spec: CompactedDesignSpec): string {
+  return paletteColorEntries(tokens, spec)
+    .map(([name, value]) => `  ${name}: ${value};`)
+    .join('\n');
 }
 
 /** Replace palette hex literals with their `@theme` colour reference. */
@@ -110,20 +120,33 @@ function themeColor(spec: CompactedDesignSpec, value: string): string {
 }
 
 /** State fills, with on/off colours emitted for stateful components only. */
-function themeStates(spec: CompactedDesignSpec): string {
-  const entries: string[] = [];
+function themeStateEntries(spec: CompactedDesignSpec): Array<[string, string]> {
+  const entries: Array<[string, string]> = [];
   for (const component of spec.components) {
     const { slug, vars } = component;
     const hover = themeColor(spec, vars[`--ds-${slug}-hover-bg`]);
     const active = themeColor(spec, vars[`--ds-${slug}-active-bg`]);
-    entries.push(`  --color-ds-${slug}-hover: ${hover};`);
-    entries.push(`  --color-ds-${slug}-active: ${active};`);
+    entries.push([`--color-ds-${slug}-hover`, hover]);
+    entries.push([`--color-ds-${slug}-active`, active]);
     if (spec.statefulSlugs.includes(slug)) {
-      entries.push(`  --color-ds-${slug}-on: ${themeColor(spec, vars[`--ds-${slug}-on-bg`])};`);
-      entries.push(`  --color-ds-${slug}-off: ${themeColor(spec, vars[`--ds-${slug}-off-bg`])};`);
+      entries.push([`--color-ds-${slug}-on`, themeColor(spec, vars[`--ds-${slug}-on-bg`])]);
+      entries.push([`--color-ds-${slug}-off`, themeColor(spec, vars[`--ds-${slug}-off-bg`])]);
     }
   }
-  return entries.join('\n');
+  return entries;
+}
+
+function themeStates(spec: CompactedDesignSpec): string {
+  return themeStateEntries(spec)
+    .map(([name, value]) => `  ${name}: ${value};`)
+    .join('\n');
+}
+
+function themeTokenEntries(
+  tokens: ThemeTokens,
+  spec: CompactedDesignSpec,
+): Array<[string, string]> {
+  return [...paletteColorEntries(tokens, spec), ...themeStateEntries(spec)];
 }
 
 /** Shared geometry exports plus only the component deltas that differ. */
@@ -363,22 +386,33 @@ ${stateUtility(spec, 'alert')}
   return blocks.join('\n');
 }
 
+const AUTHOR_BANNER = `/*!
+ * Design Visualizer — Tailwind v4 Theme
+ * Author: Matteo Bosshard (m4tt3o) — [https://m4tt3o.dev](https://m4tt3o.dev)
+ * GitHub: [https://github.com/HardBoss07](https://github.com/HardBoss07)
+ * Repository: [https://github.com/HardBoss07/design-visualizer](https://github.com/HardBoss07/design-visualizer)
+ * License: MIT License
+ */`;
+
 /** Tailwind CSS v4 theme.css with compacted @theme tokens and utilities. */
 export function compileTailwind(
   tokens: ThemeTokens,
   ornament?: PresetOrnament,
-  trinketsEnabled = true,
+  ornamentsEnabled = true,
+  includeBothPolarities = false,
 ): string {
-  const { typography, radiusScale, responsive, texture } = tokens;
-  const spec = compactDesignSpec(tokens, { ornament, trinketsEnabled });
+  const pair = includeBothPolarities ? resolvePolarityPair(tokens) : null;
+  const baseTokens = pair?.light ?? tokens;
+  const { typography, radiusScale, responsive, texture } = baseTokens;
+  const spec = compactDesignSpec(baseTokens, { ornament, ornamentsEnabled });
   const shader = shaderDeclarations(
     texture.kind,
-    texture.color ?? tokens.colors.border,
+    texture.color ?? baseTokens.colors.border,
     texture.scale,
   );
 
   const head = `@theme {
-${themeColors(tokens, spec)}
+${themeColors(baseTokens, spec)}
 ${themeStates(spec)}
   --font-display: ${typography.display};
   --font-body: ${typography.body};
@@ -462,16 +496,43 @@ ${shader}
 
 ${shapes}`;
 
-  return `/* Design Visualizer - generated Tailwind v4 theme.css */
-@import 'tailwindcss';
+  let variant = '';
+  let darkBlocks = '';
+  if (pair) {
+    const darkSpec = compactDesignSpec(pair.dark, { ornament, ornamentsEnabled });
+    const lightEntries = new Map(themeTokenEntries(baseTokens, spec));
+    const darkEntries = new Map(themeTokenEntries(pair.dark, darkSpec));
+    const changed = [...darkEntries].filter(([name, value]) => lightEntries.get(name) !== value);
+    const declarations = changed.map(([name, value]) => `  ${name}: ${value};`).join('\n');
+    variant = `@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));\n`;
+    darkBlocks = `
+/* Dark palette: system preference unless a theme class is pinned. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    color-scheme: dark;
+${declarations
+  .split('\n')
+  .map((line) => `  ${line}`)
+  .join('\n')}
+  }
+}
+:root[data-theme="dark"], :root.dark {
+  color-scheme: dark;
+${declarations}
+}
+`;
+  }
 
+  return `${AUTHOR_BANNER}
+@import 'tailwindcss';
+${variant}
 ${head}
 
 :root {
 ${themeGeometry(spec)}
 ${rootVariables(spec, head + body)}
 }
-
+${darkBlocks}
 ${body}
 `;
 }
