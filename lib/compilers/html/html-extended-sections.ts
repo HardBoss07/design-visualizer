@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from './html-escape';
+import { footerSection } from './html-footer';
 import { activeSampleMeta, inlineSamples } from './html-samples';
 import type { HtmlCompileInput } from './html-types';
 
@@ -186,24 +187,6 @@ function mediaLabSection(input: HtmlCompileInput): string {
       </section>`;
 }
 
-function footerSection(): string {
-  const columns = [
-    { title: 'Architecture', links: ['Token Engine', 'Primitives', 'Compilers', 'Changelog'] },
-    { title: 'Resources', links: ['Documentation', 'API Reference', 'Examples', 'License'] },
-    { title: 'Governance', links: ['Roadmap', 'Contributing', 'Security', 'Contact'] },
-  ];
-  const cols = columns
-    .map(
-      (column) =>
-        `<div class="dv-footer-col"><h4 class="dv-footer-col-title">${column.title}</h4>${column.links.map((link) => `<button type="button" class="dv-footer-link">${link}</button>`).join('')}</div>`,
-    )
-    .join('');
-  return `      <footer class="dv-footer" aria-label="Site footer">
-        <div class="dv-footer-top"><div class="dv-footer-brand"><div class="dv-footer-title">Design Visualizer</div><p class="dv-footer-colophon">A client-side workbench for 100 aesthetic systems, compiled from one resolved token tree.</p><span class="dv-footer-status"><span class="dv-footer-status-dot" aria-hidden="true"></span>ALL SYSTEMS NOMINAL</span></div>${cols}</div>
-        <div class="dv-footer-legal"><span>v2.4 // TOKEN SPEC</span><div class="dv-footer-social"><button type="button" class="dv-footer-chip">GitHub</button><button type="button" class="dv-footer-chip">Status</button><button type="button" class="dv-footer-chip">RSS</button></div></div>
-      </footer>`;
-}
-
 const SURFACE_SCOPED = new Set([
   'hazard-stripe',
   'rack-screws',
@@ -214,7 +197,7 @@ const SURFACE_SCOPED = new Set([
 
 function ornamentSection(input: HtmlCompileInput): string {
   const { ornament } = input.preset;
-  if (!input.trinketsEnabled || ornament.id === 'none' || !ornament.svgMarkup) return '';
+  if (!input.ornamentsEnabled || ornament.id === 'none' || !ornament.svgMarkup) return '';
   // The ornament CSS is already inside the embedded style.css; never inline it twice.
   if (SURFACE_SCOPED.has(ornament.id)) return '';
   return `      <div class="dv-ornament" data-ornament="${escapeAttr(ornament.id)}" data-placement="${escapeAttr(ornament.placement)}" aria-hidden="true">${ornament.svgMarkup}</div>`;
@@ -236,7 +219,7 @@ export function renderExtendedSections(input: HtmlCompileInput): string {
   ].join('\n');
 }
 
-/** Stage-level opt-in trinket, mirroring <PresetOrnamentLayer />. */
+/** Stage-level opt-in ornament, mirroring <PresetOrnamentLayer />. */
 export function renderOrnamentLayer(input: HtmlCompileInput): string {
   return ornamentSection(input);
 }

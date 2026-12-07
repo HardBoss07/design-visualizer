@@ -2,11 +2,47 @@
 
 import { useInspectable } from './use-inspectable';
 
-const COLUMNS: ReadonlyArray<{ title: string; links: readonly string[] }> = [
-  { title: 'Architecture', links: ['Token Engine', 'Primitives', 'Compilers', 'Changelog'] },
-  { title: 'Resources', links: ['Documentation', 'API Reference', 'Examples', 'License'] },
-  { title: 'Governance', links: ['Roadmap', 'Contributing', 'Security', 'Contact'] },
+const REPO = 'https://github.com/HardBoss07/design-visualizer';
+
+const COLUMNS: ReadonlyArray<{
+  title: string;
+  links: ReadonlyArray<{ label: string; href: string }>;
+}> = [
+  {
+    title: 'Architecture',
+    links: [
+      { label: 'Token Engine', href: `${REPO}/tree/main/lib` },
+      { label: 'Primitives', href: `${REPO}/tree/main/styles` },
+      { label: 'Compilers', href: `${REPO}/tree/main/lib/compilers` },
+      { label: 'Presets', href: `${REPO}/tree/main/styles/presets` },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Documentation', href: `${REPO}/blob/main/README.md` },
+      { label: 'Token Schema', href: `${REPO}/blob/main/types/theme.ts` },
+      { label: 'Outputs', href: `${REPO}/tree/main/reference/outputs` },
+      { label: 'License', href: `${REPO}/blob/main/LICENSE` },
+    ],
+  },
+  {
+    title: 'Governance',
+    links: [
+      { label: 'Commits', href: `${REPO}/commits/main` },
+      { label: 'Agent Spec', href: `${REPO}/blob/main/AGENTS.md` },
+      { label: 'Issues', href: `${REPO}/issues` },
+      { label: 'Contact', href: 'https://m4tt3o.dev/contact' },
+    ],
+  },
 ];
+
+const ACTIONS = [
+  { label: 'm4tt3o.dev', href: 'https://m4tt3o.dev' },
+  { label: 'Contact', href: 'https://m4tt3o.dev/contact' },
+  { label: 'GitHub', href: 'https://github.com/HardBoss07' },
+  { label: 'Repository', href: REPO },
+] as const;
 
 export function SiteFooterPreview() {
   const surface = useInspectable('cardSurface', 'Site Footer');
@@ -27,32 +63,62 @@ export function SiteFooterPreview() {
             <span className="dv-footer-status-dot" aria-hidden="true" />
             ALL SYSTEMS NOMINAL
           </span>
+          <p className="dv-footer-colophon">
+            Built by{' '}
+            <a
+              href="https://m4tt3o.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--ds-accent-primary)', textDecoration: 'none' }}
+            >
+              m4tt3o.dev
+            </a>
+          </p>
         </div>
 
         {COLUMNS.map((column) => (
           <div key={column.title} className="dv-footer-col">
             <h4 className="dv-footer-col-title">{column.title}</h4>
             {column.links.map((item) => (
-              <button key={item} type="button" className="dv-footer-link" {...link}>
-                {item}
-              </button>
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dv-footer-link"
+                style={{ textDecoration: 'none' }}
+                {...link}
+              >
+                {item.label}
+              </a>
             ))}
           </div>
         ))}
       </div>
 
       <div className="dv-footer-legal">
-        <span>v2.4 // TOKEN SPEC</span>
+        <a
+          href={`${REPO}/blob/main/types/theme.ts`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'inherit', textDecoration: 'none' }}
+        >
+          v2.4 // TOKEN SPEC
+        </a>
         <div className="dv-footer-social">
-          <button type="button" className="dv-footer-chip" {...chip}>
-            GitHub
-          </button>
-          <button type="button" className="dv-footer-chip" {...chip}>
-            Status
-          </button>
-          <button type="button" className="dv-footer-chip" {...chip}>
-            RSS
-          </button>
+          {ACTIONS.map((action) => (
+            <a
+              key={action.label}
+              href={action.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dv-footer-chip"
+              style={{ textDecoration: 'none' }}
+              {...chip}
+            >
+              {action.label}
+            </a>
+          ))}
         </div>
       </div>
     </footer>
