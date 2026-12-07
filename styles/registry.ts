@@ -39,6 +39,15 @@ const CLEAN_ORNAMENT_IDS: ReadonlySet<string> = new Set([
   'cdj-mixer',
   'linear-craft',
   'admiralty-chart',
+  'bento-apple',
+  'material-you',
+  'fluent-mica',
+  'memphis-milano',
+  'pop-art-benday',
+  'neo-brutalism',
+  'dichroic-foil',
+  'mediterranean-terracotta',
+  'scandinavian-linen',
 ]);
 
 /** Attach only an authentic ornament; strip forced or cross-assigned ones. */
