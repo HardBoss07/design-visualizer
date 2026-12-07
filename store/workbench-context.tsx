@@ -1,8 +1,17 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useReducer, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  type ReactNode,
+} from 'react';
 import { adjustTokens, invertPolarity } from '@/lib/color-math';
 import { deepMerge, deleteLeafPath, hasLeafPath, setLeafPath } from '@/lib/merge-tokens';
+import { generateRandomTheme } from '@/lib/random-theme';
 import { DEFAULT_SAMPLE_URL } from '@/lib/samples';
 import { PRESETS, getPresetById, neighbouringPreset, randomPresetId } from '@/styles/registry';
 import type { InspectableElementTarget, PreviewState } from '@/types/theme';
@@ -13,12 +22,15 @@ const initialPreset = PRESETS[0];
 
 const initialState: WorkbenchState = {
   activePresetId: initialPreset.id,
+  customPreset: null,
   overrides: {},
   polarity: initialPreset.polarity,
   colorAdjust: NEUTRAL_COLOR_ADJUST,
   activeSampleUrl: DEFAULT_SAMPLE_URL,
   textureVisible: true,
-  trinketsEnabled: true,
+  ornamentsEnabled: true,
+  inspectMode: false,
+  isShiftHeld: false,
   inspectedElement: null,
   forcedPreviewState: 'default',
   highlightTargets: false,
@@ -31,6 +43,7 @@ function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState
       return {
         ...state,
         activePresetId: preset.id,
+        customPreset: null,
         overrides: {},
         polarity: preset.polarity,
         colorAdjust: NEUTRAL_COLOR_ADJUST,
@@ -42,6 +55,7 @@ function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState
       return {
         ...state,
         activePresetId: preset.id,
+        customPreset: null,
         overrides: {},
         polarity: preset.polarity,
         colorAdjust: NEUTRAL_COLOR_ADJUST,
@@ -54,10 +68,24 @@ function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState
       return {
         ...state,
         activePresetId: id,
+        customPreset: null,
         overrides: {},
         polarity: preset.polarity,
         colorAdjust: NEUTRAL_COLOR_ADJUST,
         inspectedElement: null,
+      };
+    }
+    case 'generateRandom': {
+      const preset = action.preset;
+      return {
+        ...state,
+        activePresetId: preset.id,
+        customPreset: preset,
+        overrides: {},
+        polarity: preset.polarity,
+        colorAdjust: NEUTRAL_COLOR_ADJUST,
+        inspectedElement: null,
+        forcedPreviewState: 'default',
       };
     }
     case 'setOverride':
@@ -69,7 +97,7 @@ function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState
         ...state,
         overrides: {},
         colorAdjust: NEUTRAL_COLOR_ADJUST,
-        polarity: getPresetById(state.activePresetId).polarity,
+        polarity: (state.customPreset ?? getPresetById(state.activePresetId)).polarity,
       };
     case 'setPolarity':
       return { ...state, polarity: action.polarity };
@@ -83,8 +111,14 @@ function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState
       return { ...state, activeSampleUrl: action.url };
     case 'toggleTexture':
       return { ...state, textureVisible: !state.textureVisible };
-    case 'toggleTrinkets':
-      return { ...state, trinketsEnabled: !state.trinketsEnabled };
+    case 'toggleOrnaments':
+      return { ...state, ornamentsEnabled: !state.ornamentsEnabled };
+    case 'toggleInspectMode':
+      return { ...state, inspectMode: !state.inspectMode };
+    case 'setInspectMode':
+      return state.inspectMode === action.value ? state : { ...state, inspectMode: action.value };
+    case 'setShiftHeld':
+      return state.isShiftHeld === action.held ? state : { ...state, isShiftHeld: action.held };
     case 'inspectElement':
       return {
         ...state,
@@ -109,7 +143,26 @@ function countLeaves(value: unknown): number {
 
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const preset = getPresetById(state.activePresetId);
+  const preset = state.customPreset ?? getPresetById(state.activePresetId);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Shift') dispatch({ type: 'setShiftHeld', held: true });
+    };
+    const handleKeyUp = (event: KeyboardEvent) => {
+      if (event.key === 'Shift') dispatch({ type: 'setShiftHeld', held: false });
+    };
+    const handleBlur = () => dispatch({ type: 'setShiftHeld', held: false });
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', handleBlur);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleBlur);
+    };
+  }, []);
 
   const baseTokens = useMemo(
     () => deepMerge(preset.tokens, state.overrides),
@@ -133,6 +186,11 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     (target: InspectableElementTarget | null) => dispatch({ type: 'inspectElement', target }),
     [],
   );
+  const toggleInspectMode = useCallback(() => dispatch({ type: 'toggleInspectMode' }), []);
+  const setInspectMode = useCallback(
+    (value: boolean) => dispatch({ type: 'setInspectMode', value }),
+    [],
+  );
   const setForcedPreviewState = useCallback(
     (previewState: PreviewState) => dispatch({ type: 'setForcedState', previewState }),
     [],
@@ -140,6 +198,14 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const toggleHighlightTargets = useCallback(
     () => dispatch({ type: 'toggleHighlightTargets' }),
     [],
+  );
+  const generateRandomAesthetic = useCallback(
+    () =>
+      dispatch({
+        type: 'generateRandom',
+        preset: generateRandomTheme(PRESETS, state.activePresetId),
+      }),
+    [state.activePresetId],
   );
 
   const value = useMemo<WorkbenchContextValue>(
@@ -149,9 +215,13 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       tokens,
       baseTokens,
       overrideCount: countLeaves(state.overrides),
+      inspectMode: state.inspectMode,
+      isShiftHeld: state.isShiftHeld,
+      isInspectActive: state.inspectMode || state.isShiftHeld,
       setPresetId: (id) => dispatch({ type: 'selectPreset', id }),
       stepPreset: (direction) => dispatch({ type: 'stepPreset', direction }),
       shuffle: () => dispatch({ type: 'shuffle' }),
+      generateRandomAesthetic,
       setOverride,
       resetLeaf,
       resetAll: () => dispatch({ type: 'resetAll' }),
@@ -161,7 +231,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       resetColorAdjust: () => dispatch({ type: 'resetColorAdjust' }),
       setSample: (url) => dispatch({ type: 'setSample', url }),
       toggleTexture: () => dispatch({ type: 'toggleTexture' }),
-      toggleTrinkets: () => dispatch({ type: 'toggleTrinkets' }),
+      toggleOrnaments: () => dispatch({ type: 'toggleOrnaments' }),
+      toggleInspectMode,
+      setInspectMode,
       inspectElement,
       setForcedPreviewState,
       toggleHighlightTargets,
@@ -177,6 +249,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       inspectElement,
       setForcedPreviewState,
       toggleHighlightTargets,
+      generateRandomAesthetic,
+      toggleInspectMode,
+      setInspectMode,
     ],
   );
 

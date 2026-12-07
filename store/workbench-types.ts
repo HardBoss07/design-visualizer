@@ -10,12 +10,18 @@ import type {
 
 export interface WorkbenchState {
   activePresetId: string;
+  /** A synthesized theme that is not part of the static preset registry. */
+  customPreset: ThemePreset | null;
   overrides: DeepPartial<ThemeTokens>;
   polarity: Polarity;
   colorAdjust: ColorAdjust;
   activeSampleUrl: string;
   textureVisible: boolean;
-  trinketsEnabled: boolean;
+  ornamentsEnabled: boolean;
+  /** When true the stage locks into Inspect mode so plain clicks select elements. */
+  inspectMode: boolean;
+  /** Whether the Shift key is currently held, enabling transient inspection. */
+  isShiftHeld: boolean;
   inspectedElement: InspectableElementTarget | null;
   forcedPreviewState: PreviewState;
   highlightTargets: boolean;
@@ -25,6 +31,7 @@ export type WorkbenchAction =
   | { type: 'selectPreset'; id: string }
   | { type: 'stepPreset'; direction: 1 | -1 }
   | { type: 'shuffle' }
+  | { type: 'generateRandom'; preset: ThemePreset }
   | { type: 'setOverride'; path: readonly string[]; value: unknown }
   | { type: 'resetLeaf'; path: readonly string[] }
   | { type: 'resetAll' }
@@ -34,7 +41,10 @@ export type WorkbenchAction =
   | { type: 'resetColorAdjust' }
   | { type: 'setSample'; url: string }
   | { type: 'toggleTexture' }
-  | { type: 'toggleTrinkets' }
+  | { type: 'toggleOrnaments' }
+  | { type: 'toggleInspectMode' }
+  | { type: 'setInspectMode'; value: boolean }
+  | { type: 'setShiftHeld'; held: boolean }
   | { type: 'inspectElement'; target: InspectableElementTarget | null }
   | { type: 'setForcedState'; previewState: PreviewState }
   | { type: 'toggleHighlightTargets' };
@@ -45,9 +55,14 @@ export interface WorkbenchContextValue {
   tokens: ThemeTokens;
   baseTokens: ThemeTokens;
   overrideCount: number;
+  inspectMode: boolean;
+  isShiftHeld: boolean;
+  /** True when either Inspect mode is toggled on or Shift is held. */
+  isInspectActive: boolean;
   setPresetId: (id: string) => void;
   stepPreset: (direction: 1 | -1) => void;
   shuffle: () => void;
+  generateRandomAesthetic: () => void;
   setOverride: (path: readonly string[], value: unknown) => void;
   resetLeaf: (path: readonly string[]) => void;
   resetAll: () => void;
@@ -57,7 +72,9 @@ export interface WorkbenchContextValue {
   resetColorAdjust: () => void;
   setSample: (url: string) => void;
   toggleTexture: () => void;
-  toggleTrinkets: () => void;
+  toggleOrnaments: () => void;
+  toggleInspectMode: () => void;
+  setInspectMode: (value: boolean) => void;
   inspectElement: (target: InspectableElementTarget | null) => void;
   setForcedPreviewState: (previewState: PreviewState) => void;
   toggleHighlightTargets: () => void;
