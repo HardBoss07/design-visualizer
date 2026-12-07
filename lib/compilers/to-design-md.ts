@@ -1,7 +1,7 @@
 import { contrastRatio, hexToRgb } from '@/lib/color-math';
 import { flattenTokens, getLeafPath } from '@/lib/merge-tokens';
 import type { ColorAdjust, DeepPartial, Polarity, ThemePreset, ThemeTokens } from '@/types/theme';
-import { COMPONENT_KEYS } from '@/types/theme';
+import { CATEGORY_FULL_NAMES, COMPONENT_KEYS } from '@/types/theme';
 import { COMPONENT_LABELS } from '@/lib/token-utils';
 import { compactDesignSpec } from './compact-tokens';
 import { paletteAliasMap } from './to-css-vars';
@@ -163,11 +163,14 @@ function geometryNotes(spec: CompactedDesignSpec): string {
 
 function tokenArchitecture(spec: CompactedDesignSpec): string {
   const base = spec.componentBaseVars;
+  const radius = base['--ds-comp-radius'] ?? '0px';
+  const border = base['--ds-comp-border'] ?? 'none';
+  const shadow = base['--ds-comp-shadow'] ?? 'none';
   const deltas = spec.components.flatMap((component) =>
     component.deltas.map((delta) => {
       const suffix = delta === 'border' ? 'border' : GEOMETRY_CSS_PROP[delta];
       const name = `--ds-${component.slug}-${suffix}`;
-      return `- \`${name}\` = \`${component.vars[name]}\``;
+      return `- \`${name}\` = \`${component.vars[name] ?? 'none'}\``;
     }),
   );
   const deltaLines =
@@ -176,9 +179,9 @@ function tokenArchitecture(spec: CompactedDesignSpec): string {
       : '- No component geometry deltas; every component inherits the base tokens above.';
   return `### Token Architecture
 
-Base geometry is emitted once: \`--ds-comp-radius\` (\`${base['--ds-comp-radius']}\`),
-\`--ds-comp-border\` (\`${base['--ds-comp-border']}\`), \`--ds-comp-shadow\`
-(\`${base['--ds-comp-shadow']}\`), plus \`--ds-comp-corner-shape\`, \`--ds-comp-clip-path\`,
+Base geometry is emitted once: \`--ds-comp-radius\` (\`${radius}\`),
+\`--ds-comp-border\` (\`${border}\`), \`--ds-comp-shadow\`
+(\`${shadow}\`), plus \`--ds-comp-corner-shape\`, \`--ds-comp-clip-path\`,
 \`--ds-comp-focus-width\` and \`--ds-comp-focus-offset\`.
 
 Component deltas present in this export:
@@ -268,7 +271,7 @@ export function compileDesignMd(input: DesignMdInput): string {
 
   return `# ${preset.headline} - Design Specification
 
-> ${preset.name} · ${preset.category} · ${preset.era} · preset \`${preset.id}\`
+> ${preset.name} · ${preset.category} (${CATEGORY_FULL_NAMES[preset.category]}) · ${preset.era} · preset \`${preset.id}\`
 
 ## Vibe
 ${vibeSection(preset)}

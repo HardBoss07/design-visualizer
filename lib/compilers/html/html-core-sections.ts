@@ -1,4 +1,4 @@
-import type { ThemePreset } from '@/types/theme';
+import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
 import { escapeHtml } from './html-escape';
 import { iconGridSection, specimenSection } from './html-core-extras';
 import type { HtmlCompileInput } from './html-types';
@@ -42,6 +42,7 @@ function heroSection(preset: ThemePreset): string {
                 <span class="ds-badge ds-badge--sm u-op-85">ERA: ${escapeHtml(preset.era)}</span>
               </div>
               <h1 class="ds-headline ds-display">${escapeHtml(preset.headline)}</h1>
+              <p class="ds-eyebrow u-op-75">${escapeHtml(CATEGORY_FULL_NAMES[preset.category])}</p>
               <p class="u-muted hero-subline">${escapeHtml(preset.subline)}</p>
             </div>
             <div class="u-none">

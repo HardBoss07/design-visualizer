@@ -49,10 +49,13 @@ export function ThemeSelector() {
               type="button"
               onClick={() => setCategory(summary.category)}
               aria-pressed={category === summary.category}
+              title={summary.fullName}
               className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${
                 category === summary.category
                   ? 'border-sky-400 bg-sky-400 text-slate-950'
-                  : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                  : summary.count === 0
+                    ? 'border-white/5 bg-white/[0.02] text-slate-500 hover:bg-white/5'
+                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
               {summary.label}
@@ -63,7 +66,12 @@ export function ThemeSelector() {
 
         <div className="max-h-60 space-y-1 overflow-y-auto pr-1">
           {results.length === 0 ? (
-            <p className="py-4 text-center text-[11px] text-slate-500">No styles match.</p>
+            <p className="py-4 text-center text-[11px] text-slate-500">
+              {category !== 'all' &&
+              CATEGORY_SUMMARIES.find((item) => item.category === category)?.count === 0
+                ? `No styles in ${category} yet.`
+                : 'No styles match.'}
+            </p>
           ) : (
             results.map((item) => {
               const active = item.id === state.activePresetId;

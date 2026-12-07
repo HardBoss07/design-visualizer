@@ -1,6 +1,6 @@
 'use client';
 
-import type { ThemePreset } from '@/types/theme';
+import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
 import { useInspectable } from './use-inspectable';
 
 interface HeroHeaderProps {
@@ -27,6 +27,7 @@ export function HeroHeader({ preset }: HeroHeaderProps) {
             <h1 className="ds-headline ds-display" {...heading}>
               {preset.headline}
             </h1>
+            <p className="ds-eyebrow opacity-75">{CATEGORY_FULL_NAMES[preset.category]}</p>
             <p className="max-w-2xl text-sm leading-relaxed opacity-90 sm:text-base">
               {preset.subline}
             </p>
