@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const materialYou = defineKitPreset({
+  id: 'material-you',
+  number: '85',
+  name: '85. Google Material 3 Expressive',
+  era: '2021-present',
+  kicker: 'MATERIAL YOU // DYNAMIC COLOR',
+  headline: 'Material You',
+  subline:
+    'Tonal surfaces, oversized pill controls, dynamic lavender and a friendly type scale. Personal colour used with system discipline.',
+  motifs: ['M3 Tonal Surface', 'Expressive Pill', 'Dynamic Lavender', 'Rounded Type'],
+  editorial: {
+    kicker: 'MATERIAL DESIGN 3',
+    title: 'Colour That Belongs to You',
+    excerpt:
+      'Material You derives an entire palette from one seed. The result is friendly and systemic, with shape doing as much work as colour.',
+  },
+  fontsLabel: 'Roboto Flex + Roboto Mono',
+  rulesLabel: '1px tonal edge // 24px card radius // filled pill controls',
+  display: "'Roboto Flex', 'Roboto', sans-serif",
+  body: "'Roboto Flex', 'Roboto', sans-serif",
+  mono: "'Roboto Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#FEF7FF',
+    surface: '#F7F2FA',
+    surfaceAlt: '#EADDFF',
+    inset: '#F3EDF7',
+    textPrimary: '#1D1B20',
+    textSecondary: '#49454F',
+    textInverse: '#FFFFFF',
+    accentPrimary: '#6750A4',
+    accentSecondary: '#7D5260',
+    accentHighlight: '#B3261E',
+    border: '#CAC4D0',
+  },
+  cardRadius: 24,
+  controlRadius: 20,
+  borderWidth: 1,
+  shadow: '0 2px 6px rgba(29,27,32,0.12)',
+  weight: '500',
+  tracking: '0em',
+  texture: { kind: 'dots', opacity: 0.06, color: '#CAC4D0', scale: '20px' },
+  image: {
+    cssFilter: 'saturate(1.1) contrast(1.02)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.06,
+    overlays: true,
+  },
+  ornament: ornamentById('m3-pill-cluster'),
+  vibe: 'Google Material Design 3 Expressive: tonal lavender surfaces, oversized pill shapes, dynamic colour and friendly rounded type.',
+});

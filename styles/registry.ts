@@ -1,21 +1,27 @@
+import { ANCIENT_PRESETS } from '@/styles/presets/ancient';
+import { CONTEMPORARY_PRESETS } from '@/styles/presets/contemporary';
+import { CORPORATE_PRESETS } from '@/styles/presets/corporate';
 import { HARDWARE_PRESETS } from '@/styles/presets/hardware';
-import { PRINT_PRESETS } from '@/styles/presets/print';
+import { INDUSTRIAL_PRESETS } from '@/styles/presets/industrial';
+import { MODERNIST_PRESETS } from '@/styles/presets/modernist';
 import { RETRO_PRESETS } from '@/styles/presets/retro';
-import { TACTILE_PRESETS } from '@/styles/presets/tactile';
-import { ESOTERIC_PRESETS } from '@/styles/presets/esoteric';
+import { SPECULATIVE_PRESETS } from '@/styles/presets/speculative';
 import { ORIGINAL_ORNAMENT_IDS, ornamentById } from '@/styles/presets/ornaments';
 import { NO_ORNAMENT } from '@/types/theme';
 import type { Category, ThemePreset } from '@/types/theme';
-import { CATEGORIES } from '@/types/theme';
+import { CATEGORIES, CATEGORY_FULL_NAMES } from '@/types/theme';
 
 export const EXPECTED_PRESET_COUNT = 100;
 
 const AUTHORED: ThemePreset[] = [
+  ...ANCIENT_PRESETS,
+  ...INDUSTRIAL_PRESETS,
+  ...MODERNIST_PRESETS,
   ...HARDWARE_PRESETS,
-  ...PRINT_PRESETS,
   ...RETRO_PRESETS,
-  ...TACTILE_PRESETS,
-  ...ESOTERIC_PRESETS,
+  ...CONTEMPORARY_PRESETS,
+  ...CORPORATE_PRESETS,
+  ...SPECULATIVE_PRESETS,
 ];
 
 /**
@@ -72,24 +78,34 @@ export type CategoryFilter = Category | 'all';
 export interface CategorySummary {
   category: CategoryFilter;
   label: string;
+  fullName: string;
   count: number;
 }
 
 export const CATEGORY_SUMMARIES: CategorySummary[] = [
-  { category: 'all', label: 'All styles', count: PRESET_COUNT },
+  {
+    category: 'all',
+    label: 'All styles',
+    fullName: 'All Historical, Material & Digital Design Languages',
+    count: PRESET_COUNT,
+  },
   ...CATEGORIES.map((category) => ({
     category,
     label: category,
+    fullName: CATEGORY_FULL_NAMES[category],
     count: PRESETS.filter((preset) => preset.category === category).length,
   })),
 ];
 
 export const EXPECTED_CATEGORY_COUNTS: Readonly<Record<Category, number>> = {
-  'Hardware & Tech': 18,
-  'Print & Editorial': 21,
-  'Retro & Subculture': 25,
-  'Tactile & Material': 22,
-  'Esoteric & Fringe': 14,
+  'Ancient & Sacred': 6,
+  'Industrial & Bureaucratic': 19,
+  'Modernist & Avant-Garde': 14,
+  'Hardware & Instruments': 19,
+  'Retro OS & Broadcast': 19,
+  'Contemporary & Tactile': 15,
+  'Corporate & Civic': 0,
+  'Speculative & Subcultural': 8,
 };
 
 const PRESET_INDEX = new Map(PRESETS.map((preset) => [preset.id, preset]));
@@ -116,6 +132,7 @@ export function filterPresets(category: CategoryFilter, query: string): ThemePre
       preset.name,
       preset.id,
       preset.category,
+      CATEGORY_FULL_NAMES[preset.category],
       preset.era,
       preset.headline,
       preset.fontsLabel,

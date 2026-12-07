@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const penguinTriband = defineKitPreset({
+  id: 'penguin-triband',
+  number: '72',
+  name: '72. Penguin Tri-Band Paperback',
+  era: '1935-1960',
+  kicker: 'PENGUIN BOOKS // 1935',
+  headline: 'Penguin Tri-Band',
+  subline:
+    'The Allen Lane paperback cover: orange tri-band grid, generous white space, Gill Sans title and a small penguin colophon.',
+  motifs: ['Penguin Orange', 'Tri-Band Grid', 'Gill Sans', 'Paper Cream'],
+  editorial: {
+    kicker: 'ALLEN LANE / PELICAN',
+    title: 'The Democratic Book',
+    excerpt:
+      'Penguin made serious writing affordable and visually consistent. The tri-band cover was a brand system before brand systems had a name.',
+  },
+  fontsLabel: 'Gill Sans + IBM Plex Mono',
+  rulesLabel: '3px tri-band rule // 2px card radius // Penguin orange',
+  display: "'Gill Sans', 'Trebuchet MS', sans-serif",
+  body: "'Gill Sans', 'Trebuchet MS', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F3ECDD',
+    surface: '#FBF6EA',
+    surfaceAlt: '#EBE1CB',
+    inset: '#242424',
+    textPrimary: '#242424',
+    textSecondary: '#5C5548',
+    textInverse: '#FBF6EA',
+    accentPrimary: '#E8622C',
+    accentSecondary: '#2B6E5C',
+    accentHighlight: '#F2C14E',
+    border: '#242424',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 3,
+  shadow: 'none',
+  weight: '700',
+  tracking: '0.01em',
+  texture: { kind: 'paper', opacity: 0.16, color: '#B9A98A', scale: '5px' },
+  image: {
+    cssFilter: 'sepia(0.12) saturate(0.95) contrast(1.04)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.14,
+    overlays: true,
+  },
+  ornament: ornamentById('triband-rule'),
+  vibe: 'Penguin Books tri-band paperback: orange horizontal bands, paper cream, Gill Sans and a small penguin colophon.',
+});

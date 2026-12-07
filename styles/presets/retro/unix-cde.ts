@@ -5,7 +5,6 @@ export const unixCde = defineKitPreset({
   id: 'unix-cde',
   number: '82',
   name: '82. Unix CDE / Motif Workstation',
-  category: 'Retro & Subculture',
   era: '1993-2000',
   kicker: 'CDE // MOTIF 2.1',
   headline: 'Unix CDE',

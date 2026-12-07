@@ -28,7 +28,6 @@ export const msdos = definePreset({
   id: 'msdos',
   number: '35',
   name: '35. MS-DOS BIOS Setup Utility',
-  category: 'Retro & Subculture',
   era: '1987-1999',
   kicker: 'AWARD MODULAR BIOS v4.51PG',
   headline: 'CMOS SETUP UTILITY',

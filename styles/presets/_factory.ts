@@ -29,6 +29,11 @@ export function corners(tl: string, tr = tl, br = tl, bl = tl): CornerRadii {
   return { tl, tr, br, bl };
 }
 
+/** Stamp a directory's taxonomy category onto every preset exported by its barrel. */
+export function tagCategory(category: Category, presets: readonly ThemePreset[]): ThemePreset[] {
+  return presets.map((preset) => (preset.category === category ? preset : { ...preset, category }));
+}
+
 export type PresetColorsInput = Omit<ThemeColors, 'success' | 'warning' | 'danger'> &
   Partial<Pick<ThemeColors, 'success' | 'warning' | 'danger'>>;
 
@@ -47,7 +52,7 @@ export interface DefinePresetInput {
   id: string;
   number: string;
   name: string;
-  category: Category;
+  category?: Category;
   era: string;
   kicker: string;
   headline: string;
@@ -86,7 +91,7 @@ function defaultDirectives(input: DefinePresetInput): AiDirectives {
     detail = 'the signature detail',
   ] = input.motifs;
   return {
-    vibe: `${input.headline} is a ${input.era} ${input.category.toLowerCase()} aesthetic. ${input.subline} Preserve ${material} above generic modern UI conventions.`,
+    vibe: `${input.headline} is a ${input.era} ${(input.category ?? 'Contemporary & Tactile').toLowerCase()} aesthetic. ${input.subline} Preserve ${material} above generic modern UI conventions.`,
     layoutRules: [
       `Frame the page with ${input.rulesLabel}.`,
       `Reserve ${accent} for state, emphasis and interactive affordances.`,
@@ -124,7 +129,7 @@ export function definePreset(input: DefinePresetInput): ThemePreset {
     id: input.id,
     number: input.number,
     name: input.name,
-    category: input.category,
+    category: input.category ?? 'Contemporary & Tactile',
     era: input.era,
     kicker: input.kicker,
     headline: input.headline,

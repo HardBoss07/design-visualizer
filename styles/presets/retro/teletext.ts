@@ -28,7 +28,6 @@ export const teletext = definePreset({
   id: 'teletext',
   number: '23',
   name: '23. Teletext & Ceefax (Broadcast TV)',
-  category: 'Retro & Subculture',
   era: '1974-2012',
   kicker: 'P100 CEEFAX 1 100 20:58/42',
   headline: 'CEEFAX TELETEXT',

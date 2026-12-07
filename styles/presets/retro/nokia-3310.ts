@@ -5,7 +5,6 @@ export const nokia3310 = defineKitPreset({
   id: 'nokia-3310',
   number: '83',
   name: '83. Nokia 3310 Monochrome',
-  category: 'Retro & Subculture',
   era: '2000',
   kicker: 'NOKIA // 3310',
   headline: 'Nokia 3310',

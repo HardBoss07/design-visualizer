@@ -5,7 +5,6 @@ export const zxSpectrum = defineKitPreset({
   id: 'zx-spectrum',
   number: '79',
   name: '79. Sinclair ZX Spectrum 48K',
-  category: 'Retro & Subculture',
   era: '1982',
   kicker: 'ZX SPECTRUM // 48K',
   headline: 'ZX Spectrum',

@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const bentoApple = defineKitPreset({
+  id: 'bento-apple',
+  number: '92',
+  name: '92. Modular Bento Grid',
+  era: '2022-present',
+  kicker: 'BENTO // SYSTEM 04',
+  headline: 'Bento Grid',
+  subline:
+    'Apple-style modular cells: soft graphite surfaces, generous whitespace, one status dot and a rigorous underlying grid.',
+  motifs: ['Graphite Surface', 'Bento Cell', 'Status Dot', 'Soft Radius'],
+  editorial: {
+    kicker: 'MODULAR PRODUCT GRID',
+    title: 'Everything in a Box',
+    excerpt:
+      'The bento grid makes complexity feel tidy. Each cell has one job, and the gaps between cells carry as much meaning as the cells themselves.',
+  },
+  fontsLabel: 'SF Pro Display + SF Mono',
+  rulesLabel: '1px graphite edge // 18px card radius // bento cell gap',
+  display: "'SF Pro Display', 'Inter', sans-serif",
+  body: "'SF Pro Text', 'Inter', sans-serif",
+  mono: "'SF Mono', 'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#0E0E10',
+    surface: '#1C1C1E',
+    surfaceAlt: '#2C2C2E',
+    inset: '#080809',
+    textPrimary: '#F5F5F7',
+    textSecondary: '#A1A1A6',
+    textInverse: '#0E0E10',
+    accentPrimary: '#34C759',
+    accentSecondary: '#0071E3',
+    accentHighlight: '#FF9F0A',
+    border: '#3A3A3C',
+  },
+  cardRadius: 18,
+  controlRadius: 12,
+  borderWidth: 1,
+  shadow: '0 4px 14px rgba(0,0,0,0.4)',
+  weight: '600',
+  tracking: '-0.01em',
+  texture: { kind: 'none', opacity: 0, color: '#3A3A3C', scale: '0' },
+  image: {
+    cssFilter: 'contrast(1.05) brightness(0.94)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.05,
+    overlays: true,
+  },
+  ornament: ornamentById('bento-status-dot'),
+  vibe: 'Modular Bento grid system: graphite cells, soft radii, generous gaps, one status dot and Apple-like restraint.',
+});

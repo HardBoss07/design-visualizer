@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const memphisMilano = defineKitPreset({
+  id: 'memphis-milano',
+  number: '69',
+  name: '69. Memphis Milano',
+  era: '1981-1988',
+  kicker: 'SOTTSASS // MILANO 1981',
+  headline: 'Memphis Milano',
+  subline:
+    'Ettore Sottsass’s anti-good-taste laboratory: confetti squiggles, primary dots, tilted planes and laminate colour in open revolt.',
+  motifs: ['Memphis Pink', 'Teal Laminate', 'Confetti Squiggle', 'Tilted Plane'],
+  editorial: {
+    kicker: 'MEMPHIS GROUP',
+    title: 'Against Good Taste',
+    excerpt:
+      'Memphis refused the black box. Surfaces became loud, geometry became slapstick, and decoration was proudly unfunctional.',
+  },
+  fontsLabel: 'Poppins + Space Mono',
+  rulesLabel: '3px black outline // 14px card radius // confetti geometry',
+  display: "'Poppins', sans-serif",
+  body: "'Poppins', sans-serif",
+  mono: "'Space Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F7EDE2',
+    surface: '#FFF8EE',
+    surfaceAlt: '#F2D7E4',
+    inset: '#1E1E1E',
+    textPrimary: '#1E1E1E',
+    textSecondary: '#5B4A52',
+    textInverse: '#FFF8EE',
+    accentPrimary: '#E85D9E',
+    accentSecondary: '#2AA198',
+    accentHighlight: '#F2C14E',
+    border: '#1E1E1E',
+  },
+  cardRadius: 14,
+  controlRadius: 10,
+  borderWidth: 3,
+  shadow: '0 4px 0 #1E1E1E',
+  weight: '700',
+  tracking: '0em',
+  texture: { kind: 'dots', opacity: 0.16, color: '#E85D9E', scale: '18px' },
+  image: {
+    cssFilter: 'saturate(1.5) contrast(1.06)',
+    mixBlendMode: 'normal',
+    overlay: 'dots',
+    overlayOpacity: 0.16,
+    overlays: true,
+  },
+  ornament: ornamentById('memphis-confetti'),
+  vibe: 'Memphis Milano / Ettore Sottsass: confetti squiggles, primary dots, tilted laminate planes and cheerful anti-minimalism.',
+});

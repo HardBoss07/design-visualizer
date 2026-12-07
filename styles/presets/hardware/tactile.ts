@@ -28,7 +28,6 @@ export const tactile = definePreset({
   id: 'tactile',
   number: '02',
   name: '2. Tactile Hardware Minimalism (Braun / TE)',
-  category: 'Hardware & Tech',
   era: '1960s & 2010s',
   kicker: 'OP-1 // FIELD UNIT',
   headline: 'Tactile Hardware',

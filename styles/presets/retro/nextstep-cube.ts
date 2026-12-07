@@ -5,7 +5,6 @@ export const nextstepCube = defineKitPreset({
   id: 'nextstep-cube',
   number: '77',
   name: '77. NeXTSTEP Workstation 1990',
-  category: 'Retro & Subculture',
   era: '1988-1996',
   kicker: 'NEXTSTEP 2.0 // WORKSPACE',
   headline: 'NeXTSTEP Cube',

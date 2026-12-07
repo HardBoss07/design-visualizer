@@ -29,7 +29,6 @@ export const aero = definePreset({
   id: 'aero',
   number: '30',
   name: '30. Frutiger Aero / Glossy Aqua (2006)',
-  category: 'Retro & Subculture',
   era: '2005-2012',
   kicker: 'AERO GLASS // ECO-FUTURE 2007',
   headline: 'Frutiger Aero Glass',

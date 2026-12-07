@@ -32,19 +32,36 @@ export {
 } from './states';
 
 export type Category =
-  | 'Hardware & Tech'
-  | 'Print & Editorial'
-  | 'Retro & Subculture'
-  | 'Tactile & Material'
-  | 'Esoteric & Fringe';
+  | 'Ancient & Sacred'
+  | 'Industrial & Bureaucratic'
+  | 'Modernist & Avant-Garde'
+  | 'Hardware & Instruments'
+  | 'Retro OS & Broadcast'
+  | 'Contemporary & Tactile'
+  | 'Corporate & Civic'
+  | 'Speculative & Subcultural';
 
 export const CATEGORIES: readonly Category[] = [
-  'Hardware & Tech',
-  'Print & Editorial',
-  'Retro & Subculture',
-  'Tactile & Material',
-  'Esoteric & Fringe',
+  'Ancient & Sacred',
+  'Industrial & Bureaucratic',
+  'Modernist & Avant-Garde',
+  'Hardware & Instruments',
+  'Retro OS & Broadcast',
+  'Contemporary & Tactile',
+  'Corporate & Civic',
+  'Speculative & Subcultural',
 ];
+
+export const CATEGORY_FULL_NAMES: Readonly<Record<Category, string>> = {
+  'Ancient & Sacred': 'Ancient, Sacred, Theological & Classical Systems',
+  'Industrial & Bureaucratic': 'Industrial, Scientific & Bureaucratic Artifacts',
+  'Modernist & Avant-Garde': 'Modernist, Avant-Garde & Political Art Movements',
+  'Hardware & Instruments': 'Industrial Hardware, Audio & Instrument Interfaces',
+  'Retro OS & Broadcast': 'Early Computing, Retro OS & Broadcast Aesthetics',
+  'Contemporary & Tactile': 'Contemporary Digital UI & Tactile Material Trends',
+  'Corporate & Civic': 'Corporate Identity Manuals, Enterprise & Civic Design Systems',
+  'Speculative & Subcultural': 'Speculative, Subcultural & Internet Micro-Aesthetics',
+};
 
 /** Explicit four-corner radii. Every component stores all four corners. */
 export interface CornerRadii {

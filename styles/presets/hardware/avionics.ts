@@ -29,7 +29,6 @@ export const avionics = definePreset({
   id: 'avionics',
   number: '03',
   name: '3. Avionics & Cockpit HUD (MIL-STD)',
-  category: 'Hardware & Tech',
   era: 'MIL-STD-1787',
   kicker: 'ALT 32,400 // MACH 1.84',
   headline: 'Avionics HUD',

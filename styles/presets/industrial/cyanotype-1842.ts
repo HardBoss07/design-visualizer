@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const cyanotype1842 = defineKitPreset({
+  id: 'cyanotype-1842',
+  number: '95',
+  name: '95. Herschel Cyanotype 1842',
+  era: '1842',
+  kicker: 'CYANOTYPE // PLATE 12',
+  headline: 'Cyanotype 1842',
+  subline:
+    'Prussian blue contact prints, white specimen silhouettes, registration marks and the soft edge of sun-exposed paper.',
+  motifs: ['Prussian Blue', 'Sun-Bleached White', 'Registration Mark', 'Contact Print'],
+  editorial: {
+    kicker: 'SIR JOHN HERSCHEL',
+    title: 'Blueprints From Sunlight',
+    excerpt:
+      'The cyanotype was photography without a camera. Objects laid on sensitized paper left white silhouettes against a deep Prussian blue.',
+  },
+  fontsLabel: 'IBM Plex Mono + EB Garamond',
+  rulesLabel: '1px plate edge // 0px card radius // Prussian blue ground',
+  display: "'EB Garamond', serif",
+  body: "'IBM Plex Mono', monospace",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#123A63',
+    surface: '#1B4B7A',
+    surfaceAlt: '#245C8F',
+    inset: '#0A2440',
+    textPrimary: '#ECF4FA',
+    textSecondary: '#A9C7DE',
+    textInverse: '#123A63',
+    accentPrimary: '#F2F7FA',
+    accentSecondary: '#8AB4D9',
+    accentHighlight: '#C9E4F5',
+    border: '#5B87AB',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 1,
+  shadow: 'none',
+  weight: '400',
+  tracking: '0.04em',
+  texture: { kind: 'paper', opacity: 0.18, color: '#8AB4D9', scale: '5px' },
+  image: {
+    cssFilter: 'grayscale(1) contrast(1.4) brightness(1.05)',
+    mixBlendMode: 'screen',
+    overlay: 'paper',
+    overlayOpacity: 0.16,
+    overlays: true,
+  },
+  ornament: ornamentById('plate-registration'),
+  vibe: '1842 Herschel cyanotype blueprint: Prussian blue paper, white contact silhouettes, registration marks and sun-bleached edges.',
+});

@@ -16,7 +16,7 @@ export interface KitPresetInput {
   id: string;
   number: string;
   name: string;
-  category: Category;
+  category?: Category;
   era: string;
   kicker: string;
   headline: string;

@@ -5,7 +5,6 @@ export const braunFunctionalism = defineKitPreset({
   id: 'braun-functionalism',
   number: '57',
   name: '57. Braun Functionalism',
-  category: 'Hardware & Tech',
   era: '1955-1995',
   kicker: 'LESS, BUT BETTER // DIAL 02',
   headline: 'Braun Functionalism',

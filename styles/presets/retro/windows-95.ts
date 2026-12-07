@@ -5,7 +5,6 @@ export const windows95 = defineKitPreset({
   id: 'windows-95',
   number: '76',
   name: '76. Windows 95 Classic',
-  category: 'Retro & Subculture',
   era: '1995',
   kicker: 'START // MY COMPUTER',
   headline: 'Windows 95',

@@ -5,7 +5,6 @@ export const arcadeCabinet = defineKitPreset({
   id: 'arcade-cabinet',
   number: '63',
   name: '63. 1980s Arcade Cabinet',
-  category: 'Hardware & Tech',
   era: '1979-1989',
   kicker: 'INSERT COIN // CREDIT 01',
   headline: 'Arcade Cabinet',

@@ -5,7 +5,6 @@ export const frutigerMetro = defineKitPreset({
   id: 'frutiger-metro',
   number: '81',
   name: '81. Frutiger Metro 2008',
-  category: 'Retro & Subculture',
   era: '2006-2010',
   kicker: 'METRO // VECTOR BLOOM',
   headline: 'Frutiger Metro',

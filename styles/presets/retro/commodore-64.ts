@@ -5,7 +5,6 @@ export const commodore64 = defineKitPreset({
   id: 'commodore-64',
   number: '78',
   name: '78. Commodore 64 BASIC V2',
-  category: 'Retro & Subculture',
   era: '1982',
   kicker: 'COMMODORE 64 // BASIC V2',
   headline: 'Commodore 64',

@@ -5,7 +5,6 @@ export const ibmThinkpad = defineKitPreset({
   id: 'ibm-thinkpad',
   number: '64',
   name: '64. IBM ThinkPad 701C',
-  category: 'Hardware & Tech',
   era: '1995',
   kicker: 'THINKPAD // TRACKPOINT',
   headline: 'ThinkPad 701C',

@@ -5,7 +5,6 @@ export const walkmanSports = defineKitPreset({
   id: 'walkman-sports',
   number: '60',
   name: '60. Sony Walkman Sports WM-F5',
-  category: 'Hardware & Tech',
   era: '1984',
   kicker: 'AUTO REVERSE // MEGA BASS ON',
   headline: 'Walkman Sports',

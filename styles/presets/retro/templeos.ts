@@ -28,7 +28,6 @@ export const templeos = definePreset({
   id: 'templeos',
   number: '34',
   name: '34. TempleOS / 16-Color VGA EGA',
-  category: 'Retro & Subculture',
   era: '640x480 16-Color',
   kicker: 'RING-0 // 640x480 16-COLOR VGA',
   headline: '16-COLOR VGA KERNEL',

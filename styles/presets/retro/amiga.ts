@@ -28,7 +28,6 @@ export const amiga = definePreset({
   id: 'amiga',
   number: '33',
   name: '34. Amiga Workbench 1.3 (1985)',
-  category: 'Retro & Subculture',
   era: '1985-1990',
   kicker: 'KICKSTART 1.3 // 512KB CHIP RAM',
   headline: 'AMIGA WORKBENCH',

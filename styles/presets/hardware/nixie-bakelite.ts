@@ -5,7 +5,6 @@ export const nixieBakelite = defineKitPreset({
   id: 'nixie-bakelite',
   number: '61',
   name: '61. Nixie Bakelite Clock',
-  category: 'Hardware & Tech',
   era: '1955-1975',
   kicker: 'HOURS // MINUTES // SECONDS',
   headline: 'Nixie & Bakelite',

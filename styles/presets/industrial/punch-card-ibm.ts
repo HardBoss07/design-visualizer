@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const punchCardIbm = defineKitPreset({
+  id: 'punch-card-ibm',
+  number: '99',
+  name: '99. IBM Hollerith Punch Card',
+  era: '1928-1970',
+  kicker: 'IBM 80-COL // JOB 0421',
+  headline: 'IBM Punch Card',
+  subline:
+    'Manila card stock, a 12-row by 80-column hole grid, corner cut and printed column numbers. Data you can physically sort.',
+  motifs: ['Manila Card', 'Hollerith Hole', 'Column Grid', 'Corner Cut'],
+  editorial: {
+    kicker: 'INTERNATIONAL BUSINESS MACHINES',
+    title: 'Data You Can Hold',
+    excerpt:
+      'The 80-column card was the first mass data format. Each rectangular hole was a bit, and a deck was a program.',
+  },
+  fontsLabel: 'IBM Plex Mono + Courier Prime',
+  rulesLabel: '1px card edge // 0px card radius // 80-column hole grid',
+  display: "'IBM Plex Mono', monospace",
+  body: "'Courier Prime', monospace",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#E7D9B8',
+    surface: '#F2E8CE',
+    surfaceAlt: '#D8C59A',
+    inset: '#2A2418',
+    textPrimary: '#2A2418',
+    textSecondary: '#6B5C3E',
+    textInverse: '#F2E8CE',
+    accentPrimary: '#8A5A2B',
+    accentSecondary: '#B23A2E',
+    accentHighlight: '#1D4E89',
+    border: '#A88D5C',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 1,
+  shadow: 'none',
+  weight: '500',
+  tracking: '0.04em',
+  texture: { kind: 'paper', opacity: 0.2, color: '#A88D5C', scale: '5px' },
+  image: {
+    cssFilter: 'sepia(0.3) saturate(0.85) contrast(1.05)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.16,
+    overlays: true,
+  },
+  ornament: ornamentById('hollerith-holes'),
+  vibe: 'IBM 80-column Hollerith punch card: manila stock, rectangular chads, printed column numbers and a corner cut.',
+});

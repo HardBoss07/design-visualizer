@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const deStijl = defineKitPreset({
+  id: 'de-stijl',
+  number: '68',
+  name: '68. De Stijl Mondrian Grid',
+  era: '1917-1931',
+  kicker: 'NIEUWE BEELDING // 1917',
+  headline: 'De Stijl',
+  subline:
+    'Piet Mondrian’s neoplastic grid: white ground, black rules and primary rectangles in exact asymmetrical balance.',
+  motifs: ['Primary Red', 'Cobalt Blue', 'Cadmium Yellow', 'Black Rule'],
+  editorial: {
+    kicker: 'THE STYLE // DE STIJL',
+    title: 'Universal Order',
+    excerpt:
+      'De Stijl reduced painting to straight lines and pure colour. Nothing curves, nothing shades, and every rectangle is load-bearing.',
+  },
+  fontsLabel: 'Archivo + IBM Plex Mono',
+  rulesLabel: '4px black rule // 0px card radius // primary blocks',
+  display: "'Archivo', sans-serif",
+  body: "'Archivo', sans-serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F4F1E8',
+    surface: '#FFFFFF',
+    surfaceAlt: '#ECE8DE',
+    inset: '#141414',
+    textPrimary: '#141414',
+    textSecondary: '#4A4A4A',
+    textInverse: '#FFFFFF',
+    accentPrimary: '#D62828',
+    accentSecondary: '#1D4E89',
+    accentHighlight: '#F2C14E',
+    border: '#141414',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 4,
+  shadow: 'none',
+  weight: '800',
+  tracking: '-0.01em',
+  texture: { kind: 'none', opacity: 0, color: '#141414', scale: '0' },
+  image: {
+    cssFilter: 'saturate(1.3) contrast(1.12)',
+    mixBlendMode: 'normal',
+    overlay: 'grid',
+    overlayOpacity: 0.08,
+    overlays: true,
+  },
+  ornament: ornamentById('mondrian-blocks'),
+  vibe: 'De Stijl / Piet Mondrian: white ground, heavy black rules, primary red, blue and yellow rectangles, zero radius.',
+});

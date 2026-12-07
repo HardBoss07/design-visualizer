@@ -29,7 +29,6 @@ export const vfd = definePreset({
   id: 'vfd',
   number: '06',
   name: '6. Automotive VFD Dashboard (1980s)',
-  category: 'Hardware & Tech',
   era: '1983-1989',
   kicker: 'TURBO BOOST // 8,500 RPM',
   headline: 'VFD Digital Dash',

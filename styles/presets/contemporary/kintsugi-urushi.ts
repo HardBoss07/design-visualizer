@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const kintsugiUrushi = defineKitPreset({
+  id: 'kintsugi-urushi',
+  number: '90',
+  name: '90. Kintsugi Gold-Repaired Lacquer',
+  era: '15th century-present',
+  kicker: 'URUSHI // KIN-TSUGI',
+  headline: 'Kintsugi Urushi',
+  subline:
+    'Deep black urushi lacquer crossed by gold repair veins. Damage is not hidden; it is gilded and made part of the object.',
+  motifs: ['Black Urushi', 'Gold Vein', 'Repair Seam', 'Deep Lacquer'],
+  editorial: {
+    kicker: 'JAPANESE LACQUER REPAIR',
+    title: 'The Beauty of Repair',
+    excerpt:
+      'Kintsugi treats a break as history. Gold dust in urushi makes the fracture visible, turning repair into a second authorship.',
+  },
+  fontsLabel: 'Shippori Mincho + DM Mono',
+  rulesLabel: '1px lacquer edge // 10px card radius // gold repair vein',
+  display: "'Shippori Mincho', serif",
+  body: "'Inter', sans-serif",
+  mono: "'DM Mono', monospace",
+  polarity: 'dark',
+  colors: {
+    page: '#0E0B09',
+    surface: '#1A1410',
+    surfaceAlt: '#2A2019',
+    inset: '#050302',
+    textPrimary: '#EFE3CE',
+    textSecondary: '#B09A7A',
+    textInverse: '#0E0B09',
+    accentPrimary: '#C9A227',
+    accentSecondary: '#8C4A34',
+    accentHighlight: '#F4DF8E',
+    border: '#4A3826',
+  },
+  cardRadius: 10,
+  controlRadius: 6,
+  borderWidth: 1,
+  shadow: '0 2px 12px rgba(0,0,0,0.5)',
+  weight: '600',
+  tracking: '0.03em',
+  texture: { kind: 'radial', opacity: 0.16, color: '#C9A227', scale: '220px' },
+  image: {
+    cssFilter: 'sepia(0.2) contrast(1.15) brightness(0.86)',
+    mixBlendMode: 'screen',
+    overlay: 'radial',
+    overlayOpacity: 0.16,
+    overlays: true,
+  },
+  ornament: ornamentById('kintsugi-vein'),
+  vibe: 'Japanese kintsugi / urushi lacquer: deep black lacquer, gilded repair veins and visible evidence of damage made precious.',
+});

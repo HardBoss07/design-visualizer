@@ -28,7 +28,6 @@ export const mac1bit = definePreset({
   id: 'mac1bit',
   number: '22',
   name: '22. 1-Bit Macintosh / HyperCard (1984)',
-  category: 'Retro & Subculture',
   era: '1984-1991',
   kicker: 'SYSTEM 1.0 // HYPERCARD STACK',
   headline: '1-Bit Macintosh',

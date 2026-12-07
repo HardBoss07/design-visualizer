@@ -1,0 +1,55 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { ornamentById } from '@/styles/presets/ornaments';
+
+export const biometricPassport = defineKitPreset({
+  id: 'biometric-passport',
+  number: '93',
+  name: '93. Swiss Biometric Passport',
+  era: '2006-present',
+  kicker: 'PASSPORT // CHE-0000000',
+  headline: 'Biometric Passport',
+  subline:
+    'Swiss passport security print: guilloche waves, microtext, a chipped data page and precise red-and-grey official typography.',
+  motifs: ['Guilloche Ink', 'Swiss Red', 'Security Microtext', 'Data Page'],
+  editorial: {
+    kicker: 'FEDERAL OFFICE OF POLICE',
+    title: 'Paper That Proves Identity',
+    excerpt:
+      'The passport page is an engineering surface. Every wave, perforation and ink layer exists to make forgery expensive.',
+  },
+  fontsLabel: 'Frutiger + OCR-B',
+  rulesLabel: '1px security rule // 4px card radius // guilloche linework',
+  display: "'Frutiger', 'Segoe UI', sans-serif",
+  body: "'Frutiger', 'Segoe UI', sans-serif",
+  mono: "'OCR B', 'Courier New', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#E9EEF2',
+    surface: '#F7F9FB',
+    surfaceAlt: '#D6E0E8',
+    inset: '#1D3A5A',
+    textPrimary: '#1D2A3A',
+    textSecondary: '#5A6B7C',
+    textInverse: '#F7F9FB',
+    accentPrimary: '#D62828',
+    accentSecondary: '#1D4E89',
+    accentHighlight: '#8AB4D9',
+    border: '#A9B8C6',
+  },
+  cardRadius: 4,
+  controlRadius: 3,
+  borderWidth: 1,
+  shadow: '0 1px 0 rgba(29,42,58,0.1)',
+  weight: '600',
+  tracking: '0.03em',
+  texture: { kind: 'weave', opacity: 0.1, color: '#A9B8C6', scale: '4px' },
+  image: {
+    cssFilter: 'saturate(0.9) contrast(1.08)',
+    mixBlendMode: 'multiply',
+    overlay: 'weave',
+    overlayOpacity: 0.1,
+    overlays: true,
+  },
+  ornament: ornamentById('guilloche-wave'),
+  vibe: 'Swiss biometric passport and visa: guilloche security waves, red and blue official inks, microtext and a chipped data page.',
+});

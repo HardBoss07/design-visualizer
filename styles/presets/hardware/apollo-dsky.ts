@@ -5,7 +5,6 @@ export const apolloDsky = defineKitPreset({
   id: 'apollo-dsky',
   number: '59',
   name: '59. Apollo AGC DSKY',
-  category: 'Hardware & Tech',
   era: '1969',
   kicker: 'VERB 16 // NOUN 36 // ENTR',
   headline: 'Apollo Guidance Computer',
