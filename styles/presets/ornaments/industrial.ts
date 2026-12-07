@@ -65,11 +65,11 @@ export const INDUSTRIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'MEGA BASS Diagonal Stripe',
     placement: 'hero-top-bar',
     description:
-      'The Sony Sports diagonal decal: a yellow and charcoal band slicing across the top of the shell. It is a product sticker translated into a single vector stripe.',
+      'The Sony Sports diagonal decal: a full-width yellow, charcoal and orange racing band slicing across the top edge of the shell.',
     svgMarkup:
-      '<svg viewBox="0 0 240 18" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="18" fill="#FFD200"/><path d="M0 18 L24 0 H72 L48 18Z M96 18 L120 0 H168 L144 18Z" fill="#26282A"/><path d="M24 18 L48 0 H60 L36 18Z" fill="#E8502A"/></svg>',
+      '<svg viewBox="0 0 240 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="16" fill="#FFD200"/><path d="M0 16 L24 0 H72 L48 16Z M96 16 L120 0 H168 L144 16Z" fill="#26282A"/><path d="M24 16 L48 0 H60 L36 16Z" fill="#E8502A"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="sport-stripe"] { top: 0; left: 0; width: 240px; height: 18px; }\n.dv-ornament[data-ornament="sport-stripe"] svg { width: 240px; height: 18px; }',
+      '.dv-ornament[data-ornament="sport-stripe"] { top: 0; left: 0; right: 0; width: 100%; height: 16px; background: repeating-linear-gradient(-45deg, #26282A 0 28px, #E8502A 28px 36px, #FFD200 36px 76px); border-bottom: 2px solid #26282A; }\n.dv-ornament[data-ornament="sport-stripe"] svg { display: none; }',
   },
   {
     id: 'nixie-mesh',

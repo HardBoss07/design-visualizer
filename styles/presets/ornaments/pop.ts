@@ -72,11 +72,11 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Penguin Tri-Band Rule',
     placement: 'hero-top-bar',
     description:
-      'The Penguin paperback horizontal band system: an orange field split by two white rules. It turns the top edge into a paper cover header.',
+      'The Penguin paperback horizontal band system: a full-width orange field split by two white rules and a left spine colophon notch.',
     svgMarkup:
-      '<svg viewBox="0 0 240 28" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="28" fill="#E8622C"/><rect y="8" width="240" height="3" fill="#F6F0E4"/><rect y="17" width="240" height="3" fill="#F6F0E4"/><rect x="16" y="0" width="10" height="8" fill="#F6F0E4"/><rect x="16" y="20" width="10" height="8" fill="#F6F0E4"/></svg>',
+      '<svg viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="0" width="8" height="7" fill="#F6F0E4"/><rect x="12" y="17" width="8" height="7" fill="#F6F0E4"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="triband-rule"] { top: 0; left: 0; width: 240px; height: 28px; }\n.dv-ornament[data-ornament="triband-rule"] svg { width: 240px; height: 28px; }',
+      '.dv-ornament[data-ornament="triband-rule"] { top: 0; left: 0; right: 0; width: 100%; height: 24px; background: linear-gradient(180deg, #E8622C 0 7px, #F6F0E4 7px 9.5px, #E8622C 9.5px 14.5px, #F6F0E4 14.5px 17px, #E8622C 17px 24px); }\n.dv-ornament[data-ornament="triband-rule"] svg { width: 32px; height: 24px; }',
   },
   {
     id: 'vinyl-spindle',

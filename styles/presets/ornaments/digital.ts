@@ -3,25 +3,25 @@ import type { PresetOrnament } from '@/types/theme';
 export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
   {
     id: 'traffic-lights',
-    name: 'Traffic Light Controls',
-    placement: 'hero-top-bar',
+    name: 'Mac OS X Aqua Title Bar',
+    placement: 'window-bar',
     description:
-      'The three Aqua window buttons in red, amber and green. Glossy beads sit at the top-left, with tiny highlights that imply a gel surface.',
+      'A full-width glossy Aqua window titlebar with red, amber and green traffic-light controls pinned on the left and a centred Lucida Grande window title.',
     svgMarkup:
       '<svg viewBox="0 0 54 16" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(0,0,0,0.28)" stroke-width="1"><circle cx="8" cy="8" r="6" fill="#FF5F57"/><circle cx="25" cy="8" r="6" fill="#FEBC2E"/><circle cx="42" cy="8" r="6" fill="#28C840"/></g><g fill="#FFFFFF" opacity="0.7"><circle cx="6" cy="6" r="1.6"/><circle cx="23" cy="6" r="1.6"/><circle cx="40" cy="6" r="1.6"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="traffic-lights"] { top: 12px; left: 14px; width: 54px; height: 16px; }\n.dv-ornament[data-ornament="traffic-lights"] svg { width: 54px; height: 16px; }',
+      '.dv-ornament[data-ornament="traffic-lights"] { height: 28px; padding: 0 14px; background: linear-gradient(180deg, #F5F7FA 0%, #D8E1EC 100%); border-bottom: 1px solid #9DB6CC; box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 3px rgba(27,42,58,0.14); color: #1B2A3A; font-family: "Lucida Grande", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }\n.dv-ornament[data-ornament="traffic-lights"]::before { content: "Design Visualizer"; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }\n.dv-ornament[data-ornament="traffic-lights"] svg { width: 54px; height: 16px; flex-shrink: 0; }',
   },
   {
     id: 'win95-titlebar',
     name: 'Windows 95 Title Bar',
-    placement: 'hero-top-bar',
+    placement: 'window-bar',
     description:
-      'A navy title bar with the classic minimize, maximize and close bevel buttons. The gradient and hard 2px bevel are pure 1995 Win32 chrome.',
+      'A full-width sticky Win32 navy-to-blue gradient titlebar with crisp 3D-bevelled minimize, maximize and close buttons pinned to the right.',
     svgMarkup:
-      '<svg viewBox="0 0 220 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="win95-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000080"/><stop offset="1" stop-color="#1084D0"/></linearGradient></defs><rect width="220" height="24" fill="url(#win95-g)"/><g fill="#C0C0C0" stroke="#000" stroke-width="1"><rect x="176" y="5" width="14" height="14"/><rect x="192" y="5" width="14" height="14"/><rect x="208" y="5" width="11" height="14"/></g><path d="M180 12 H186 M199 9 V15 M195 12 H203 M211 9 L217 15 M217 9 L211 15" stroke="#000" stroke-width="1.5"/></svg>',
+      '<svg viewBox="0 0 52 16" xmlns="http://www.w3.org/2000/svg"><g fill="#C0C0C0" stroke="#000000" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M5 11 H11 M22 4 H29 V11 H22 Z M22 5 H29 M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#000000" stroke-width="1.4"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="win95-titlebar"] { top: 0; left: 0; width: 220px; height: 24px; }\n.dv-ornament[data-ornament="win95-titlebar"] svg { width: 220px; height: 24px; }',
+      '.dv-ornament[data-ornament="win95-titlebar"] { height: 26px; padding: 0 6px 0 10px; background: linear-gradient(90deg, #000080 0%, #1084D0 100%); border-bottom: 2px solid #000000; box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 #808080; color: #FFFFFF; font-family: "Tahoma", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; }\n.dv-ornament[data-ornament="win95-titlebar"]::before { content: "Design Visualizer - Windows 95"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.dv-ornament[data-ornament="win95-titlebar"] svg { width: 52px; height: 16px; flex-shrink: 0; }',
   },
   {
     id: 'next-dock',
@@ -50,11 +50,11 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Spectrum Colour Ribbon',
     placement: 'hero-top-bar',
     description:
-      'The ZX Spectrum rainbow stripe: red, yellow, green and cyan bars over a black keyline. It is the home-computer identity in four flat rectangles.',
+      'The ZX Spectrum rainbow stripe: red, yellow, green and cyan bars spanning the full width over a black keyline.',
     svgMarkup:
-      '<svg viewBox="0 0 200 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="16" fill="#000000"/><rect y="2" width="50" height="3" fill="#D62828"/><rect x="50" y="2" width="50" height="3" fill="#F2C14E"/><rect x="100" y="2" width="50" height="3" fill="#3DDC84"/><rect x="150" y="2" width="50" height="3" fill="#2AA198"/><rect y="11" width="50" height="3" fill="#D62828"/><rect x="50" y="11" width="50" height="3" fill="#F2C14E"/><rect x="100" y="11" width="50" height="3" fill="#3DDC84"/><rect x="150" y="11" width="50" height="3" fill="#2AA198"/></svg>',
+      '<svg viewBox="0 0 200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="14" fill="#000000"/><rect y="2" width="50" height="3" fill="#D62828"/><rect x="50" y="2" width="50" height="3" fill="#F2C14E"/><rect x="100" y="2" width="50" height="3" fill="#3DDC84"/><rect x="150" y="2" width="50" height="3" fill="#2AA198"/><rect y="9" width="50" height="3" fill="#D62828"/><rect x="50" y="9" width="50" height="3" fill="#F2C14E"/><rect x="100" y="9" width="50" height="3" fill="#3DDC84"/><rect x="150" y="9" width="50" height="3" fill="#2AA198"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="spectrum-ribbon"] { top: 0; left: 0; width: 200px; height: 16px; }\n.dv-ornament[data-ornament="spectrum-ribbon"] svg { width: 200px; height: 16px; }',
+      '.dv-ornament[data-ornament="spectrum-ribbon"] { top: 0; left: 0; right: 0; width: 100%; height: 14px; }\n.dv-ornament[data-ornament="spectrum-ribbon"] svg { width: 100%; height: 14px; }',
   },
   {
     id: 'breach-hex',
