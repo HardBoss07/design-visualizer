@@ -20,26 +20,64 @@ import { shaderStyle } from '@/lib/shaders';
 import { useWorkbench } from '@/store/workbench-context';
 
 export function PreviewStage() {
-  const { preset, tokens, state, setSample, toggleTrinkets } = useWorkbench();
+  const {
+    preset,
+    tokens,
+    state,
+    setSample,
+    toggleOrnaments,
+    inspectMode,
+    isShiftHeld,
+    isInspectActive,
+    toggleInspectMode,
+  } = useWorkbench();
 
   return (
-    <div className="flex min-h-full flex-col bg-slate-950">
-      <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#0a0e14] px-3">
+    <div
+      className="flex min-h-full flex-col bg-slate-950"
+      data-inspect-active={isInspectActive ? 'true' : 'false'}
+    >
+      <div className="sticky top-0 z-30 flex h-9 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#0a0e14]/95 px-3 backdrop-blur">
         <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase">
           Preview Stage · {preset.ornament.name}
         </span>
-        <button
-          type="button"
-          onClick={toggleTrinkets}
-          aria-pressed={state.trinketsEnabled}
-          className={`rounded-md border px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide transition ${
-            state.trinketsEnabled
-              ? 'border-emerald-300 bg-emerald-400 text-slate-950'
-              : 'border-slate-500 bg-slate-900 text-slate-200 hover:bg-slate-800'
-          }`}
-        >
-          Trinkets: {state.trinketsEnabled ? 'ON' : 'OFF'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleInspectMode}
+            aria-pressed={inspectMode}
+            title={
+              inspectMode
+                ? 'Inspect mode is locked on - click to return to live preview'
+                : 'Toggle Inspect mode, or hold Shift and click any stage element'
+            }
+            className={`rounded-md border px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide transition ${
+              inspectMode
+                ? 'border-amber-200 bg-amber-400 text-slate-950 shadow-[0_0_10px_rgba(251,191,36,0.4)]'
+                : isShiftHeld
+                  ? 'border-amber-300/60 bg-amber-400/20 text-amber-200'
+                  : 'border-slate-500 bg-slate-900 text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            {inspectMode
+              ? 'Inspect: ON'
+              : isShiftHeld
+                ? 'Inspect (Shift)'
+                : 'Inspect: OFF (Shift+Click)'}
+          </button>
+          <button
+            type="button"
+            onClick={toggleOrnaments}
+            aria-pressed={state.ornamentsEnabled}
+            className={`rounded-md border px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide transition ${
+              state.ornamentsEnabled
+                ? 'border-emerald-300 bg-emerald-400 text-slate-950'
+                : 'border-slate-500 bg-slate-900 text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            Ornaments: {state.ornamentsEnabled ? 'ON' : 'OFF'}
+          </button>
+        </div>
       </div>
 
       <div

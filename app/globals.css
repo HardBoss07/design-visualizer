@@ -34,3 +34,49 @@ body {
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
 }
+
+/* ------------------------------------------------------------------ */
+/* Preview stage inspection affordances                                */
+/* Only render dashed outlines + labels while Inspect mode is active   */
+/* (locked on or Shift held). Live preview stays completely clean.     */
+/* ------------------------------------------------------------------ */
+
+:not([data-inspect-active='true']) .ds-stage [data-inspectable]:hover {
+  outline: none;
+  cursor: inherit;
+}
+
+:not([data-inspect-active='true']) .ds-stage [data-inspectable]:hover::after {
+  content: none;
+}
+
+/* Preserve the explicit "Highlight targets" diagnostic overlay in preview. */
+.ds-stage[data-highlight-targets='true'] [data-inspectable]:hover {
+  outline: 1px dashed color-mix(in srgb, var(--ds-accent-highlight) 75%, transparent);
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+
+[data-inspect-active='true'] .ds-stage [data-inspectable]:hover {
+  outline: 1px dashed color-mix(in srgb, var(--ds-accent-primary) 70%, transparent);
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+
+[data-inspect-active='true'] .ds-stage [data-inspectable]:hover::after {
+  content: attr(data-inspect-label);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 40;
+  pointer-events: none;
+  background-color: #0a0e14;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

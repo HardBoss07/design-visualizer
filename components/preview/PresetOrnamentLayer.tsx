@@ -16,15 +16,15 @@ const SURFACE_SCOPED = new Set<string>([
 ]);
 
 /**
- * Renders the active preset's authored trinket, and nothing else. The layer is
- * opt-in: it only mounts when trinkets are enabled and the preset defines an
+ * Renders the active preset's authored ornament, and nothing else. The layer is
+ * opt-in: it only mounts when ornaments are enabled and the preset defines an
  * ornament other than "none".
  */
 export function PresetOrnamentLayer() {
   const { preset, state } = useWorkbench();
   const ornament = preset.ornament;
 
-  if (!state.trinketsEnabled || ornament.id === 'none' || !ornament.svgMarkup) {
+  if (!state.ornamentsEnabled || ornament.id === 'none' || !ornament.svgMarkup) {
     return null;
   }
 

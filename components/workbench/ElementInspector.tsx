@@ -62,7 +62,7 @@ export function ElementInspector() {
     return (
       <PanelSection
         title="Element Inspector"
-        hint="Double-click any preview element - button, badge, tab, row, card or media frame - to edit only that element's tokens."
+        hint="Shift + Click any element on the stage or toggle Inspect mode to edit."
       >
         <p className="rounded-md border border-dashed border-white/10 bg-white/[0.02] px-2 py-3 text-center font-mono text-[10px] text-slate-500">
           NO ELEMENT SELECTED
