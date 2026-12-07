@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FocusEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 export interface ExportOption {
@@ -24,6 +24,7 @@ interface ExportOptionCardProps {
 
 const TOOLTIP_WIDTH = 320;
 const TOOLTIP_HEIGHT = 232;
+const HOVER_DELAY_MS = 350;
 
 function CopyIcon({ copied }: { copied: boolean }) {
   if (copied) {
@@ -66,9 +67,61 @@ export function ExportOptionCard({
   onCopy,
 }: ExportOptionCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const hoverTimerRef = useRef<number | null>(null);
   const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const [position, setPosition] = useState({ left: 8, top: 8, width: TOOLTIP_WIDTH });
   const tooltipId = `export-tip-${option.id}`;
+
+  const clearHoverTimer = useCallback(() => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  }, []);
+
+  const closeTooltip = useCallback(() => {
+    clearHoverTimer();
+    setPinned(false);
+    setOpen(false);
+  }, [clearHoverTimer]);
+
+  useEffect(() => () => clearHoverTimer(), [clearHoverTimer]);
+
+  const scheduleOpen = () => {
+    if (open) return;
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      hoverTimerRef.current = null;
+      setOpen(true);
+    }, HOVER_DELAY_MS);
+  };
+
+  const handleIconLeave = () => {
+    clearHoverTimer();
+    if (!pinned) setOpen(false);
+  };
+
+  const handleIconClick = () => {
+    clearHoverTimer();
+    if (pinned) {
+      setPinned(false);
+      setOpen(false);
+    } else {
+      setPinned(true);
+      setOpen(true);
+    }
+  };
+
+  const openImmediately = () => {
+    clearHoverTimer();
+    setOpen(true);
+  };
+
+  const handleIconBlur = () => {
+    clearHoverTimer();
+    if (!pinned) setOpen(false);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -84,61 +137,68 @@ export function ExportOptionCard({
           : below;
       setPosition({ left, top, width });
     };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeTooltip();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        pinned &&
+        event.target instanceof Node &&
+        cardRef.current &&
+        !cardRef.current.contains(event.target)
+      ) {
+        closeTooltip();
+      }
+    };
     update();
     window.addEventListener('resize', update);
     window.addEventListener('scroll', update, true);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
     return () => {
       window.removeEventListener('resize', update);
       window.removeEventListener('scroll', update, true);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [open]);
-
-  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) {
-      return;
-    }
-    setOpen(false);
-  };
+  }, [open, pinned, closeTooltip]);
 
   const tooltip =
     open && typeof document !== 'undefined'
       ? createPortal(
-          <div
-            id={tooltipId}
-            role="tooltip"
-            className="pointer-events-none fixed z-[100] rounded-lg border border-sky-400/70 bg-[#0b1220] p-3 text-slate-100 shadow-2xl shadow-black/60"
-            style={{ left: position.left, top: position.top, width: position.width }}
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
-              <span className="text-[11px] font-bold tracking-wide text-sky-300 uppercase">
-                {option.title}
-              </span>
-              <span className="font-mono text-[9px] text-slate-400">{option.filename}</span>
-            </div>
-            <p className="mt-2 text-[10px] leading-relaxed text-slate-200">
-              <span className="font-bold text-emerald-300">What&apos;s inside: </span>
-              {option.whatsInside}
-            </p>
-            <p className="mt-1.5 text-[10px] leading-relaxed text-slate-300">
-              <span className="font-bold text-amber-300">Best used for: </span>
-              {option.bestFor}
-            </p>
-            <div className="mt-2 rounded border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-[9px] leading-relaxed text-sky-200">
-              <span className="font-bold text-slate-400">ACTIVE EXPORT · </span>
-              {summary}
-            </div>
-          </div>,
-          document.body,
-        )
+        <div
+          id={tooltipId}
+          role="tooltip"
+          className="pointer-events-none fixed z-[100] rounded-lg border border-sky-400/70 bg-[#0b1220] p-3 text-slate-100 shadow-2xl shadow-black/60"
+          style={{ left: position.left, top: position.top, width: position.width }}
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
+            <span className="text-[11px] font-bold tracking-wide text-sky-300 uppercase">
+              {option.title}
+            </span>
+            <span className="font-mono text-[9px] text-slate-400">{option.filename}</span>
+          </div>
+          <p className="mt-2 text-[10px] leading-relaxed text-slate-200">
+            <span className="font-bold text-emerald-300">What&apos;s inside: </span>
+            {option.whatsInside}
+          </p>
+          <p className="mt-1.5 text-[10px] leading-relaxed text-slate-300">
+            <span className="font-bold text-amber-300">Best used for: </span>
+            {option.bestFor}
+          </p>
+          <div className="mt-2 rounded border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-[9px] leading-relaxed text-sky-200">
+            <span className="font-bold text-slate-400">ACTIVE EXPORT · </span>
+            {summary}
+          </div>
+        </div>,
+        document.body,
+      )
       : null;
 
   return (
     <div
       ref={cardRef}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={handleBlur}
+      onMouseLeave={closeTooltip}
       className="relative rounded-lg border border-white/10 bg-slate-950/40 p-2.5 transition focus-within:border-sky-400/50 hover:border-sky-400/50"
     >
       <div className="flex items-start gap-2">
@@ -148,8 +208,18 @@ export function ExportOptionCard({
             <button
               type="button"
               aria-label={`Explain the ${option.title} export`}
-              aria-describedby={tooltipId}
-              className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-sky-400/60 bg-sky-400/15 font-mono text-[8px] font-bold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950 focus:ring-2 focus:ring-sky-300 focus:outline-none"
+              aria-expanded={open}
+              aria-describedby={open ? tooltipId : undefined}
+              onMouseEnter={scheduleOpen}
+              onMouseMove={scheduleOpen}
+              onMouseLeave={handleIconLeave}
+              onClick={handleIconClick}
+              onFocus={openImmediately}
+              onBlur={handleIconBlur}
+              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border font-mono text-[8px] font-bold transition focus:ring-2 focus:ring-sky-300 focus:outline-none ${pinned
+                  ? 'border-sky-300 bg-sky-400 text-slate-950'
+                  : 'border-sky-400/60 bg-sky-400/15 text-sky-300 hover:bg-sky-400 hover:text-slate-950'
+                }`}
             >
               i
             </button>
@@ -163,11 +233,10 @@ export function ExportOptionCard({
             onClick={onCopy}
             aria-label={`Copy ${option.title} source`}
             title={copied ? 'Copied!' : `Copy ${option.filename}`}
-            className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${
-              copied
+            className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${copied
                 ? 'border-emerald-300 bg-emerald-400 text-slate-950'
                 : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
-            }`}
+              }`}
           >
             <CopyIcon copied={copied} />
           </button>
