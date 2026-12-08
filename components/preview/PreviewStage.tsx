@@ -16,6 +16,7 @@ import { FeedbackStackCard } from '@/components/preview/FeedbackStackCard';
 import { CodeTerminalCard } from '@/components/preview/CodeTerminalCard';
 import { PresetOrnamentLayer } from '@/components/preview/PresetOrnamentLayer';
 import { tokensToCssVars } from '@/lib/compilers/to-css-vars';
+import { resolvePreviewFontStack } from '@/lib/fonts/google-fonts';
 import { shaderStyle } from '@/lib/shaders';
 import { useWorkbench } from '@/store/workbench-context';
 
@@ -31,6 +32,13 @@ export function PreviewStage() {
     isInspectActive,
     toggleInspectMode,
   } = useWorkbench();
+
+  const stageVars = {
+    ...tokensToCssVars(tokens),
+    '--ds-font-display': resolvePreviewFontStack(tokens.typography.display),
+    '--ds-font-body': resolvePreviewFontStack(tokens.typography.body),
+    '--ds-font-mono': resolvePreviewFontStack(tokens.typography.mono),
+  } as React.CSSProperties;
 
   return (
     <div
@@ -82,7 +90,7 @@ export function PreviewStage() {
 
       <div
         className="ds-stage flex-1"
-        style={tokensToCssVars(tokens)}
+        style={stageVars}
         data-force-state={state.forcedPreviewState}
         data-highlight-targets={state.highlightTargets ? 'true' : 'false'}
       >
