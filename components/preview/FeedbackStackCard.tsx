@@ -1,33 +1,36 @@
 'use client';
 
+import { PRESET_COUNT } from '@/styles/registry';
 import { useInspectable } from './use-inspectable';
 
-const ALERTS = [
-  {
-    tone: 'info',
-    icon: 'i',
-    title: 'Token catalog refreshed',
-    body: '100 aesthetics available in the library.',
-  },
-  {
-    tone: 'success',
-    icon: '✓',
-    title: 'Export complete',
-    body: 'style.css, theme.css and DESIGN.md written.',
-  },
-  {
-    tone: 'warning',
-    icon: '!',
-    title: 'Contrast warning',
-    body: 'Muted ink is below 4.5:1 on this surface.',
-  },
-  {
-    tone: 'danger',
-    icon: '×',
-    title: 'Invalid override',
-    body: 'Border width must be a positive CSS length.',
-  },
-] as const;
+function alerts() {
+  return [
+    {
+      tone: 'info',
+      icon: 'i',
+      title: 'Token catalog refreshed',
+      body: `${PRESET_COUNT} aesthetics available in the library.`,
+    },
+    {
+      tone: 'success',
+      icon: '✓',
+      title: 'Export complete',
+      body: 'style.css, theme.css and DESIGN.md written.',
+    },
+    {
+      tone: 'warning',
+      icon: '!',
+      title: 'Contrast warning',
+      body: 'Muted ink is below 4.5:1 on this surface.',
+    },
+    {
+      tone: 'danger',
+      icon: '×',
+      title: 'Invalid override',
+      body: 'Border width must be a positive CSS length.',
+    },
+  ] as const;
+}
 
 export function FeedbackStackCard() {
   const card = useInspectable('cardSurface', 'Feedback Surface');
@@ -35,10 +38,11 @@ export function FeedbackStackCard() {
   const toast = useInspectable('toast', 'Toast Notification');
   const modal = useInspectable('modal', 'Modal Dialog');
   const badge = useInspectable('badge', 'Feedback Badge');
+  const items = alerts();
 
   return (
     <article className="ds-surface ds-panel flex flex-col gap-3" {...card}>
-      <div className="flex items-center justify-between gap-2 border-b border-current/20 pb-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-current/20 pb-3">
         <span className="ds-eyebrow">09 / Feedback Stack</span>
         <span className="ds-badge px-2 py-0.5 text-[10px]" {...badge}>
           LIVE STATES
@@ -46,7 +50,7 @@ export function FeedbackStackCard() {
       </div>
 
       <div className="space-y-2" {...alert}>
-        {ALERTS.map((item) => (
+        {items.map((item) => (
           <div key={item.tone} className="ds-alert" data-tone={item.tone}>
             <span className="ds-alert-icon" aria-hidden="true">
               {item.icon}

@@ -1,7 +1,12 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CATEGORY_SUMMARIES, filterPresets, type CategoryFilter } from '@/styles/registry';
+import {
+  CATEGORY_SUMMARIES,
+  filterPresets,
+  PRESET_COUNT,
+  type CategoryFilter,
+} from '@/styles/registry';
 import { useWorkbench } from '@/store/workbench-context';
 import { PanelSection, TinyButton } from './ui';
 
@@ -16,7 +21,7 @@ export function ThemeSelector() {
     <PanelSection
       title="Aesthetic Library"
       hint={`${results.length} of ${CATEGORY_SUMMARIES[0].count} styles · ${
-        preset.id.startsWith('random-') ? 'random hybrid' : `${preset.number}/100`
+        preset.id.startsWith('random-') ? 'random hybrid' : `${preset.number}/${PRESET_COUNT}`
       }`}
       action={
         <div className="flex items-center gap-1">
@@ -37,7 +42,7 @@ export function ThemeSelector() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search 100 presets, motifs, fonts…"
+          placeholder={`Search ${PRESET_COUNT} presets, motifs, fonts…`}
           aria-label="Search presets"
           className="h-8 w-full rounded-md border border-white/10 bg-slate-950/70 px-2 text-xs text-slate-100 outline-none placeholder:text-slate-600 focus:border-sky-400"
         />

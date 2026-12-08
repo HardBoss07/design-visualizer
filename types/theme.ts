@@ -137,6 +137,8 @@ export interface ThemeTypography {
   mono: string;
   headlineTransform: 'uppercase' | 'none';
   headlineTracking: string;
+  displayLineHeight?: string;
+  displayPaddingBottom?: string;
   headlineWeight: string;
   transitionSpeed: string;
 }

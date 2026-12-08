@@ -1,3 +1,4 @@
+import { PRESET_COUNT } from '@/styles/registry';
 import { escapeAttr, escapeHtml } from './html-escape';
 
 const REPO = 'https://github.com/HardBoss07/design-visualizer';
@@ -50,7 +51,7 @@ export function footerSection(): string {
       `<a href="${escapeAttr(action.href)}" target="_blank" rel="noopener noreferrer" class="dv-footer-chip" style="text-decoration:none">${escapeHtml(action.label)}</a>`,
   ).join('');
   return `      <footer class="dv-footer" aria-label="Site footer">
-        <div class="dv-footer-top"><div class="dv-footer-brand"><div class="dv-footer-title">Design Visualizer</div><p class="dv-footer-colophon">A client-side workbench for 100 aesthetic systems, compiled from one resolved token tree.</p><span class="dv-footer-status"><span class="dv-footer-status-dot" aria-hidden="true"></span>ALL SYSTEMS NOMINAL</span><p class="dv-footer-colophon">Built by <a href="https://m4tt3o.dev" target="_blank" rel="noopener noreferrer" style="color:var(--ds-accent-primary);text-decoration:none">m4tt3o.dev</a></p></div>${cols}</div>
+        <div class="dv-footer-top"><div class="dv-footer-brand"><div class="dv-footer-title">Design Visualizer</div><p class="dv-footer-colophon">A client-side workbench for ${PRESET_COUNT} aesthetic systems, compiled from one resolved token tree.</p><span class="dv-footer-status"><span class="dv-footer-status-dot" aria-hidden="true"></span>ALL SYSTEMS NOMINAL</span><p class="dv-footer-colophon">Built by <a href="https://m4tt3o.dev" target="_blank" rel="noopener noreferrer" style="color:var(--ds-accent-primary);text-decoration:none">m4tt3o.dev</a></p></div>${cols}</div>
         <div class="dv-footer-legal"><a href="${REPO}/blob/main/types/theme.ts" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">v2.4 // TOKEN SPEC</a><div class="dv-footer-social">${actions}</div></div>
       </footer>`;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { useWorkbench } from '@/store/workbench-context';
+import { PRESET_COUNT } from '@/styles/registry';
 import { ThemeSelector } from './ThemeSelector';
 import { PolarityToggle } from './PolarityToggle';
 import { ColorTuner } from './ColorTuner';
@@ -25,6 +26,7 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat) return;
       const target = event.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
       if (event.key === 'ArrowLeft') stepPreset(-1);
@@ -43,7 +45,9 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
           </span>
           <div className="hidden sm:block">
             <div className="text-xs font-bold tracking-[0.16em] uppercase">Design Visualizer</div>
-            <div className="font-mono text-[9px] text-slate-500">100 AESTHETICS · TOKEN ENGINE</div>
+            <div className="font-mono text-[9px] text-slate-500">
+              {PRESET_COUNT} AESTHETICS · TOKEN ENGINE
+            </div>
           </div>
         </div>
 
@@ -52,7 +56,7 @@ export function WorkbenchShell({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <span className="rounded bg-sky-400 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
-              {preset.id.startsWith('random-') ? 'RANDOM' : `${preset.number} / 100`}
+              {preset.id.startsWith('random-') ? 'RANDOM' : `${preset.number} / ${PRESET_COUNT}`}
             </span>
             <span className="truncate text-xs font-semibold text-slate-100 sm:text-sm">
               {preset.name}

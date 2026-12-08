@@ -1,5 +1,6 @@
 'use client';
 
+import { PRESET_COUNT } from '@/styles/registry';
 import { useInspectable } from './use-inspectable';
 
 const REPO = 'https://github.com/HardBoss07/design-visualizer';
@@ -56,8 +57,8 @@ export function SiteFooterPreview() {
         <div className="dv-footer-brand">
           <div className="dv-footer-title">Design Visualizer</div>
           <p className="dv-footer-colophon">
-            A client-side workbench for 100 aesthetic systems, compiled from one resolved token
-            tree.
+            A client-side workbench for {PRESET_COUNT} aesthetic systems, compiled from one resolved
+            token tree.
           </p>
           <span className="dv-footer-status" {...badge}>
             <span className="dv-footer-status-dot" aria-hidden="true" />

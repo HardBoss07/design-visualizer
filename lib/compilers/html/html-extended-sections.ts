@@ -1,3 +1,4 @@
+import { PRESET_COUNT } from '@/styles/registry';
 import { escapeAttr, escapeHtml } from './html-escape';
 import { footerSection } from './html-footer';
 import { activeSampleMeta, inlineSamples } from './html-samples';
@@ -45,7 +46,7 @@ const ALERTS = [
     tone: 'info',
     icon: 'i',
     title: 'Token catalog refreshed',
-    body: '100 aesthetics available in the library.',
+    body: `${PRESET_COUNT} aesthetics available in the library.`,
   },
   {
     tone: 'success',

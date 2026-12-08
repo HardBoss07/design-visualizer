@@ -11,18 +11,25 @@ import { NO_ORNAMENT } from '@/types/theme';
 import type { Category, ThemePreset } from '@/types/theme';
 import { CATEGORIES, CATEGORY_FULL_NAMES } from '@/types/theme';
 
-export const EXPECTED_PRESET_COUNT = 100;
+const PRESETS_BY_CATEGORY: Readonly<Record<Category, readonly ThemePreset[]>> = {
+  'Ancient & Sacred': ANCIENT_PRESETS,
+  'Industrial & Bureaucratic': INDUSTRIAL_PRESETS,
+  'Modernist & Avant-Garde': MODERNIST_PRESETS,
+  'Hardware & Instruments': HARDWARE_PRESETS,
+  'Retro OS & Broadcast': RETRO_PRESETS,
+  'Contemporary & Tactile': CONTEMPORARY_PRESETS,
+  'Corporate & Civic': CORPORATE_PRESETS,
+  'Speculative & Subcultural': SPECULATIVE_PRESETS,
+};
 
-const AUTHORED: ThemePreset[] = [
-  ...ANCIENT_PRESETS,
-  ...INDUSTRIAL_PRESETS,
-  ...MODERNIST_PRESETS,
-  ...HARDWARE_PRESETS,
-  ...RETRO_PRESETS,
-  ...CONTEMPORARY_PRESETS,
-  ...CORPORATE_PRESETS,
-  ...SPECULATIVE_PRESETS,
-];
+/** Canonical category order; each barrel keeps its internal order. */
+const AUTHORED: ThemePreset[] = CATEGORIES.flatMap((category) => PRESETS_BY_CATEGORY[category]);
+
+export const EXPECTED_CATEGORY_COUNTS: Readonly<Record<Category, number>> = Object.fromEntries(
+  CATEGORIES.map((category) => [category, PRESETS_BY_CATEGORY[category].length]),
+) as Record<Category, number>;
+
+export const EXPECTED_PRESET_COUNT = AUTHORED.length;
 
 /**
  * Presets whose authored ornament was decorative clutter rather than an
@@ -66,10 +73,82 @@ function withAuthoredOrnament(preset: ThemePreset): ThemePreset {
   return ornamentId ? { ...preset, ornament: ornamentById(ornamentId) } : preset;
 }
 
-/** Exact sequential order 01 → 100 regardless of category barrel order. */
-export const PRESETS: ThemePreset[] = AUTHORED.map(withAuthoredOrnament).sort((a, b) =>
-  a.number.localeCompare(b.number, 'en', { numeric: true }),
-);
+function normalizePresetNumber(preset: ThemePreset, number: string): ThemePreset {
+  const normalizedName = preset.name.replace(/^\s*\d+\.\s*/, `${number}. `);
+  if (preset.number === number && preset.name === normalizedName) return preset;
+  return { ...preset, number, name: normalizedName };
+}
+
+const SEVERE_DISPLAY_CLEARANCE_IDS: ReadonlySet<string> = new Set([
+  'byzantine-mosaic',
+  'baroque-rococo',
+  'victorian-chromolithography',
+  'ukiyo-e-woodblock',
+  'biometric-passport',
+  'cyanotype-1842',
+  'security-guilloche',
+  'japanese',
+  'memphis-milano',
+  'vignelli',
+  'teenage-op1',
+  'frutiger-metro',
+  'mac-os-aqua',
+  'tui',
+  'flat-design-metro',
+  'kintsugi-urushi',
+  'solarpunk',
+]);
+
+const BORDERLINE_DISPLAY_CLEARANCE_IDS: ReadonlySet<string> = new Set([
+  'admiralty-chart',
+  'gallery-placard',
+  'herbarium',
+  'medical',
+  'vinyl-test-press',
+  'penguin-triband',
+  'frutiger',
+  'ibm-corporate-design',
+  'arco-tdesign',
+  'salesforce-slds',
+  'atlassian-design-system',
+  'ant-design',
+  'geocities',
+]);
+
+function withDisplayClearance(preset: ThemePreset): ThemePreset {
+  if (SEVERE_DISPLAY_CLEARANCE_IDS.has(preset.id)) {
+    return {
+      ...preset,
+      tokens: {
+        ...preset.tokens,
+        typography: {
+          ...preset.tokens.typography,
+          displayLineHeight: preset.tokens.typography.displayLineHeight ?? '1.28',
+          displayPaddingBottom: preset.tokens.typography.displayPaddingBottom ?? '0.35em',
+        },
+      },
+    };
+  }
+  if (BORDERLINE_DISPLAY_CLEARANCE_IDS.has(preset.id)) {
+    return {
+      ...preset,
+      tokens: {
+        ...preset.tokens,
+        typography: {
+          ...preset.tokens.typography,
+          displayLineHeight: preset.tokens.typography.displayLineHeight ?? '1.22',
+          displayPaddingBottom: preset.tokens.typography.displayPaddingBottom ?? '0.22em',
+        },
+      },
+    };
+  }
+  return preset;
+}
+
+/** Grouped by category in canonical CATEGORIES order, sequentially renumbered. */
+export const PRESETS: ThemePreset[] = AUTHORED.map(withAuthoredOrnament)
+  .map(withDisplayClearance)
+  .map((preset, index) => normalizePresetNumber(preset, String(index + 1).padStart(2, '0')));
 
 export const PRESET_COUNT = PRESETS.length;
 
@@ -96,17 +175,6 @@ export const CATEGORY_SUMMARIES: CategorySummary[] = [
     count: PRESETS.filter((preset) => preset.category === category).length,
   })),
 ];
-
-export const EXPECTED_CATEGORY_COUNTS: Readonly<Record<Category, number>> = {
-  'Ancient & Sacred': 6,
-  'Industrial & Bureaucratic': 19,
-  'Modernist & Avant-Garde': 14,
-  'Hardware & Instruments': 19,
-  'Retro OS & Broadcast': 19,
-  'Contemporary & Tactile': 15,
-  'Corporate & Civic': 0,
-  'Speculative & Subcultural': 8,
-};
 
 const PRESET_INDEX = new Map(PRESETS.map((preset) => [preset.id, preset]));
 
