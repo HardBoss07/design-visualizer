@@ -16,8 +16,8 @@ export function HeroHeader({ preset }: HeroHeaderProps) {
     <section className="ds-surface ds-hero dv-hero" aria-label="Aesthetic hero" {...card}>
       <div className="ds-hero-body">
         <div className="ds-hero-top">
-          <div className="max-w-3xl space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex max-w-3xl min-w-0 flex-col gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="ds-kicker px-2.5 py-1" {...badge}>
                 {preset.kicker}
               </span>

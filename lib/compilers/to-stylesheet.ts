@@ -1,3 +1,4 @@
+import { buildGoogleFontsUrl, extractGoogleFonts } from '@/lib/fonts/google-fonts';
 import { shaderDeclarations } from '@/lib/shaders';
 import type { ImageTreatment, PresetOrnament, ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
@@ -119,8 +120,8 @@ function toggleThumbRadius(spec: CompactedDesignSpec): string {
 }
 
 const AUTHOR_BANNER = `/*!
- * Design Visualizer — Token Stylesheet
- * Author: Matteo Bosshard (m4tt3o) — [https://m4tt3o.dev](https://m4tt3o.dev)
+ * Design Visualizer - Token Stylesheet
+ * Author: Matteo Bosshard (m4tt3o) - [https://m4tt3o.dev](https://m4tt3o.dev)
  * GitHub: [https://github.com/HardBoss07](https://github.com/HardBoss07)
  * Repository: [https://github.com/HardBoss07/design-visualizer](https://github.com/HardBoss07/design-visualizer)
  * License: MIT License
@@ -136,7 +137,11 @@ export function compileStylesheet(
   ornament?: PresetOrnament,
   ornamentsEnabled = true,
   includeBothPolarities = false,
+  includeGoogleFonts = true,
 ): string {
+  const googleFontsUrl = includeGoogleFonts
+    ? buildGoogleFontsUrl(extractGoogleFonts(tokens.typography))
+    : null;
   const pair = includeBothPolarities ? resolvePolarityPair(tokens) : null;
   const baseTokens = pair?.light ?? tokens;
   const spec = compactDesignSpec(baseTokens, {
@@ -150,6 +155,10 @@ export function compileStylesheet(
 
   const body = `*, *::before, *::after { box-sizing: border-box; }
 
+::selection {
+  background-color: var(--ds-selection-bg);
+  color: var(--ds-selection-text);
+}
 body {
   margin: 0;
   min-height: 100vh;
@@ -183,10 +192,17 @@ body {
   text-transform: var(--ds-headline-transform);
   letter-spacing: var(--ds-headline-tracking);
   font-weight: var(--ds-headline-weight);
-  line-height: 1;
+  line-height: 1.15;
+  overflow-wrap: break-word;
 }
-.ds-display { font-size: clamp(2.75rem, 6vw, 4.5rem); }
-.ds-heading { font-size: 1.75rem; }
+.ds-display { font-size: clamp(1.9rem, 4.6vw, 3.5rem); line-height: ${tokens.typography.displayLineHeight ?? '1.18'}; padding-bottom: ${tokens.typography.displayPaddingBottom ?? '0.15em'}; }
+.ds-heading { font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.2; }
+.ds-card-title, .ds-card-desc { margin: 0; min-width: 0; overflow-wrap: break-word; }
+.ds-card-title { line-height: 1.2; }
+.ds-panel, .ds-card-head, .ds-card-head-row, .ds-card-foot, .panel-head, .hero-copy, .ds-hero-top, .ds-hero-motifs, .switch-row { min-width: 0; }
+.ds-card-head-row, .panel-head, .ds-card-foot { flex-wrap: wrap; row-gap: 0.5rem; }
+.ds-hero-top > *, .ds-card-head-row > *, .panel-head > *, .ds-card-foot > *, .ds-hero-motifs > * { min-width: 0; }
+.ds-badge, .ds-kicker, .ds-eyebrow { max-width: 100%; overflow-wrap: anywhere; }
 .ds-mono { font-variant-numeric: tabular-nums; }
 .ds-muted { color: var(--ds-text-secondary); }
 
@@ -254,17 +270,20 @@ ${groupedMono()}
   padding: 2px;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   background-color: var(--ds-toggle-off-bg);
   cursor: pointer;
 }
 .ds-switch-thumb {
   width: 15px;
   height: 15px;
+  flex: none;
   border-radius: ${thumbRadius};
   background-color: var(--ds-toggle-off-indicator);
-  transition: transform 160ms ease;
+  transition: background-color 160ms ease;
 }
-.ds-switch[data-state="on"] .ds-switch-thumb { transform: translateX(19px); }
+.ds-switch[data-state="on"] { justify-content: flex-end; }
+.ds-switch[data-state="on"] .ds-switch-thumb { background-color: var(--ds-toggle-on-indicator); }
 .ds-alert {
   padding: 0.7rem 0.85rem;
   background-color: var(--ds-alert-bg);
@@ -314,9 +333,13 @@ ${ornamentCssBlock(ornament, ornamentsEnabled)}
 @media (max-width: ${responsive.tablet.maxWidth}) {
   .ds-canvas { max-width: ${responsive.tablet.containerMaxWidth}; padding: ${responsive.tablet.containerPadding}; }
   .ds-grid, .ds-grid-lg { grid-template-columns: repeat(${responsive.tablet.gridColumns}, minmax(0, 1fr)); }
-  .ds-display { font-size: ${responsive.tablet.displaySize}; }
-  .ds-heading { font-size: ${responsive.tablet.headingSize}; }
-  body { font-size: ${responsive.tablet.bodySize}; }
+  .ds-display { font-size: clamp(1.5rem, ${responsive.tablet.displaySize}, 2.75rem); }
+  .ds-heading { font-size: clamp(1rem, ${responsive.tablet.headingSize}, 1.6rem); }
+  ::selection {
+  background-color: var(--ds-selection-bg);
+  color: var(--ds-selection-text);
+}
+body { font-size: ${responsive.tablet.bodySize}; }
   .ds-surface, .ds-surface-alt { padding: ${responsive.tablet.surfacePadding}; }
 ${chrome.tablet}
 }
@@ -324,11 +347,16 @@ ${chrome.tablet}
 @media (max-width: ${responsive.mobile.maxWidth}) {
   .ds-canvas { max-width: ${responsive.mobile.containerMaxWidth}; padding: ${responsive.mobile.containerPadding}; }
   .ds-grid, .ds-grid-lg { grid-template-columns: repeat(${responsive.mobile.gridColumns}, minmax(0, 1fr)); }
-  .ds-display { font-size: ${responsive.mobile.displaySize}; }
-  .ds-heading { font-size: ${responsive.mobile.headingSize}; }
-  body { font-size: ${responsive.mobile.bodySize}; }
+  .ds-display { font-size: clamp(1.35rem, ${responsive.mobile.displaySize}, 2.2rem); }
+  .ds-heading { font-size: clamp(0.95rem, ${responsive.mobile.headingSize}, 1.35rem); }
+  ::selection {
+  background-color: var(--ds-selection-bg);
+  color: var(--ds-selection-text);
+}
+body { font-size: ${responsive.mobile.bodySize}; }
   .ds-surface, .ds-surface-alt { padding: ${responsive.mobile.surfacePadding}; }
-  .ds-btn-primary, .ds-btn-secondary, .ds-input { min-height: ${responsive.mobile.touchTarget}; }
+  .ds-btn-primary, .ds-btn-secondary, .ds-input, .ds-switch { min-height: ${responsive.mobile.touchTarget}; }
+  .ds-switch { min-width: ${responsive.mobile.touchTarget}; }
 ${chrome.mobile}
 }
 `;
@@ -373,8 +401,10 @@ ${explicitBlock}
 `;
   }
 
-  return `${AUTHOR_BANNER}
+  const fontImport = googleFontsUrl ? `\n@import url('${googleFontsUrl}');\n` : '';
 
+  return `${AUTHOR_BANNER}
+${fontImport}
 /* 1. Tokens & Base Variables */
 ${lightBlock}
 ${darkBlock}

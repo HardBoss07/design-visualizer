@@ -17,8 +17,8 @@ export function layoutControlsCss(): string {
 .ds-checkbox:checked, .ds-radio:checked { background-color: var(--ds-toggle-on-bg); border-color: var(--ds-toggle-on-border); }
 .ds-checkbox:checked::before, .ds-radio:checked::before { transform: scale(1); }
 .ds-range { width: 100%; accent-color: var(--ds-accent-primary); cursor: pointer; }
-.ds-switch[aria-checked='true'] .ds-switch-thumb { transform: translateX(19px); background-color: var(--ds-toggle-on-indicator); }
-.ds-switch[aria-checked='true'] { background-color: var(--ds-toggle-on-bg); border-color: var(--ds-toggle-on-border); }
+.ds-switch[aria-checked='true'] { justify-content: flex-end; background-color: var(--ds-toggle-on-bg); border-color: var(--ds-toggle-on-border); }
+.ds-switch[aria-checked='true'] .ds-switch-thumb { background-color: var(--ds-toggle-on-indicator); }
 /* --- Feedback --- */
 .ds-alert { display: flex; align-items: flex-start; gap: .6rem; font-size: .72rem; line-height: 1.35; }
 .ds-alert-icon { display: inline-grid; place-content: center; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background-color: var(--ds-alert-indicator); color: var(--ds-alert-bg); font-family: var(--ds-font-mono); font-size: .6rem; font-weight: 800; }

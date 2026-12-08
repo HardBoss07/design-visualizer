@@ -2,6 +2,8 @@
 
 :root {
   color-scheme: dark;
+  --ds-selection-bg: #38bdf8;
+  --ds-selection-text: #020617;
 }
 
 html,
@@ -25,8 +27,8 @@ body {
 }
 
 ::selection {
-  background-color: #38bdf8;
-  color: #020617;
+  background-color: var(--ds-selection-bg, #38bdf8);
+  color: var(--ds-selection-text, #020617);
 }
 
 /* Thin scrollbars inside the immune inspector. */

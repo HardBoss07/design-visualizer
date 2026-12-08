@@ -13,10 +13,10 @@
     grid-template-columns: repeat(var(--ds-tablet-columns), minmax(0, 1fr));
   }
   .ds-display {
-    font-size: var(--ds-tablet-display-size);
+    font-size: clamp(1.5rem, var(--ds-tablet-display-size), 2.75rem);
   }
   .ds-heading {
-    font-size: var(--ds-tablet-heading-size);
+    font-size: clamp(1rem, var(--ds-tablet-heading-size), 1.6rem);
   }
   .ds-stage {
     font-size: var(--ds-tablet-body-size);
@@ -43,10 +43,10 @@
     grid-template-columns: repeat(var(--ds-mobile-columns), minmax(0, 1fr));
   }
   .ds-display {
-    font-size: var(--ds-mobile-display-size);
+    font-size: clamp(1.35rem, var(--ds-mobile-display-size), 2.2rem);
   }
   .ds-heading {
-    font-size: var(--ds-mobile-heading-size);
+    font-size: clamp(0.95rem, var(--ds-mobile-heading-size), 1.35rem);
   }
   .ds-stage {
     font-size: var(--ds-mobile-body-size);

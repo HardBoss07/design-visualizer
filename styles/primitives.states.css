@@ -96,21 +96,21 @@
 .ds-stage[data-force-state='on'] .ds-switch,
 .ds-switch[aria-checked='true'] {
   background-color: var(--ds-toggle-on-bg);
+  justify-content: flex-end;
 }
 
 .ds-stage[data-force-state='on'] .ds-switch .ds-switch-thumb,
 .ds-switch[aria-checked='true'] .ds-switch-thumb {
   background-color: var(--ds-toggle-on-indicator);
-  transform: translateX(19px);
 }
 
 .ds-stage[data-force-state='off'] .ds-switch {
   background-color: var(--ds-toggle-off-bg);
+  justify-content: flex-start;
 }
 
 .ds-stage[data-force-state='off'] .ds-switch .ds-switch-thumb {
   background-color: var(--ds-toggle-off-indicator);
-  transform: none;
 }
 
 .ds-stage[data-force-state='on'] .ds-tab,

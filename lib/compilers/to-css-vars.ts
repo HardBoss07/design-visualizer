@@ -29,6 +29,8 @@ export const PALETTE_ORDER = [
   '--ds-on-highlight',
   '--ds-on-secondary',
   '--ds-inset-text',
+  '--ds-selection-bg',
+  '--ds-selection-text',
 ] as const;
 
 const HEX_LITERAL = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -118,11 +120,24 @@ export function tokensToCssVars(tokens: ThemeTokens): ThemeCssVars {
     '--ds-on-accent': derived.onAccent,
     '--ds-on-highlight': derived.onHighlight,
     '--ds-on-secondary': derived.onSecondary,
+    '--ds-selection-bg': colors.accentPrimary,
+    '--ds-selection-text': ensureReadableForeground(
+      colors.accentPrimary,
+      colors.textInverse,
+      '#ffffff',
+      '#0a0a0a',
+    ),
     '--ds-font-display': typography.display,
     '--ds-font-body': typography.body,
     '--ds-font-mono': typography.mono,
     '--ds-headline-transform': typography.headlineTransform,
     '--ds-headline-tracking': typography.headlineTracking,
+    ...(typography.displayLineHeight
+      ? { '--ds-display-line-height': typography.displayLineHeight }
+      : {}),
+    ...(typography.displayPaddingBottom
+      ? { '--ds-display-pb': typography.displayPaddingBottom }
+      : {}),
     '--ds-headline-weight': typography.headlineWeight,
     '--ds-transition-speed': typography.transitionSpeed,
     '--ds-radius-sm': radiusScale.sm,

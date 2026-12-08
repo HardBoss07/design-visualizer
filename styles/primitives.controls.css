@@ -5,6 +5,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   padding: 2px;
   background-color: var(--ds-toggle-off-bg);
   border: var(--ds-toggle-border-width) var(--ds-toggle-border-style) var(--ds-toggle-border-color);
@@ -15,20 +16,19 @@
 .ds-switch-thumb {
   width: 15px;
   height: 15px;
+  flex: none;
   background-color: var(--ds-toggle-off-indicator);
   border-radius: var(--ds-toggle-radius);
-  transition:
-    transform 160ms ease,
-    background-color 160ms ease;
+  transition: background-color 160ms ease;
 }
 
 .ds-switch[aria-checked='true'] {
   background-color: var(--ds-toggle-on-bg);
   border-color: var(--ds-toggle-on-border);
+  justify-content: flex-end;
 }
 
 .ds-switch[aria-checked='true'] .ds-switch-thumb {
-  transform: translateX(19px);
   background-color: var(--ds-toggle-on-indicator);
 }
 

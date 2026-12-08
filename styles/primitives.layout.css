@@ -16,10 +16,12 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .ds-panel > * {
   margin-block: 0;
+  min-width: 0;
 }
 
 .ds-panel h2,
@@ -32,13 +34,16 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .ds-card-head-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
   padding-bottom: 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);
 }
@@ -46,6 +51,12 @@
 .ds-card-title,
 .ds-card-desc {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-card-title {
+  line-height: 1.2;
 }
 
 .ds-card-widget {
@@ -62,9 +73,11 @@
   margin-top: auto;
   padding-top: 14px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
 .ds-hero {
@@ -72,10 +85,11 @@
 }
 
 .ds-hero-body {
-  padding: 1.75rem;
+  padding: clamp(1.05rem, 3vw, 1.75rem);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .ds-hero-top {
@@ -84,6 +98,14 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.25rem;
+  min-width: 0;
+}
+
+.ds-hero-top > *,
+.ds-card-head-row > *,
+.ds-card-foot > *,
+.ds-hero-motifs > * {
+  min-width: 0;
 }
 
 .ds-hero-motifs {
@@ -91,6 +113,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
   border-top: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent);
   padding-top: 0.85rem;
 }

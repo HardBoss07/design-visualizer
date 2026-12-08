@@ -1,3 +1,4 @@
+import { buildGoogleFontsUrl, extractGoogleFonts } from '@/lib/fonts/google-fonts';
 import { shaderDeclarations } from '@/lib/shaders';
 import type { PresetOrnament, ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
@@ -361,18 +362,27 @@ ${stateUtility(spec, 'tab')}
   width: 46px;
   height: 25px;
   padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
 ${geometryUtility(spec, 'toggle')}
 ${stateUtility(spec, 'toggle')}
+  &[data-state='on'] {
+    justify-content: flex-end;
+  }
+  &[data-state='off'] {
+    justify-content: flex-start;
+  }
   & .ds-switch-thumb {
     width: 15px;
     height: 15px;
+    flex: none;
     border-radius: ${thumbRadius};
     background-color: ${colorValue(spec, 'toggle', 'off-indicator')};
-    transition: transform 160ms ease;
+    transition: background-color 160ms ease;
   }
   &[data-state='on'] .ds-switch-thumb {
     background-color: ${colorValue(spec, 'toggle', 'on-indicator')};
-    transform: translateX(19px);
   }
 }`);
   blocks.push(`@utility ds-alert {
@@ -387,8 +397,8 @@ ${stateUtility(spec, 'alert')}
 }
 
 const AUTHOR_BANNER = `/*!
- * Design Visualizer — Tailwind v4 Theme
- * Author: Matteo Bosshard (m4tt3o) — [https://m4tt3o.dev](https://m4tt3o.dev)
+ * Design Visualizer - Tailwind v4 Theme
+ * Author: Matteo Bosshard (m4tt3o) - [https://m4tt3o.dev](https://m4tt3o.dev)
  * GitHub: [https://github.com/HardBoss07](https://github.com/HardBoss07)
  * Repository: [https://github.com/HardBoss07/design-visualizer](https://github.com/HardBoss07/design-visualizer)
  * License: MIT License
@@ -401,6 +411,7 @@ export function compileTailwind(
   ornamentsEnabled = true,
   includeBothPolarities = false,
 ): string {
+  const googleFontsUrl = buildGoogleFontsUrl(extractGoogleFonts(tokens.typography));
   const pair = includeBothPolarities ? resolvePolarityPair(tokens) : null;
   const baseTokens = pair?.light ?? tokens;
   const { typography, radiusScale, responsive, texture } = baseTokens;
@@ -489,7 +500,33 @@ ${shader}
   text-transform: ${typography.headlineTransform};
   letter-spacing: ${typography.headlineTracking};
   font-weight: ${typography.headlineWeight};
-  line-height: 1;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+@utility ds-display {
+  font-size: clamp(1.9rem, 4.6vw, 3.5rem);
+  line-height: 1.08;
+  @media (max-width: ${responsive.tablet.maxWidth}) {
+    font-size: clamp(1.5rem, ${responsive.tablet.displaySize}, 2.75rem);
+  }
+  @media (max-width: ${responsive.mobile.maxWidth}) {
+    font-size: clamp(1.35rem, ${responsive.mobile.displaySize}, 2.2rem);
+  }
+}
+@utility ds-heading {
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.2;
+  @media (max-width: ${responsive.tablet.maxWidth}) {
+    font-size: clamp(1rem, ${responsive.tablet.headingSize}, 1.6rem);
+  }
+  @media (max-width: ${responsive.mobile.maxWidth}) {
+    font-size: clamp(0.95rem, ${responsive.mobile.headingSize}, 1.35rem);
+  }
+}
+@utility ds-card-title {
+  line-height: 1.2;
+  min-width: 0;
+  overflow-wrap: break-word;
 }`;
 
   const body = `${componentUtilities(spec)}
@@ -523,14 +560,20 @@ ${declarations}
 `;
   }
 
+  const fontImport = googleFontsUrl ? `@import url('${googleFontsUrl}');\n` : '';
+
   return `${AUTHOR_BANNER}
-@import 'tailwindcss';
+${fontImport}@import 'tailwindcss';
 ${variant}
 ${head}
 
 :root {
 ${themeGeometry(spec)}
 ${rootVariables(spec, head + body)}
+}
+::selection {
+  background-color: var(--ds-selection-bg);
+  color: var(--ds-selection-text);
 }
 ${darkBlocks}
 ${body}

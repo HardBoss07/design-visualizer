@@ -21,7 +21,7 @@ export const ARTIFACT_ORNAMENTS: readonly PresetOrnament[] = [
     svgMarkup:
       '<svg viewBox="0 0 150 66" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#B23A2E" stroke-width="3" opacity="0.85"><rect x="3" y="5" width="144" height="56" rx="4"/><rect x="10" y="12" width="130" height="42" rx="2" stroke-width="1.5"/><path d="M22 26 H82 M22 36 H112 M22 46 H74"/></g><path d="M104 24 L128 44 M128 24 L104 44" stroke="#B23A2E" stroke-width="4" opacity="0.85"/></svg>',
     cssRules:
-      '.dv-hero .ds-kicker { transform: rotate(-2deg); color: #B23A2E; border-color: #B23A2E; box-shadow: 0 0 0 2px rgba(178, 58, 46, 0.22); }\n.dv-ornament[data-ornament="tilted-stamp"] { display: none; }',
+      '.dv-hero .ds-kicker { transform: rotate(-2deg); background-color: var(--ds-bg-surface); color: var(--ds-accent-primary); border-color: var(--ds-accent-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-accent-primary) 22%, transparent); }\n.dv-ornament[data-ornament="tilted-stamp"] { display: none; }',
   },
   {
     id: 'subway-tracks',

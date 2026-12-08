@@ -17,8 +17,8 @@ function ToggleRow({
   inspectProps: ReturnType<typeof useInspectable>;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3" {...inspectProps}>
-      <div>
+    <div className="flex min-w-0 items-center justify-between gap-3" {...inspectProps}>
+      <div className="min-w-0">
         <div className="text-xs font-bold">{label}</div>
         <div className="text-[10px] opacity-65">{hint}</div>
       </div>
@@ -53,7 +53,7 @@ export function FormControlsCard() {
 
   return (
     <article className="ds-surface ds-panel flex flex-col gap-4" {...card}>
-      <div className="flex items-center justify-between gap-2 border-b border-current/20 pb-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-current/20 pb-3">
         <span className="ds-eyebrow">07 / Form Controls</span>
         <span className="ds-badge px-2 py-0.5 text-[10px]">ON / OFF STATES</span>
       </div>

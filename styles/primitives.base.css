@@ -11,6 +11,7 @@
   background-color: var(--ds-bg-page);
   color: var(--ds-text-primary);
   font-family: var(--ds-font-body);
+  overflow-wrap: break-word;
   isolation: isolate;
 }
 
@@ -85,15 +86,21 @@
   text-transform: var(--ds-headline-transform);
   letter-spacing: var(--ds-headline-tracking);
   font-weight: var(--ds-headline-weight);
-  line-height: 0.98;
+  line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
+/* Pixel/bitmap display faces carry oversized glyph boxes; keep a safe leading
+   so wrapped lines never overlap the eyebrow row or each other. */
 .ds-display {
-  font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+  font-size: clamp(1.9rem, 4.6vw, 3.5rem);
+  line-height: var(--ds-display-line-height, 1.18);
+  padding-bottom: var(--ds-display-pb, 0.15em);
 }
 
 .ds-heading {
-  font-size: 1.5rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.2;
 }
 
 .ds-eyebrow {
@@ -103,6 +110,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.78;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .ds-mono {
@@ -114,6 +123,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background-color: var(--ds-accent-primary);
   color: var(--ds-kicker-text, var(--ds-on-accent));
   border: var(--ds-badge-border-width) var(--ds-badge-border-style) var(--ds-border-color);
@@ -131,6 +142,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background-color: var(--ds-badge-bg);
   color: var(--ds-badge-text);
   border: var(--ds-badge-border-width) var(--ds-badge-border-style) var(--ds-badge-border-color);

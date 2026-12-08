@@ -56,10 +56,10 @@ export function ControlsCard() {
 
       <div className="ds-card-section">
         <div
-          className="ds-surface-alt flex items-center justify-between gap-2 px-3 py-2.5"
+          className="ds-surface-alt flex min-w-0 items-center justify-between gap-2 px-3 py-2.5"
           {...toggle}
         >
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-bold">Surface Texture Grain</div>
             <div className="text-[11px] opacity-75">Ambient pattern &amp; scanlines</div>
           </div>
@@ -71,10 +71,10 @@ export function ControlsCard() {
         </div>
 
         <div
-          className="ds-surface-alt flex items-center justify-between gap-2 px-3 py-2.5"
+          className="ds-surface-alt flex min-w-0 items-center justify-between gap-2 px-3 py-2.5"
           {...toggle}
         >
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-bold">High-Alert Accent</div>
             <div className="text-[11px] opacity-75">Boost primary signal state</div>
           </div>

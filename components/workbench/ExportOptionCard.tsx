@@ -166,33 +166,33 @@ export function ExportOptionCard({
   const tooltip =
     open && typeof document !== 'undefined'
       ? createPortal(
-        <div
-          id={tooltipId}
-          role="tooltip"
-          className="pointer-events-none fixed z-[100] rounded-lg border border-sky-400/70 bg-[#0b1220] p-3 text-slate-100 shadow-2xl shadow-black/60"
-          style={{ left: position.left, top: position.top, width: position.width }}
-        >
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
-            <span className="text-[11px] font-bold tracking-wide text-sky-300 uppercase">
-              {option.title}
-            </span>
-            <span className="font-mono text-[9px] text-slate-400">{option.filename}</span>
-          </div>
-          <p className="mt-2 text-[10px] leading-relaxed text-slate-200">
-            <span className="font-bold text-emerald-300">What&apos;s inside: </span>
-            {option.whatsInside}
-          </p>
-          <p className="mt-1.5 text-[10px] leading-relaxed text-slate-300">
-            <span className="font-bold text-amber-300">Best used for: </span>
-            {option.bestFor}
-          </p>
-          <div className="mt-2 rounded border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-[9px] leading-relaxed text-sky-200">
-            <span className="font-bold text-slate-400">ACTIVE EXPORT · </span>
-            {summary}
-          </div>
-        </div>,
-        document.body,
-      )
+          <div
+            id={tooltipId}
+            role="tooltip"
+            className="pointer-events-none fixed z-[100] rounded-lg border border-sky-400/70 bg-[#0b1220] p-3 text-slate-100 shadow-2xl shadow-black/60"
+            style={{ left: position.left, top: position.top, width: position.width }}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
+              <span className="text-[11px] font-bold tracking-wide text-sky-300 uppercase">
+                {option.title}
+              </span>
+              <span className="font-mono text-[9px] text-slate-400">{option.filename}</span>
+            </div>
+            <p className="mt-2 text-[10px] leading-relaxed text-slate-200">
+              <span className="font-bold text-emerald-300">What&apos;s inside: </span>
+              {option.whatsInside}
+            </p>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-slate-300">
+              <span className="font-bold text-amber-300">Best used for: </span>
+              {option.bestFor}
+            </p>
+            <div className="mt-2 rounded border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-[9px] leading-relaxed text-sky-200">
+              <span className="font-bold text-slate-400">ACTIVE EXPORT · </span>
+              {summary}
+            </div>
+          </div>,
+          document.body,
+        )
       : null;
 
   return (
@@ -216,10 +216,11 @@ export function ExportOptionCard({
               onClick={handleIconClick}
               onFocus={openImmediately}
               onBlur={handleIconBlur}
-              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border font-mono text-[8px] font-bold transition focus:ring-2 focus:ring-sky-300 focus:outline-none ${pinned
+              className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border font-mono text-[8px] font-bold transition focus:ring-2 focus:ring-sky-300 focus:outline-none ${
+                pinned
                   ? 'border-sky-300 bg-sky-400 text-slate-950'
                   : 'border-sky-400/60 bg-sky-400/15 text-sky-300 hover:bg-sky-400 hover:text-slate-950'
-                }`}
+              }`}
             >
               i
             </button>
@@ -233,10 +234,11 @@ export function ExportOptionCard({
             onClick={onCopy}
             aria-label={`Copy ${option.title} source`}
             title={copied ? 'Copied!' : `Copy ${option.filename}`}
-            className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${copied
+            className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${
+              copied
                 ? 'border-emerald-300 bg-emerald-400 text-slate-950'
                 : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
-              }`}
+            }`}
           >
             <CopyIcon copied={copied} />
           </button>

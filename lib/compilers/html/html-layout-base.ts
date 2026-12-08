@@ -1,6 +1,7 @@
 /** Standalone layout primitives shared by the exported HTML specimen. */
 export function layoutBaseCss(): string {
   return `/* --- Standalone specimen layout --- */
+::selection { background-color: var(--ds-selection-bg); color: var(--ds-selection-text); }
 .ds-stage { position: relative; }
 .ds-canvas { display: flex; flex-direction: column; gap: 1.5rem; }
 .ds-grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -13,8 +14,9 @@ export function layoutBaseCss(): string {
 .ds-card-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ds-eyebrow { font-family: var(--ds-font-mono); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
 .ds-hero { overflow: hidden; }
-.ds-hero-body { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
-.ds-hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem; }
+.ds-hero-body { padding: clamp(1.05rem, 3vw, 1.75rem); display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.ds-hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem; min-width: 0; }
+.ds-hero-top > *, .ds-card-head-row > *, .ds-card-foot > *, .ds-hero-motifs > * { min-width: 0; }
 .ds-hero-motifs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; border-top: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent); padding-top: .85rem; }
 .ds-hero-stamp { min-width: 10.5rem; padding: .55rem .8rem; text-align: right; }
 .ds-metric-track { height: .7rem; padding: 2px; border: 1px solid color-mix(in srgb, var(--ds-border-color) 55%, transparent); }
@@ -79,9 +81,10 @@ export function layoutBaseCss(): string {
 .u-op-75 { opacity: .75; }
 .u-op-80 { opacity: .8; }
 .u-op-85 { opacity: .85; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent); padding-bottom: .75rem; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; row-gap: .5rem; min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--ds-border-color) 32%, transparent); padding-bottom: .75rem; }
 .panel-head--end { align-items: flex-end; padding-bottom: 1rem; }
-.hero-copy { max-width: 48rem; }
+.panel-head > * { min-width: 0; }
+.hero-copy { max-width: 48rem; min-width: 0; }
 .hero-eyebrow-row { margin-bottom: .75rem; }
 .hero-subline { max-width: 44rem; font-size: .92rem; line-height: 1.6; margin: 0; }
 .hero-number { margin-top: .25rem; font-size: 1.1rem; font-weight: 700; }
