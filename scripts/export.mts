@@ -129,7 +129,7 @@ function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]): string
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Design Visualizer — Ornament SVGs (${ornaments.length})</title>
+  <title>Design Visualizer - Ornament SVGs (${ornaments.length})</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 32px; font-family: system-ui, sans-serif; background: #0d0e11; color: #e6e8ec; }
@@ -252,7 +252,7 @@ if (values.list) {
   }
   console.log(`\nOrnaments (${allOrnaments.size}):`);
   for (const ornament of allOrnaments.values()) {
-    console.log(`  ${ornament.id.padEnd(22)} (${ornament.placement}) — ${ornament.name}`);
+    console.log(`  ${ornament.id.padEnd(22)} (${ornament.placement}) - ${ornament.name}`);
   }
   process.exit(0);
 }
