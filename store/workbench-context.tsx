@@ -7,13 +7,20 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   type ReactNode,
 } from 'react';
 import { adjustTokens, invertPolarity } from '@/lib/color-math';
 import { deepMerge, deleteLeafPath, hasLeafPath, setLeafPath } from '@/lib/merge-tokens';
-import { generateRandomTheme } from '@/lib/random-theme';
+import { generateRandomTheme, parseRandomSeed } from '@/lib/random-theme';
 import { DEFAULT_SAMPLE_URL } from '@/lib/samples';
-import { PRESETS, getPresetById, neighbouringPreset, randomPresetId } from '@/styles/registry';
+import {
+  PRESETS,
+  findPresetById,
+  getPresetById,
+  neighbouringPreset,
+  randomPresetId,
+} from '@/styles/registry';
 import type { InspectableElementTarget, PreviewState } from '@/types/theme';
 import { NEUTRAL_COLOR_ADJUST } from '@/types/theme';
 import type { WorkbenchAction, WorkbenchContextValue, WorkbenchState } from './workbench-types';
@@ -21,6 +28,7 @@ import type { WorkbenchAction, WorkbenchContextValue, WorkbenchState } from './w
 const initialPreset = PRESETS[0];
 
 const initialState: WorkbenchState = {
+  urlHydrated: false,
   activePresetId: initialPreset.id,
   customPreset: null,
   overrides: {},
@@ -36,8 +44,55 @@ const initialState: WorkbenchState = {
   highlightTargets: false,
 };
 
+function readStyleParam(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('style');
+}
+
+function syncStyleParam(styleId: string): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('style') === styleId) return;
+  url.searchParams.set('style', styleId);
+  window.history.replaceState(window.history.state, '', url.toString());
+}
+
 function reducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState {
   switch (action.type) {
+    case 'hydrateFromUrl': {
+      if (state.urlHydrated) return state;
+      const style = action.style;
+      if (!style) return { ...state, urlHydrated: true };
+      const seed = parseRandomSeed(style);
+      if (seed) {
+        const preset = generateRandomTheme(PRESETS, undefined, seed);
+        return {
+          ...state,
+          urlHydrated: true,
+          activePresetId: preset.id,
+          customPreset: preset,
+          overrides: {},
+          polarity: preset.polarity,
+          colorAdjust: NEUTRAL_COLOR_ADJUST,
+          inspectedElement: null,
+          forcedPreviewState: 'default',
+        };
+      }
+      const found = findPresetById(style);
+      if (found) {
+        return {
+          ...state,
+          urlHydrated: true,
+          activePresetId: found.id,
+          customPreset: null,
+          overrides: {},
+          polarity: found.polarity,
+          colorAdjust: NEUTRAL_COLOR_ADJUST,
+          inspectedElement: null,
+        };
+      }
+      return { ...state, urlHydrated: true };
+    }
     case 'selectPreset': {
       const preset = getPresetById(action.id);
       return {
@@ -144,6 +199,17 @@ function countLeaves(value: unknown): number {
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const preset = state.customPreset ?? getPresetById(state.activePresetId);
+  const activePresetIdRef = useRef(state.activePresetId);
+  activePresetIdRef.current = state.activePresetId;
+
+  useEffect(() => {
+    dispatch({ type: 'hydrateFromUrl', style: readStyleParam() });
+  }, []);
+
+  useEffect(() => {
+    if (!state.urlHydrated) return;
+    syncStyleParam(state.activePresetId);
+  }, [state.urlHydrated, state.activePresetId]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -199,13 +265,35 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     () => dispatch({ type: 'toggleHighlightTargets' }),
     [],
   );
+  const setPresetId = useCallback((id: string) => dispatch({ type: 'selectPreset', id }), []);
+  const stepPreset = useCallback(
+    (direction: -1 | 1) => dispatch({ type: 'stepPreset', direction }),
+    [],
+  );
+  const shuffle = useCallback(() => dispatch({ type: 'shuffle' }), []);
+  const resetAll = useCallback(() => dispatch({ type: 'resetAll' }), []);
+  const setPolarity = useCallback(
+    (polarity: Parameters<WorkbenchContextValue['setPolarity']>[0]) =>
+      dispatch({ type: 'setPolarity', polarity }),
+    [],
+  );
+  const togglePolarity = useCallback(() => dispatch({ type: 'togglePolarity' }), []);
+  const setColorAdjust = useCallback(
+    (patch: Parameters<WorkbenchContextValue['setColorAdjust']>[0]) =>
+      dispatch({ type: 'setColorAdjust', patch }),
+    [],
+  );
+  const resetColorAdjust = useCallback(() => dispatch({ type: 'resetColorAdjust' }), []);
+  const setSample = useCallback((url: string) => dispatch({ type: 'setSample', url }), []);
+  const toggleTexture = useCallback(() => dispatch({ type: 'toggleTexture' }), []);
+  const toggleOrnaments = useCallback(() => dispatch({ type: 'toggleOrnaments' }), []);
   const generateRandomAesthetic = useCallback(
     () =>
       dispatch({
         type: 'generateRandom',
-        preset: generateRandomTheme(PRESETS, state.activePresetId),
+        preset: generateRandomTheme(PRESETS, activePresetIdRef.current),
       }),
-    [state.activePresetId],
+    [],
   );
 
   const value = useMemo<WorkbenchContextValue>(
@@ -218,20 +306,20 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       inspectMode: state.inspectMode,
       isShiftHeld: state.isShiftHeld,
       isInspectActive: state.inspectMode || state.isShiftHeld,
-      setPresetId: (id) => dispatch({ type: 'selectPreset', id }),
-      stepPreset: (direction) => dispatch({ type: 'stepPreset', direction }),
-      shuffle: () => dispatch({ type: 'shuffle' }),
+      setPresetId,
+      stepPreset,
+      shuffle,
       generateRandomAesthetic,
       setOverride,
       resetLeaf,
-      resetAll: () => dispatch({ type: 'resetAll' }),
-      setPolarity: (polarity) => dispatch({ type: 'setPolarity', polarity }),
-      togglePolarity: () => dispatch({ type: 'togglePolarity' }),
-      setColorAdjust: (patch) => dispatch({ type: 'setColorAdjust', patch }),
-      resetColorAdjust: () => dispatch({ type: 'resetColorAdjust' }),
-      setSample: (url) => dispatch({ type: 'setSample', url }),
-      toggleTexture: () => dispatch({ type: 'toggleTexture' }),
-      toggleOrnaments: () => dispatch({ type: 'toggleOrnaments' }),
+      resetAll,
+      setPolarity,
+      togglePolarity,
+      setColorAdjust,
+      resetColorAdjust,
+      setSample,
+      toggleTexture,
+      toggleOrnaments,
       toggleInspectMode,
       setInspectMode,
       inspectElement,
@@ -244,14 +332,25 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       preset,
       tokens,
       baseTokens,
+      setPresetId,
+      stepPreset,
+      shuffle,
+      generateRandomAesthetic,
       setOverride,
       resetLeaf,
+      resetAll,
+      setPolarity,
+      togglePolarity,
+      setColorAdjust,
+      resetColorAdjust,
+      setSample,
+      toggleTexture,
+      toggleOrnaments,
+      toggleInspectMode,
+      setInspectMode,
       inspectElement,
       setForcedPreviewState,
       toggleHighlightTargets,
-      generateRandomAesthetic,
-      toggleInspectMode,
-      setInspectMode,
     ],
   );
 

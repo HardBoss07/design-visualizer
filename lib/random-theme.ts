@@ -11,6 +11,11 @@ import type {
 } from '@/types/theme';
 import { COMPONENT_KEYS } from '@/types/theme';
 
+export const RANDOM_ID_PREFIX = 'random-';
+const RANDOM_SEED_LENGTH = 10;
+const BASE36_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
+const RANDOM_SEED_RE = /^[a-z0-9]{10}$/;
+
 const COLOR_KEYS: readonly (keyof ThemeColors)[] = [
   'page',
   'surface',
@@ -28,13 +33,8 @@ const COLOR_KEYS: readonly (keyof ThemeColors)[] = [
   'danger',
 ];
 
-/** Monotonic counter so every generated ID is unique inside the session. */
-let sequence = 0;
-/** Last source-group combination, so consecutive clicks never repeat it. */
-let lastSignature = '';
-
-function hashString(input: string): number {
-  let hash = 2166136261;
+function hashString(input: string, seed = 2166136261): number {
+  let hash = seed;
   for (let index = 0; index < input.length; index += 1) {
     hash ^= input.charCodeAt(index);
     hash = Math.imul(hash, 16777619);
@@ -46,17 +46,81 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** Deterministic Fisher-Yates over a copy; the caller owns the pool. */
-function shuffle<T>(items: readonly T[]): T[] {
+function createRng(seed: string): () => number {
+  let a = hashString(seed, 0x9e3779b9) || 1;
+  let b = hashString(seed, 0x85ebca6b) || 2;
+  let c = hashString(seed, 0xc2b2ae35) || 3;
+  let d = hashString(seed, 0x27d4eb2f) || 4;
+
+  // Scramble initial state
+  for (let index = 0; index < 12; index += 1) {
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = ((c << 21) | (c >>> 11)) + t;
+  }
+
+  return () => {
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = ((c << 21) | (c >>> 11)) + t;
+    return (t >>> 0) / 4294967296;
+  };
+}
+
+function randomSeedValue(): string {
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj?.getRandomValues) {
+    let result = '';
+    const bytes = new Uint8Array(16);
+    while (result.length < RANDOM_SEED_LENGTH) {
+      cryptoObj.getRandomValues(bytes);
+      for (let index = 0; index < bytes.length && result.length < RANDOM_SEED_LENGTH; index += 1) {
+        // 252 is the largest multiple of 36 below 256, avoiding modulo bias
+        if (bytes[index] < 252) {
+          result += BASE36_ALPHABET[bytes[index] % 36];
+        }
+      }
+    }
+    return result;
+  }
+  let result = '';
+  for (let index = 0; index < RANDOM_SEED_LENGTH; index += 1) {
+    result += BASE36_ALPHABET[Math.floor(Math.random() * 36)];
+  }
+  return result;
+}
+
+export function parseRandomSeed(styleParam: string): string | null {
+  if (!styleParam.startsWith(RANDOM_ID_PREFIX)) return null;
+  const seed = styleParam.slice(RANDOM_ID_PREFIX.length).toLowerCase();
+  return RANDOM_SEED_RE.test(seed) ? seed : null;
+}
+
+function createRandomSeed(excludeSeed?: string): string {
+  for (let attempt = 0; attempt < 32; attempt += 1) {
+    const seed = randomSeedValue();
+    if (seed !== excludeSeed) return seed;
+  }
+  const fallback = hashString(excludeSeed ?? '0')
+    .toString(36)
+    .padStart(RANDOM_SEED_LENGTH, '0')
+    .slice(-RANDOM_SEED_LENGTH);
+  return fallback === excludeSeed ? `${'0'.repeat(RANDOM_SEED_LENGTH - 1)}1` : fallback;
+}
+
+function seededShuffle<T>(items: readonly T[], rng: () => number): T[] {
   const pool = [...items];
   for (let index = pool.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(Math.random() * (index + 1));
+    const swap = Math.floor(rng() * (index + 1));
     [pool[index], pool[swap]] = [pool[swap], pool[index]];
   }
   return pool;
 }
 
-/** Stable modal value used by the compacted export pipeline. */
 function modalShadow(preset: ThemePreset): string {
   const tally = new Map<string, number>();
   let best = 'none';
@@ -73,13 +137,8 @@ function modalShadow(preset: ThemePreset): string {
   return best;
 }
 
-/**
- * Five distinct source presets (repeats only if the catalog is tiny).
- * The geometry source must carry a non-default modal shadow so DESIGN.md's
- * shared token architecture always has a concrete shadow value to print.
- */
-function pickSources(presets: readonly ThemePreset[]): ThemePreset[] {
-  const pool = shuffle(presets);
+function pickSources(presets: readonly ThemePreset[], rng: () => number): ThemePreset[] {
+  const pool = seededShuffle(presets, rng);
   const picks: ThemePreset[] = [];
   for (let index = 0; index < 5; index += 1) {
     picks.push(pool[index % pool.length]);
@@ -116,7 +175,7 @@ function unique(items: readonly string[]): string[] {
 
 function titleToken(preset: ThemePreset): string {
   const stripped = preset.name.replace(/^\s*\d+\.\s*/, '');
-  const words = stripped.split(/[\s,·&/|—-]+/).filter(Boolean);
+  const words = stripped.split(/[\s,·&/|\-]+/).filter(Boolean);
   return words.slice(0, 2).join(' ') || preset.headline;
 }
 
@@ -129,10 +188,6 @@ interface PaletteRemap {
   colors: ReadonlyMap<string, string>;
 }
 
-/**
- * Map every colour literal used by the state source onto the palette owner.
- * Unknown literals survive untouched, so unusual authored effects stay intact.
- */
 function buildPaletteRemap(source: ThemeColors, target: ThemeColors): PaletteRemap {
   const colors = new Map<string, string>();
   for (const key of COLOR_KEYS) {
@@ -159,7 +214,6 @@ function remapText(
   return ensureReadableForeground(background, mapped, target.textInverse, target.textPrimary);
 }
 
-/** Preserve the interaction choreography but re-seat its colours on Preset A. */
 function remapStates(
   source: ComponentStates,
   target: ThemeColors,
@@ -289,35 +343,25 @@ function buildTokens(
  * five source presets. Pure with respect to the catalog: no preset is mutated,
  * and every call returns a fully resolved ThemePreset that the preview,
  * inspector and all four exporters can consume.
+ *
+ * When `seed` is provided it deterministically selects the same 5 source
+ * presets and produces an identical ThemePreset. When omitted a fresh 10-char
+ * base36 seed is generated (different from the active random seed).
  */
 export function generateRandomTheme(
   presets: readonly ThemePreset[],
   previousId?: string,
+  seed?: string,
 ): ThemePreset {
   if (presets.length === 0) throw new Error('Cannot generate a theme without presets.');
 
-  let sources = pickSources(presets);
-  let signature = sources.map((preset) => preset.id).join('|');
-  let attempts = 0;
-  while (signature === lastSignature && attempts < 12) {
-    sources = pickSources(presets);
-    signature = sources.map((preset) => preset.id).join('|');
-    attempts += 1;
-  }
-  lastSignature = signature;
-
+  const previousSeed = previousId ? parseRandomSeed(previousId) : null;
+  const resolvedSeed = seed ?? createRandomSeed(previousSeed ?? undefined);
+  const sources = pickSources(presets, createRng(resolvedSeed));
   const [palette, type, geometry, states, texture] = sources;
   const description =
     `A generated hybrid remixing the ${palette.name} palette, ${type.name} typography, ` +
     `${geometry.name} geometry, ${states.name} interaction states, and ${texture.name} surface texture.`;
-
-  const ownedSequence = sequence;
-  sequence += 1;
-  const hash = hashString(
-    [palette.id, type.id, geometry.id, states.id, texture.id, ownedSequence].join('|'),
-  );
-  let id = `random-${ownedSequence.toString(36)}-${hash.toString(36)}`;
-  while (id === previousId) id = `${id}-x`;
 
   const sourceMotifs = unique([
     ...palette.motifs,
@@ -330,10 +374,10 @@ export function generateRandomTheme(
   while (motifs.length < 4) motifs.push(`${titleToken(palette)} detail ${motifs.length + 1}`);
 
   const headline = `${titleToken(palette)} ${titleToken(type)}`;
-  const number = String((hash % 99) + 1).padStart(2, '0');
+  const number = String((hashString(resolvedSeed) % 99) + 1).padStart(2, '0');
 
   return {
-    id,
+    id: `${RANDOM_ID_PREFIX}${resolvedSeed}`,
     number,
     name: `${titleToken(palette)} × ${titleToken(geometry)}`,
     category: palette.category,

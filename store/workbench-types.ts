@@ -9,6 +9,7 @@ import type {
 } from '@/types/theme';
 
 export interface WorkbenchState {
+  urlHydrated: boolean;
   activePresetId: string;
   /** A synthesized theme that is not part of the static preset registry. */
   customPreset: ThemePreset | null;
@@ -28,6 +29,7 @@ export interface WorkbenchState {
 }
 
 export type WorkbenchAction =
+  | { type: 'hydrateFromUrl'; style: string | null }
   | { type: 'selectPreset'; id: string }
   | { type: 'stepPreset'; direction: 1 | -1 }
   | { type: 'shuffle' }
