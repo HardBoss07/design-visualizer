@@ -5,7 +5,7 @@ import { compileHtmlDocument } from '@/lib/compilers/to-html';
 import { compileStylesheet } from '@/lib/compilers/to-stylesheet';
 import { compileTailwind } from '@/lib/compilers/to-tailwind';
 import { flattenTokens } from '@/lib/merge-tokens';
-import { generateRandomTheme } from '@/lib/random-theme';
+import { generateRandomTheme, parseRandomSeed } from '@/lib/random-theme';
 import { DEFAULT_SAMPLE_URL } from '@/lib/samples';
 import { PRESETS } from '@/styles/registry';
 import type { ThemePreset } from '@/types/theme';
@@ -127,8 +127,21 @@ function assertCompleteTheme(preset: ThemePreset): void {
 
 test('generateRandomTheme returns complete, valid hybrid themes', () => {
   for (let index = 0; index < 12; index += 1) {
-    assertCompleteTheme(generateRandomTheme(PRESETS));
+    const preset = generateRandomTheme(PRESETS);
+    assertCompleteTheme(preset);
+    const seed = parseRandomSeed(preset.id);
+    assert.ok(seed, 'generated id should carry a 10-char seed');
+    assert.match(seed, /^[a-z0-9]{10}$/);
   }
+});
+
+test('generateRandomTheme is deterministic for the same 10-char seed', () => {
+  const seed = 'k9x4m2p7q1';
+  const a = generateRandomTheme(PRESETS, undefined, seed);
+  const b = generateRandomTheme(PRESETS, 'random-other', seed);
+  assert.deepEqual(a, b);
+  assert.equal(a.id, 'random-k9x4m2p7q1');
+  assert.equal(parseRandomSeed(a.id), seed);
 });
 
 test('consecutive generations never repeat the id or source combination', () => {

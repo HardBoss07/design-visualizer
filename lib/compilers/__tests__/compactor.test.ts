@@ -351,7 +351,7 @@ test('specimen.html embeds one stylesheet and one copy of each sample URI', () =
   assert.equal((html.match(/:root\s*\{/g) ?? []).length, 1);
   assert.equal((html.match(/<style>/g) ?? []).length, 1, 'duplicate ornament style block');
   assert.ok(html.includes('/*!'), 'embedded style.css missing author banner');
-  assert.match(html, /Design Visualizer — Token Stylesheet/);
+  assert.match(html, /Design Visualizer - Token Stylesheet/);
   assert.ok(!html.includes('<style>.dv-ornament'));
   assert.ok(!html.includes('0px 0px 0px 0px'));
   assert.match(html, /data-sample-id=/);
