@@ -6,11 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "npx --yes tsx --test lib/compilers/__tests__/compactor.test.ts lib/__tests__/google-fonts.test.ts lib/__tests__/random-theme.test.ts lib/__tests__/registry.test.ts && npm run verify:ornaments",
+    "test": "vitest run && npm run verify:ornaments",
     "verify:ornaments": "npx --yes tsx scripts/verify-ornaments.mts",
     "export": "npx --yes tsx scripts/export.mts",
-    "format": "prettier --write \".\"",
-    "format:check": "prettier --check \".\""
+    "format": "prettier --write \".\" && biome format --write .",
+    "format:check": "prettier --check \".\" && biome format .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
   },
   "dependencies": {
     "@types/culori": "^4.0.1",
@@ -21,13 +23,19 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
