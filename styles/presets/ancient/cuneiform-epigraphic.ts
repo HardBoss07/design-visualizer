@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const cuneiformEpigraphic = defineKitPreset({
   id: 'cuneiform-epigraphic',
@@ -60,7 +60,7 @@ export const cuneiformEpigraphic = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('chiseled-pediment'),
   vibe: 'Cuneiform tablet and Roman epigraphic stone: incised marks, weathered limestone, baseline discipline, and monumental civic authority.',
   extraDo: [
     'Use ruled horizontal dividers to echo carved baselines and register lines.',

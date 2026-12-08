@@ -43,6 +43,11 @@ export const linearCraft = defineKitPreset({
   weight: '600',
   tracking: '-0.01em',
   texture: { kind: 'grid', opacity: 0.06, color: '#2A2A33', scale: '32px' },
+  surfaceMaterial: {
+    stageGradient:
+      'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 124, 246, 0.14) 0%, #0B0B0F 70%)',
+    surfaceGradient: 'linear-gradient(180deg, #17171E 0%, #121217 100%)',
+  },
   image: {
     cssFilter: 'grayscale(0.4) contrast(1.08) brightness(0.9)',
     mixBlendMode: 'luminosity',

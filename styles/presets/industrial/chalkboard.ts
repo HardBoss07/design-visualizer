@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -112,18 +113,19 @@ export const chalkboard = definePreset({
       transitionSpeed: '180ms',
     },
     texture: {
-      kind: 'dots',
-      opacity: 0.45,
-      color: '#192B22',
-      scale: '19px',
+      kind: 'paper',
+      opacity: 0.18,
+      color: '#DCE3CE',
+      scale: '120px',
     },
   },
   imageTreatment: {
-    cssFilter: 'sepia(0.14) saturate(0.7) contrast(1.04)',
-    mixBlendMode: 'multiply',
+    cssFilter: 'grayscale(1) contrast(1.15) brightness(0.95)',
+    mixBlendMode: 'screen',
     overlay: 'paper',
-    overlayOpacity: 0.34,
+    overlayOpacity: 0.18,
     overlays: true,
   },
+  ornament: ornamentById('chalk-eraser-ledge'),
   aiDirectives: ai,
 });

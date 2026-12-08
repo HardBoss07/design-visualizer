@@ -19,8 +19,8 @@ export const penguinTriband = defineKitPreset({
   },
   fontsLabel: 'Gill Sans + IBM Plex Mono',
   rulesLabel: '3px tri-band rule // 2px card radius // Penguin orange',
-  display: "'Gill Sans', 'Trebuchet MS', sans-serif",
-  body: "'Gill Sans', 'Trebuchet MS', sans-serif",
+  display: "'Gill Sans', 'Cabin', 'Trebuchet MS', sans-serif",
+  body: "'Gill Sans', 'Cabin', 'Trebuchet MS', sans-serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
   colors: {

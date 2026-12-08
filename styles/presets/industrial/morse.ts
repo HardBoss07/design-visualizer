@@ -113,7 +113,7 @@ export const morse = definePreset({
     },
     texture: {
       kind: 'stipple',
-      opacity: 0.45,
+      opacity: 0.24,
       color: '#92400E',
       scale: '18px',
     },

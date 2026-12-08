@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const securityGuilloche = defineKitPreset({
   id: 'security-guilloche',
@@ -60,7 +60,7 @@ export const securityGuilloche = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('guilloche-wave'),
   vibe: 'Security guilloché and banknote engraving: fine lathe-line texture, banknote green ink, sepia intaglio warmth, and sovereign anti-counterfeit precision.',
   extraDo: [
     'Use fine borders, serial-like mono labels, and layered panels to evoke certificates and banknotes.',

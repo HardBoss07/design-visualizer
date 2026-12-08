@@ -99,8 +99,8 @@
   justify-content: flex-end;
 }
 
-.ds-stage[data-force-state='on'] .ds-switch .ds-switch-thumb,
-.ds-switch[aria-checked='true'] .ds-switch-thumb {
+.ds-switch[aria-checked='true'] .ds-switch-thumb,
+.ds-stage[data-force-state='on'] .ds-switch .ds-switch-thumb {
   background-color: var(--ds-toggle-on-indicator);
 }
 

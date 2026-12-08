@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -57,6 +58,7 @@ export const oscilloscope = definePreset({
     glow: 'rgba(57,255,20,0.8)',
   },
   polarity: 'dark',
+  ornament: ornamentById('oscilloscope-graticule'),
   tokens: {
     colors: {
       page: '#030B05',
@@ -114,7 +116,7 @@ export const oscilloscope = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.55,
+      opacity: 0.22,
       color: '#39FF14',
       scale: '32px',
     },

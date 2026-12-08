@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const neumorphism = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('neumorphic-dial'),
   tokens: {
     colors: {
       page: '#E6E9EF',
@@ -119,11 +121,11 @@ export const neumorphism = definePreset({
     },
   },
   imageTreatment: {
-    cssFilter: 'saturate(1.1) contrast(1.05)',
-    mixBlendMode: 'overlay',
-    overlay: 'dots',
-    overlayOpacity: 0.18,
-    overlays: true,
+    cssFilter: 'saturate(1.05) contrast(1.02)',
+    mixBlendMode: 'normal',
+    overlay: 'none',
+    overlayOpacity: 0,
+    overlays: false,
   },
   aiDirectives: ai,
 });

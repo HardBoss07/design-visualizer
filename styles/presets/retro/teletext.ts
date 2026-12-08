@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,11 +57,12 @@ export const teletext = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('teletext-header'),
   tokens: {
     colors: {
       page: '#000000',
-      surface: '#000000',
-      surfaceAlt: '#0000FF',
+      surface: '#08080A',
+      surfaceAlt: '#0000AA',
       inset: '#000000',
       textPrimary: '#FFFF00',
       textSecondary: '#00FFFF',

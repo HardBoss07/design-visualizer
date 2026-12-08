@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,7 +114,7 @@ export const tarot = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.35,
+      opacity: 0.18,
       color: '#181411',
       scale: '5px',
     },
@@ -125,5 +126,6 @@ export const tarot = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('tarot-arcana-frame'),
   aiDirectives: ai,
 });

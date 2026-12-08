@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const bbcGel = defineKitPreset({
   id: 'bbc-gel',
@@ -19,8 +19,8 @@ export const bbcGel = defineKitPreset({
   },
   fontsLabel: 'BBC Reith Sans / Helvetica Neue + Georgia + IBM Plex Mono',
   rulesLabel: '0px radius // 4px signal rule // editorial broadcast grid',
-  display: "'Helvetica Neue', Arial, 'Liberation Sans', sans-serif",
-  body: "'Georgia', 'Times New Roman', serif",
+  display: "'Helvetica Neue', 'Work Sans', Arial, 'Liberation Sans', sans-serif",
+  body: "'Source Serif 4', 'Georgia', 'Times New Roman', serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const bbcGel = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('bbc-blocks-bar'),
   vibe: 'BBC GEL: impartial red-black-white broadcast editorial, strong grid, breaking-news urgency, and public-service typographic authority.',
   extraDo: [
     'Use strong editorial hierarchy, bold headlines, and red only for key signals and brand moments.',

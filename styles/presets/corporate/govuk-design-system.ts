@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const govukDesignSystem = defineKitPreset({
   id: 'govuk-design-system',
@@ -19,8 +19,8 @@ export const govukDesignSystem = defineKitPreset({
   },
   fontsLabel: 'GDS Transport / Arial + Arial + IBM Plex Mono',
   rulesLabel: '0px radius // 3px focus rule // no shadow, no chrome',
-  display: "'Arial', 'Helvetica Neue', Helvetica, sans-serif",
-  body: "'Arial', 'Helvetica Neue', Helvetica, sans-serif",
+  display: "'Work Sans', 'Arial', 'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Work Sans', 'Arial', 'Helvetica Neue', Helvetica, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const govukDesignSystem = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('govuk-crown-bar'),
   vibe: 'GOV.UK radical civic functionalism: stark black-and-white, focus yellow, plain language, no decoration, and absolute clarity for public services.',
   extraDo: [
     'Use plain language, clear labels, and one primary action per view; make forms obvious and forgiving.',

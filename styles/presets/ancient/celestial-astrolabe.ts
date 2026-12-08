@@ -17,10 +17,10 @@ export const celestialAstrolabe = defineKitPreset({
     excerpt:
       'An astrolabe projects the celestial sphere onto a flat plate. Its rings and retes are both a map and a calculating machine.',
   },
-  fontsLabel: 'Cormorant Garamond + IBM Plex Mono',
+  fontsLabel: 'Cormorant Garamond + EB Garamond + IBM Plex Mono',
   rulesLabel: '1px brass rule // 12px card radius // engraved rete rings',
   display: "'Cormorant Garamond', serif",
-  body: "'Inter', sans-serif",
+  body: "'EB Garamond', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'dark',
   colors: {

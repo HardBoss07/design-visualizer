@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const futurism = defineKitPreset({
   id: 'futurism',
@@ -60,7 +60,7 @@ export const futurism = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('futurist-vectors'),
   vibe: 'Italian Futurism: manifesto red, machine black, diagonal thrust, exploded typographic energy, and the violent speed of modern industry.',
   extraDo: [
     'Use strong uppercase headlines, hard edges, and angular/divider-driven composition to imply motion.',

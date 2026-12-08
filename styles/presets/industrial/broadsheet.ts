@@ -104,7 +104,7 @@ export const broadsheet = definePreset({
     },
     typography: {
       display: "'Playfair Display', serif",
-      body: "'Playfair Display', serif",
+      body: "'Source Serif 4', 'Playfair Display', serif",
       mono: "'IBM Plex Mono', monospace",
       headlineTransform: 'none',
       headlineTracking: '-0.02em',
@@ -112,10 +112,10 @@ export const broadsheet = definePreset({
       transitionSpeed: '160ms',
     },
     texture: {
-      kind: 'scanlines',
-      opacity: 0.25,
-      color: '#1A1817',
-      scale: '24px',
+      kind: 'paper',
+      opacity: 0.16,
+      color: '#8A7360',
+      scale: '140px',
     },
   },
   imageTreatment: {

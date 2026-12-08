@@ -43,6 +43,12 @@ export const dichroicFoil = defineKitPreset({
   weight: '600',
   tracking: '0.01em',
   texture: { kind: 'conic', opacity: 0.18, color: '#B28DFF', scale: '220px' },
+  surfaceMaterial: {
+    stageGradient:
+      'radial-gradient(circle at 20% 20%, rgba(178, 141, 255, 0.22) 0%, rgba(94, 231, 223, 0.12) 45%, #0B0910 80%)',
+    surfaceGradient:
+      'linear-gradient(135deg, rgba(34, 27, 46, 0.96) 0%, rgba(21, 17, 28, 0.98) 55%, rgba(44, 30, 62, 0.94) 100%)',
+  },
   image: {
     cssFilter: 'saturate(1.5) contrast(1.1) hue-rotate(20deg)',
     mixBlendMode: 'screen',

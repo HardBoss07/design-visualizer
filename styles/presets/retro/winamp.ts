@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -57,6 +58,7 @@ export const winamp = definePreset({
     glow: 'rgba(0,255,0,0.6)',
   },
   polarity: 'dark',
+  ornament: ornamentById('winamp-eq-bar'),
   tokens: {
     colors: {
       page: '#191B22',
@@ -114,7 +116,7 @@ export const winamp = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.25,
+      opacity: 0.14,
       color: '#64748B',
       scale: '4px',
     },

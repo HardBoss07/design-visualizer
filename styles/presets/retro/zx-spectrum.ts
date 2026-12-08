@@ -40,7 +40,7 @@ export const zxSpectrum = defineKitPreset({
   controlRadius: 0,
   borderWidth: 2,
   shadow: '0 3px 0 #000000',
-  weight: '700',
+  weight: '400',
   tracking: '0.02em',
   transform: 'uppercase',
   texture: { kind: 'checker', opacity: 0.08, color: '#4A4A4A', scale: '8px' },

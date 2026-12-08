@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,17 +114,18 @@ export const blueprint = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.5,
-      color: '#0B3D66',
+      opacity: 0.22,
+      color: '#DCEEFF',
       scale: '16px',
     },
   },
   imageTreatment: {
-    cssFilter: 'grayscale(0.9) contrast(1.2)',
-    mixBlendMode: 'multiply',
-    overlay: 'dots',
-    overlayOpacity: 0.24,
+    cssFilter: 'grayscale(1) contrast(1.3) brightness(1.05)',
+    mixBlendMode: 'screen',
+    overlay: 'grid',
+    overlayOpacity: 0.16,
     overlays: true,
   },
+  ornament: ornamentById('stencil-batch-mark'),
   aiDirectives: ai,
 });

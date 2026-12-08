@@ -19,8 +19,8 @@ export const frutigerMetro = defineKitPreset({
   },
   fontsLabel: 'Frutiger + Segoe UI',
   rulesLabel: '1px gloss edge // 14px card radius // cyan vector flourish',
-  display: "'Frutiger', 'Segoe UI', sans-serif",
-  body: "'Frutiger', 'Segoe UI', sans-serif",
+  display: "'Frutiger', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+  body: "'Frutiger', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
   mono: "'Consolas', monospace",
   polarity: 'light',
   colors: {
@@ -43,6 +43,10 @@ export const frutigerMetro = defineKitPreset({
   weight: '600',
   tracking: '0em',
   texture: { kind: 'radial', opacity: 0.12, color: '#7AD7F0', scale: '260px' },
+  surfaceMaterial: {
+    stageGradient: 'linear-gradient(135deg, #F2F8FC 0%, #D9EFFB 60%, #E7F9EC 100%)',
+    surfaceGradient: 'linear-gradient(180deg, #FFFFFF 0%, #EAF6FC 100%)',
+  },
   image: {
     cssFilter: 'saturate(1.2) contrast(1.02) brightness(1.03)',
     mixBlendMode: 'normal',

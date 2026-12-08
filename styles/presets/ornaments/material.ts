@@ -133,4 +133,110 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     cssRules:
       '.dv-ornament[data-ornament="groove-rings"] { right: 14px; bottom: 14px; width: 100px; height: 100px; opacity: 0.8; }\n.dv-ornament[data-ornament="groove-rings"] svg { width: 100px; height: 100px; }',
   },
+  {
+    id: 'clay-pill-puff',
+    name: 'Soft Claymorphic Capsule',
+    placement: 'hero-badge',
+    description:
+      'Inflated matte silicone pill with specular top highlight and deep cushioned outer shadow.',
+    svgMarkup:
+      '<svg viewBox="0 0 96 40" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="88" height="28" rx="14" fill="#A5B4FC"/><rect x="10" y="9" width="76" height="10" rx="5" fill="#E0E7FF" opacity="0.72"/><circle cx="24" cy="20" r="6" fill="#F472B6"/><rect x="38" y="17" width="38" height="6" rx="3" fill="#4338CA"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="clay-pill-puff"] { top: 12px; right: 14px; width: 96px; height: 40px; }\n.dv-ornament[data-ornament="clay-pill-puff"] svg { width: 96px; height: 40px; }',
+  },
+  {
+    id: 'neumorphic-dial',
+    name: 'Extruded Soft-UI Dial',
+    placement: 'hero-badge',
+    description:
+      'Circular extruded matte hardware dial matching the stage surface with recessed indicator dot.',
+    svgMarkup:
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#E4E9F0" stroke="#FFFFFF" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="#DCE2EC" stroke="#B8C2D1" stroke-width="1.5"/><circle cx="40" cy="24" r="3.5" fill="#4F46E5"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="neumorphic-dial"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="neumorphic-dial"] svg { width: 64px; height: 64px; }',
+  },
+  {
+    id: 'riso-reg-marks',
+    name: 'Riso Spot-Ink Registration',
+    placement: 'card-corners',
+    description: 'Misregistered fluorescent-pink and soy-blue Risograph drum alignment crosshairs.',
+    svgMarkup:
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="1.5"><circle cx="30" cy="30" r="14" stroke="#FF48B0"/><path d="M30 8 V52 M8 30 H52" stroke="#FF48B0"/><circle cx="34" cy="34" r="14" stroke="#0078BF"/><path d="M34 12 V56 M12 34 H56" stroke="#0078BF"/></g></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="riso-reg-marks"] { right: 14px; bottom: 14px; width: 64px; height: 64px; opacity: 0.85; }\n.dv-ornament[data-ornament="riso-reg-marks"] svg { width: 64px; height: 64px; }',
+  },
+  {
+    id: 'pipboy-vats-reticle',
+    name: 'V.A.T.S. Phosphor Reticle',
+    placement: 'hero-badge',
+    description: 'CRT emerald targeting brackets and segmented Vault-Tec condition bar.',
+    svgMarkup:
+      '<svg viewBox="0 0 88 44" xmlns="http://www.w3.org/2000/svg"><path d="M8 14 V6 H22 M66 6 H80 V14 M8 30 V38 H22 M66 38 H80 V30" fill="none" stroke="#39FF6A" stroke-width="2"/><g fill="#39FF6A"><rect x="18" y="18" width="12" height="8"/><rect x="33" y="18" width="12" height="8"/><rect x="48" y="18" width="12" height="8"/></g><rect x="63" y="18" width="8" height="8" fill="#14532D"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="pipboy-vats-reticle"] { top: 12px; right: 14px; width: 88px; height: 44px; }\n.dv-ornament[data-ornament="pipboy-vats-reticle"] svg { width: 88px; height: 44px; }',
+  },
+  {
+    id: 'vaporwave-bust-win',
+    name: 'Vaporwave Chrome Window',
+    placement: 'window-bar',
+    description:
+      'Win95 window bar tinted in sunset magenta-to-cyan gradient with crisp pixel window gadgets.',
+    svgMarkup:
+      '<svg viewBox="0 0 52 16" xmlns="http://www.w3.org/2000/svg"><g fill="#E2D9EC" stroke="#2D1B4E" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M5 11 H11 M22 4 H29 V11 H22 Z M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#2D1B4E" stroke-width="1.4"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="vaporwave-bust-win"] { height: 26px; padding: 0 8px 0 12px; background: linear-gradient(90deg, #FF71CE 0%, #B967FF 52%, #01CDFE 100%); border-bottom: 2px solid #2D1B4E; color: #FFFFFF; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }\n.dv-ornament[data-ornament="vaporwave-bust-win"]::before { content: "A E S T H E T I C . E X E"; white-space: nowrap; }\n.dv-ornament[data-ornament="vaporwave-bust-win"] svg { width: 52px; height: 16px; flex-shrink: 0; }',
+  },
+  {
+    id: 'solarpunk-leaf-panel',
+    name: 'Solarpunk Leaf Cell',
+    placement: 'hero-badge',
+    description:
+      'Organic Art Nouveau solar-cell leaf vein medallion combining terracotta brass and botanical green.',
+    svgMarkup:
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#ECFDF5" stroke="#166534" stroke-width="2"/><path d="M18 44 Q18 18 46 18 Q46 46 18 44 Z" fill="#15803D"/><path d="M18 44 L44 20 M28 34 L28 24 M34 28 L42 28" stroke="#FDE047" stroke-width="2" fill="none"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="solarpunk-leaf-panel"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="solarpunk-leaf-panel"] svg { width: 64px; height: 64px; }',
+  },
+  {
+    id: 'acid-chrome-shard',
+    name: 'Acid Tribal Starburst',
+    placement: 'hero-badge',
+    description: 'Sharp neo-Y2K chrome-rimmed four-point acid starburst floating over obsidian.',
+    svgMarkup:
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 2 L38 26 L62 32 L38 38 L32 62 L26 38 L2 32 L26 26 Z" fill="#CCFF00" stroke="#0B0B0D" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#0B0B0D"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="acid-chrome-shard"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="acid-chrome-shard"] svg { width: 64px; height: 64px; }',
+  },
+  {
+    id: 'geocities-counter',
+    name: '1998 LCD Hit Counter',
+    placement: 'hero-badge',
+    description:
+      'Retro beveled web counter displaying glowing green visitor digits inside a slate frame.',
+    svgMarkup:
+      '<svg viewBox="0 0 112 28" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="110" height="26" fill="#090D0B" stroke="#9CA3AF" stroke-width="2"/><g fill="#22C55E"><rect x="8" y="6" width="10" height="16"/><rect x="23" y="6" width="10" height="16"/><rect x="38" y="6" width="10" height="16"/><rect x="53" y="6" width="10" height="16"/><rect x="68" y="6" width="10" height="16"/></g><circle cx="94" cy="14" r="5" fill="#FACC15"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="geocities-counter"] { top: 12px; right: 14px; width: 112px; height: 28px; }\n.dv-ornament[data-ornament="geocities-counter"] svg { width: 112px; height: 28px; }',
+  },
+  {
+    id: 'y2k-chrome-pill',
+    name: 'Y2K Gel Chrome Capsule',
+    placement: 'hero-badge',
+    description:
+      'Early-2000s brushed-silver and Bondi-blue gel pill emblem with crisp specular bar.',
+    svgMarkup:
+      '<svg viewBox="0 0 104 34" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="y2k-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect x="2" y="4" width="100" height="26" rx="13" fill="url(#y2k-g)" stroke="#CBD5E1" stroke-width="2"/><rect x="10" y="7" width="84" height="7" rx="3.5" fill="#FFFFFF" opacity="0.65"/><circle cx="20" cy="17" r="4" fill="#FFFFFF"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="y2k-chrome-pill"] { top: 12px; right: 14px; width: 104px; height: 34px; }\n.dv-ornament[data-ornament="y2k-chrome-pill"] svg { width: 104px; height: 34px; }',
+  },
+  {
+    id: 'eink-folio-mark',
+    name: 'Carta Folio Crop Mark',
+    placement: 'stage-margin',
+    description: 'Hairline page folio corner bracket inspired by E Ink Carta book-reader margins.',
+    svgMarkup:
+      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 H38 V6" fill="none" stroke="#3B3A36" stroke-width="1.5"/><rect x="14" y="24" width="16" height="6" fill="#3B3A36"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="eink-folio-mark"] { right: 16px; bottom: 16px; width: 44px; height: 44px; opacity: 0.7; }\n.dv-ornament[data-ornament="eink-folio-mark"] svg { width: 44px; height: 44px; }',
+  },
 ];

@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -46,7 +47,7 @@ export const acid = definePreset({
     excerpt:
       'Blending corporate vector iconography, Japanese katakana barcodes, and high-voltage rave flyers into sleek futuristic brand systems.',
   },
-  fontsLabel: 'Syne + Space Grotesk + IBM Plex Mono',
+  fontsLabel: 'Rubik Glitch / Syne + Space Grotesk + IBM Plex Mono',
   rulesLabel: '1px solid #CCFF00 // Radius: 12px // Chrome gradient + magenta drop',
   iconStyle: {
     stroke: 2,
@@ -104,19 +105,26 @@ export const acid = definePreset({
       },
     },
     typography: {
-      display: "'Syne', sans-serif",
+      display: "'Rubik Glitch', 'Syne', sans-serif",
       body: "'Space Grotesk', sans-serif",
       mono: "'IBM Plex Mono', monospace",
       headlineTransform: 'uppercase',
       headlineTracking: '-0.02em',
-      headlineWeight: '800',
+      headlineWeight: '400',
       transitionSpeed: '200ms',
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.45,
+      opacity: 0.18,
       color: '#CCFF00',
       scale: '32px',
+    },
+    surfaceMaterial: {
+      backdropBlur: 'blur(10px)',
+      stageGradient:
+        'radial-gradient(circle at 80% 15%, rgba(255, 0, 170, 0.22) 0%, rgba(204, 255, 0, 0.08) 45%, #0D0D12 80%)',
+      surfaceGradient:
+        'linear-gradient(180deg, rgba(34, 34, 48, 0.92) 0%, rgba(18, 18, 28, 0.96) 100%)',
     },
   },
   imageTreatment: {
@@ -126,5 +134,6 @@ export const acid = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('acid-chrome-shard'),
   aiDirectives: ai,
 });

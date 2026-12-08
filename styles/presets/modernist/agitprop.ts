@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,7 +114,7 @@ export const agitprop = definePreset({
     },
     texture: {
       kind: 'conic',
-      opacity: 0.85,
+      opacity: 0.24,
       color: '#D92323',
       scale: '40px',
     },
@@ -125,5 +126,6 @@ export const agitprop = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('constructivist-wedge'),
   aiDirectives: ai,
 });

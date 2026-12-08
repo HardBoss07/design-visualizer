@@ -40,7 +40,7 @@ export const arcadeCabinet = defineKitPreset({
   controlRadius: 3,
   borderWidth: 3,
   shadow: '0 0 18px rgba(255,42,109,0.28)',
-  weight: '700',
+  weight: '400',
   tracking: '0.04em',
   transform: 'uppercase',
   texture: { kind: 'scanlines', opacity: 0.2, color: '#3A2A55', scale: '4px' },

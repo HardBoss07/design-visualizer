@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const eink = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('eink-folio-mark'),
   tokens: {
     colors: {
       page: '#F4F1EA',

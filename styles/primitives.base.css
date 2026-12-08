@@ -9,6 +9,7 @@
   position: relative;
   min-height: 100%;
   background-color: var(--ds-bg-page);
+  background-image: var(--ds-stage-gradient, none);
   color: var(--ds-text-primary);
   font-family: var(--ds-font-body);
   overflow-wrap: break-word;
@@ -55,6 +56,9 @@
 
 .ds-surface {
   background-color: var(--ds-card-bg);
+  background-image: var(--ds-surface-gradient, none);
+  -webkit-backdrop-filter: var(--ds-backdrop-blur, none);
+  backdrop-filter: var(--ds-backdrop-blur, none);
   border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color);
   border-radius: var(--ds-card-radius);
   corner-shape: var(--ds-card-corner-shape);
@@ -64,6 +68,9 @@
 
 .ds-surface-alt {
   background-color: var(--ds-bg-surface-alt);
+  background-image: var(--ds-surface-gradient, none);
+  -webkit-backdrop-filter: var(--ds-backdrop-blur, none);
+  backdrop-filter: var(--ds-backdrop-blur, none);
   border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-border-color);
   border-radius: var(--ds-card-radius);
   corner-shape: var(--ds-card-corner-shape);

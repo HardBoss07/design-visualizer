@@ -1,3 +1,5 @@
+import type { ParsedThemeUrlState } from '@/lib/theme-url';
+import type { SavedCustomTheme } from '@/store/saved-themes';
 import type {
   ColorAdjust,
   DeepPartial,
@@ -8,15 +10,23 @@ import type {
   ThemeTokens,
 } from '@/types/theme';
 
+/** Switchable preview stage page archetypes. */
+export type PreviewPageId = 'specimen' | 'dashboard' | 'editorial' | 'landing';
+
+/** In-memory workbench state driving the active aesthetic, inspector, and preview stage. */
 export interface WorkbenchState {
   urlHydrated: boolean;
+  hashHydrated: boolean;
   activePresetId: string;
+  /** Deterministic 10-character seed when a generated hybrid theme is active. */
+  randomSeed: string | null;
   /** A synthesized theme that is not part of the static preset registry. */
   customPreset: ThemePreset | null;
   overrides: DeepPartial<ThemeTokens>;
   polarity: Polarity;
   colorAdjust: ColorAdjust;
   activeSampleUrl: string;
+  activePreviewPage: PreviewPageId;
   textureVisible: boolean;
   ornamentsEnabled: boolean;
   /** When true the stage locks into Inspect mode so plain clicks select elements. */
@@ -28,12 +38,15 @@ export interface WorkbenchState {
   highlightTargets: boolean;
 }
 
+/** Discriminated union of all state transitions supported by the workbench reducer. */
 export type WorkbenchAction =
-  | { type: 'hydrateFromUrl'; style: string | null }
+  | { type: 'hydrateFromUrl'; parsed: ParsedThemeUrlState; hasHashDiff?: boolean }
+  | { type: 'hydrateHashOverrides'; overrides: DeepPartial<ThemeTokens> | null }
   | { type: 'selectPreset'; id: string }
   | { type: 'stepPreset'; direction: 1 | -1 }
   | { type: 'shuffle' }
-  | { type: 'generateRandom'; preset: ThemePreset }
+  | { type: 'generateRandom'; preset: ThemePreset; seed: string | null }
+  | { type: 'loadSavedTheme'; saved: SavedCustomTheme }
   | { type: 'setOverride'; path: readonly string[]; value: unknown }
   | { type: 'resetLeaf'; path: readonly string[] }
   | { type: 'resetAll' }
@@ -42,6 +55,7 @@ export type WorkbenchAction =
   | { type: 'setColorAdjust'; patch: Partial<ColorAdjust> }
   | { type: 'resetColorAdjust' }
   | { type: 'setSample'; url: string }
+  | { type: 'setPreviewPage'; page: PreviewPageId }
   | { type: 'toggleTexture' }
   | { type: 'toggleOrnaments' }
   | { type: 'toggleInspectMode' }
@@ -51,12 +65,16 @@ export type WorkbenchAction =
   | { type: 'setForcedState'; previewState: PreviewState }
   | { type: 'toggleHighlightTargets' };
 
+/** Public context and hook contract consumed by workbench controls and preview components. */
 export interface WorkbenchContextValue {
   state: WorkbenchState;
   preset: ThemePreset;
   tokens: ThemeTokens;
   baseTokens: ThemeTokens;
+  /** Resolved un-inverted tokens including `colorAdjust` for diff serialization & saving. */
+  customizedTokens: ThemeTokens;
   overrideCount: number;
+  hasCustomModifications: boolean;
   inspectMode: boolean;
   isShiftHeld: boolean;
   /** True when either Inspect mode is toggled on or Shift is held. */
@@ -65,6 +83,7 @@ export interface WorkbenchContextValue {
   stepPreset: (direction: 1 | -1) => void;
   shuffle: () => void;
   generateRandomAesthetic: () => void;
+  loadSavedTheme: (saved: SavedCustomTheme) => void;
   setOverride: (path: readonly string[], value: unknown) => void;
   resetLeaf: (path: readonly string[]) => void;
   resetAll: () => void;
@@ -73,6 +92,7 @@ export interface WorkbenchContextValue {
   setColorAdjust: (patch: Partial<ColorAdjust>) => void;
   resetColorAdjust: () => void;
   setSample: (url: string) => void;
+  setPreviewPage: (page: PreviewPageId) => void;
   toggleTexture: () => void;
   toggleOrnaments: () => void;
   toggleInspectMode: () => void;
@@ -81,4 +101,5 @@ export interface WorkbenchContextValue {
   setForcedPreviewState: (previewState: PreviewState) => void;
   toggleHighlightTargets: () => void;
   hasOverride: (path: readonly string[]) => boolean;
+  getShareableUrl: (baseUrl?: string) => string;
 }

@@ -37,6 +37,7 @@ export const mediterraneanTerracotta = defineKitPreset({
     border: '#A98A66',
   },
   cardRadius: 16,
+  cardCorners: { tl: '24px', tr: '24px', br: '10px', bl: '10px' },
   controlRadius: 10,
   borderWidth: 1,
   shadow: '0 2px 0 rgba(74,46,30,0.14)',

@@ -19,8 +19,9 @@ export const arcoTdesign = defineKitPreset({
   },
   fontsLabel: 'PingFang SC / Inter + Source Han Sans / Inter + JetBrains Mono',
   rulesLabel: '1px token border // 4px radius // modular SaaS panels',
-  display: "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
-  body: "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
+  display:
+    "'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
+  body: "'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
   mono: "'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace",
   polarity: 'light',
   colors: {
@@ -41,7 +42,7 @@ export const arcoTdesign = defineKitPreset({
   borderWidth: 1,
   borderStyle: 'solid',
   shadow: '0 1px 2px rgba(0,0,0,0.06)',
-  weight: '600',
+  weight: '700',
   tracking: '0',
   transform: 'none',
   texture: { kind: 'none', opacity: 0, color: '#000000', scale: '0px' },

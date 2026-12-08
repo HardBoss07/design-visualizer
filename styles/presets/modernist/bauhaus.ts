@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,9 +114,9 @@ export const bauhaus = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.95,
+      opacity: 0.18,
       color: '#D92B2B',
-      scale: '40px',
+      scale: '48px',
     },
   },
   imageTreatment: {
@@ -125,5 +126,6 @@ export const bauhaus = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('bauhaus-triad'),
   aiDirectives: ai,
 });

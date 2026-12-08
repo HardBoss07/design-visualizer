@@ -24,6 +24,7 @@
   display: block;
 }
 
-.dv-ornament > * {
+.dv-ornament,
+.dv-ornament * {
   pointer-events: none;
 }

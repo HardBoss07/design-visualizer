@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const risograph = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('riso-reg-marks'),
   tokens: {
     colors: {
       page: '#F6F3EB',
@@ -113,9 +115,9 @@ export const risograph = definePreset({
     },
     texture: {
       kind: 'halftone',
-      opacity: 0.4,
+      opacity: 0.18,
       color: '#FF48B0',
-      scale: '8px',
+      scale: '10px',
     },
   },
   imageTreatment: {

@@ -2,12 +2,14 @@ import { corners, definePreset } from '@/styles/presets/_factory';
 import type {
   AiDirectives,
   Category,
+  CornerRadii,
   CornerShapeOption,
   EditorialContent,
   IconStyle,
   ImageTreatment,
   Polarity,
   PresetOrnament,
+  SurfaceMaterial,
   TextureShader,
   ThemeColors,
 } from '@/types/theme';
@@ -32,6 +34,7 @@ export interface KitPresetInput {
   colors: Omit<ThemeColors, 'success' | 'warning' | 'danger'> &
     Partial<Pick<ThemeColors, 'success' | 'warning' | 'danger'>>;
   cardRadius: number;
+  cardCorners?: Partial<CornerRadii>;
   controlRadius?: number;
   borderWidth?: number;
   borderStyle?: string;
@@ -40,7 +43,9 @@ export interface KitPresetInput {
   weight?: string;
   tracking?: string;
   transform?: 'uppercase' | 'none';
+  transitionSpeed?: string;
   texture: TextureShader;
+  surfaceMaterial?: Partial<SurfaceMaterial>;
   image: ImageTreatment;
   icon?: Partial<IconStyle>;
   ornament: PresetOrnament;
@@ -133,11 +138,12 @@ export function defineKitPreset(input: KitPresetInput) {
         headlineTransform: input.transform ?? 'none',
         headlineTracking: input.tracking ?? '0',
         headlineWeight: input.weight ?? '700',
-        transitionSpeed: '160ms',
+        transitionSpeed: input.transitionSpeed ?? '160ms',
       },
       texture: input.texture,
+      surfaceMaterial: input.surfaceMaterial,
       geometry: {
-        card: { radius: corners(`${radius}px`), ...shared },
+        card: { radius: { ...corners(`${radius}px`), ...input.cardCorners }, ...shared },
         buttonPrimary: { radius: corners(`${control}px`), ...shared },
         buttonSecondary: { radius: corners(`${control}px`), ...shared },
         badge: { radius: corners(`${Math.min(control, 8)}px`), ...shared },

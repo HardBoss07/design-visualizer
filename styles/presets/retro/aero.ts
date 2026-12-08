@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -57,6 +58,7 @@ export const aero = definePreset({
     glow: 'rgba(2,132,199,0.4)',
   },
   polarity: 'light',
+  ornament: ornamentById('aero-glass-orb'),
   tokens: {
     colors: {
       page: '#7DD3FC',
@@ -114,9 +116,15 @@ export const aero = definePreset({
     },
     texture: {
       kind: 'radial',
-      opacity: 0.3,
+      opacity: 0.16,
       color: '#A7F3D0',
-      scale: '40px',
+      scale: '48px',
+    },
+    surfaceMaterial: {
+      backdropBlur: 'blur(16px) saturate(1.4)',
+      stageGradient: 'linear-gradient(160deg, #38BDF8 0%, #BAE6FD 52%, #A7F3D0 100%)',
+      surfaceGradient:
+        'linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 246, 255, 0.78) 100%)',
     },
   },
   imageTreatment: {

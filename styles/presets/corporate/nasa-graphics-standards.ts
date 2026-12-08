@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const nasaGraphicsStandards = defineKitPreset({
   id: 'nasa-graphics-standards',
@@ -19,8 +19,8 @@ export const nasaGraphicsStandards = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Nimbus Sans + IBM Plex Mono',
   rulesLabel: '2px rule // 0px radius // modular aerospace grid',
-  display: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  body: "'Nimbus Sans', 'Helvetica Neue', Arial, sans-serif",
+  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
+  body: "'Nimbus Sans', 'Helvetica Neue', 'Inter', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const nasaGraphicsStandards = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('nasa-worm-rule'),
   vibe: 'NASA Graphics Standards Manual: worm-era red, stark black-and-white modularity, Helvetica precision, and aerospace institutional confidence.',
   extraDo: [
     'Use strict modular spacing and bold horizontal rules; every element should feel mission-documented.',

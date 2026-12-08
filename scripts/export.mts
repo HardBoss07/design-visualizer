@@ -8,154 +8,19 @@ import { compileHtmlDocument } from '@/lib/compilers/to-html';
 import { compileStylesheet } from '@/lib/compilers/to-stylesheet';
 import { compileTailwind } from '@/lib/compilers/to-tailwind';
 import { DEFAULT_SAMPLE_URL } from '@/lib/samples';
-import { ORIGINAL_ORNAMENT_IDS, ornamentById } from '@/styles/presets/ornaments';
-import { PRESETS, findPresetById } from '@/styles/registry';
+import { findPresetById, PRESETS } from '@/styles/registry';
 import { NO_ORNAMENT, type Polarity, type PresetOrnament, type ThemePreset } from '@/types/theme';
-
-type ExportFormat = 'svg' | 'html' | 'css' | 'tailwind' | 'design' | 'zip';
-type PolarityMode = 'author' | 'light' | 'dark' | 'both';
-
-const DEFAULT_FORMATS: readonly ExportFormat[] = ['svg', 'html', 'css', 'tailwind', 'design'];
-
-const HELP_TEXT = `Usage: npm run export -- [options]
-
-Targets:
-  -p, --preset <id>        Export specific preset(s) (repeatable or comma-separated)
-      --all                Export all 100 presets
-      --ornamented         Export all presets that have an active ornament
-  -o, --ornaments          Export all ornament SVGs + visual contact sheet (index.html)
-      --ornament <id>      Export specific ornament SVG(s) by ID (repeatable or comma-separated)
-
-Options:
-  -f, --formats <list>     Comma-separated: svg,html,css,tailwind,design,zip
-                           (default: svg,html,css,tailwind,design)
-      --polarity <mode>    author | light | dark | both (default: author)
-      --no-ornaments       Disable ornaments when compiling preset exports
-      --out <dir>          Output directory (default: ./exports)
-      --list               Print all preset IDs and ornament IDs
-  -h, --help               Show this help message
-
-Examples:
-  npm run export -- --ornaments
-  npm run export -- --preset windows-95 --preset mac-os-aqua
-  npm run export -- --preset zx-spectrum --formats css,tailwind,design
-  npm run export -- --ornamented --polarity both --formats html,zip
-  npm run export -- --all --formats zip --out dist/design-systems
-`;
-
-function splitCsv(values: string[] | undefined): string[] {
-  if (!values) return [];
-  return values
-    .flatMap((entry) => entry.split(','))
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-}
-
-function collectAllOrnaments(): Map<string, PresetOrnament> {
-  const map = new Map<string, PresetOrnament>();
-  for (const id of Object.values(ORIGINAL_ORNAMENT_IDS)) {
-    const ornament = ornamentById(id);
-    if (ornament.id !== 'none') map.set(ornament.id, ornament);
-  }
-  for (const preset of PRESETS) {
-    if (preset.ornament.id !== 'none') map.set(preset.ornament.id, preset.ornament);
-  }
-  return new Map([...map.entries()].sort(([a], [b]) => a.localeCompare(b)));
-}
-
-function parseFormats(raw: string[] | undefined): Set<ExportFormat> {
-  const items = splitCsv(raw);
-  if (items.length === 0) return new Set<ExportFormat>(DEFAULT_FORMATS);
-
-  const selected = new Set<ExportFormat>();
-  for (const item of items) {
-    if (item === 'all') {
-      for (const fmt of DEFAULT_FORMATS) selected.add(fmt);
-      continue;
-    }
-    if (!['svg', 'html', 'css', 'tailwind', 'design', 'zip'].includes(item)) {
-      throw new Error(
-        `Unknown format "${item}". Valid formats: svg, html, css, tailwind, design, zip`,
-      );
-    }
-    selected.add(item as ExportFormat);
-  }
-  return selected;
-}
-
-function parsePolarity(raw: string | undefined): PolarityMode {
-  const value = (raw ?? 'author').trim();
-  if (value === 'author' || value === 'light' || value === 'dark' || value === 'both') {
-    return value;
-  }
-  throw new Error(`Unknown polarity "${value}". Valid modes: author, light, dark, both`);
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-function toStandaloneSvg(svgMarkup: string): string {
-  const trimmed = svgMarkup.trim();
-  const withXmlns = trimmed.includes('xmlns=')
-    ? trimmed
-    : trimmed.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${withXmlns}\n`;
-}
-
-function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]): string {
-  const cards = ornaments
-    .map(
-      (item) => `<article class="card">
-  <header class="meta">
-    <div>
-      <h2>${escapeHtml(item.name)}</h2>
-      <code>${escapeHtml(item.id)}.svg</code>
-    </div>
-    <span class="badge">${escapeHtml(item.placement)}</span>
-  </header>
-  <div class="preview">${item.svgMarkup}</div>
-  <p>${escapeHtml(item.description)}</p>
-</article>`,
-    )
-    .join('\n');
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Design Visualizer - Ornament SVGs (${ornaments.length})</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px; font-family: system-ui, sans-serif; background: #0d0e11; color: #e6e8ec; }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    .sub { margin: 0 0 24px; color: #9aa0aa; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .card { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #16181d; border: 1px solid #2a2e37; }
-    .meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    h2 { margin: 0 0 4px; font-size: 0.95rem; }
-    code { font-size: 0.78rem; color: #8ab4f8; }
-    .badge { padding: 2px 7px; font-size: 0.72rem; font-family: monospace; background: #232731; border: 1px solid #383e4c; white-space: nowrap; }
-    .preview { display: grid; place-items: center; min-height: 128px; padding: 16px; background-color: #1e2128; background-image: radial-gradient(#343946 1px, transparent 1px); background-size: 12px 12px; border: 1px solid #2a2e37; }
-    .preview svg { max-width: 100%; max-height: 120px; width: auto; height: auto; display: block; }
-    p { margin: 0; font-size: 0.82rem; line-height: 1.45; color: #b0b6c2; }
-  </style>
-</head>
-<body>
-  <h1>Authored Ornament SVGs</h1>
-  <p class="sub">${ornaments.length} standalone vector ornaments exported from Design Visualizer.</p>
-  <main class="grid">
-${cards}
-  </main>
-</body>
-</html>
-`;
-}
+import {
+  buildOrnamentContactSheet,
+  collectAllOrnaments,
+  EXPORT_HELP_TEXT,
+  type ExportFormat,
+  type PolarityMode,
+  parseExportFormats,
+  parsePolarityMode,
+  splitCsvFlag,
+  toStandaloneSvg,
+} from './export-helpers';
 
 async function exportPreset(
   preset: ThemePreset,
@@ -221,6 +86,18 @@ async function exportPreset(
   }
 }
 
+function printCatalogList(allOrnaments: ReadonlyMap<string, PresetOrnament>): void {
+  console.log(`Presets (${PRESETS.length}):`);
+  for (const preset of PRESETS) {
+    const tag = preset.ornament.id === 'none' ? '' : ` [${preset.ornament.id}]`;
+    console.log(`  #${preset.number} ${preset.id}${tag}`);
+  }
+  console.log(`\nOrnaments (${allOrnaments.size}):`);
+  for (const ornament of allOrnaments.values()) {
+    console.log(`  ${ornament.id.padEnd(22)} (${ornament.placement}) - ${ornament.name}`);
+  }
+}
+
 const { values } = parseArgs({
   options: {
     preset: { type: 'string', short: 'p', multiple: true },
@@ -238,27 +115,18 @@ const { values } = parseArgs({
 });
 
 if (values.help) {
-  console.log(HELP_TEXT);
+  console.log(EXPORT_HELP_TEXT);
   process.exit(0);
 }
 
 const allOrnaments = collectAllOrnaments();
-
 if (values.list) {
-  console.log(`Presets (${PRESETS.length}):`);
-  for (const preset of PRESETS) {
-    const tag = preset.ornament.id === 'none' ? '' : ` [${preset.ornament.id}]`;
-    console.log(`  #${preset.number} ${preset.id}${tag}`);
-  }
-  console.log(`\nOrnaments (${allOrnaments.size}):`);
-  for (const ornament of allOrnaments.values()) {
-    console.log(`  ${ornament.id.padEnd(22)} (${ornament.placement}) - ${ornament.name}`);
-  }
+  printCatalogList(allOrnaments);
   process.exit(0);
 }
 
-const requestedPresets = splitCsv(values.preset);
-const requestedOrnaments = splitCsv(values.ornament);
+const requestedPresets = splitCsvFlag(values.preset);
+const requestedOrnaments = splitCsvFlag(values.ornament);
 const hasTarget =
   values.all ||
   values.ornamented ||
@@ -267,12 +135,12 @@ const hasTarget =
   requestedOrnaments.length > 0;
 
 if (!hasTarget) {
-  console.log(HELP_TEXT);
+  console.log(EXPORT_HELP_TEXT);
   process.exit(0);
 }
 
-const formats = parseFormats(values.formats);
-const polarityMode = parsePolarity(values.polarity);
+const formats = parseExportFormats(values.formats);
+const polarityMode = parsePolarityMode(values.polarity);
 const ornamentsEnabled = !values['no-ornaments'];
 const outRoot = resolve(process.cwd(), values.out ?? 'exports');
 

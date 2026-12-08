@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { baroqueRococo } from './baroque-rococo';
 import { byzantineMosaic } from './byzantine-mosaic';
 import { celestialAstrolabe } from './celestial-astrolabe';

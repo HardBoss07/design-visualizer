@@ -113,7 +113,7 @@ export const dazzle = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.85,
+      opacity: 0.26,
       color: '#111111',
       scale: '36px',
     },

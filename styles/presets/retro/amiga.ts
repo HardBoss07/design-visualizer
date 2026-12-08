@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,11 +57,12 @@ export const amiga = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('amiga-titlebar'),
   tokens: {
     colors: {
-      page: '#0055AA',
+      page: '#004A94',
       surface: '#0055AA',
-      surfaceAlt: '#FFFFFF',
+      surfaceAlt: '#003E7E',
       inset: '#000000',
       textPrimary: '#FFFFFF',
       textSecondary: '#FF8800',

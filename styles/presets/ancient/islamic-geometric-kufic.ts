@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const islamicGeometricKufic = defineKitPreset({
   id: 'islamic-geometric-kufic',
@@ -17,10 +17,10 @@ export const islamicGeometricKufic = defineKitPreset({
     excerpt:
       'Islamic ornament replaces figuration with mathematical tessellation and sacred script. Repeating star polygons and Kufic borders signal unity, intellect, and craft.',
   },
-  fontsLabel: 'Cinzel + Noto Naskh Arabic + IBM Plex Mono',
+  fontsLabel: 'Reem Kufi + Noto Naskh Arabic + IBM Plex Mono',
   rulesLabel: '1px inlaid rule // 2px radius // girih tile panels',
-  display: "'Cinzel', 'Times New Roman', serif",
-  body: "'Noto Sans', 'Segoe UI', sans-serif",
+  display: "'Reem Kufi', 'Cinzel', sans-serif",
+  body: "'Noto Naskh Arabic', 'Noto Sans', serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
   colors: {
@@ -41,7 +41,7 @@ export const islamicGeometricKufic = defineKitPreset({
   borderWidth: 1,
   borderStyle: 'solid',
   shadow: '0 1px 0 rgba(30,42,42,0.08)',
-  weight: '600',
+  weight: '700',
   tracking: '0.05em',
   transform: 'uppercase',
   texture: { kind: 'grid', opacity: 0.1, color: '#1F6A6A', scale: '24px' },
@@ -60,7 +60,7 @@ export const islamicGeometricKufic = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('kufic-cartouche'),
   vibe: 'Islamic geometric and Kufic ornament: girih tessellation, lapis and teal tile, gilded restraint, and aniconic mathematical harmony.',
   extraDo: [
     'Use crisp geometric borders and repeated panel rhythms to evoke tilework and strapwork.',

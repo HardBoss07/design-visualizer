@@ -19,8 +19,8 @@ export const ibmThinkpad = defineKitPreset({
   },
   fontsLabel: 'Helvetica Now + IBM Plex Mono',
   rulesLabel: '2px matte edge // 4px card radius // red TrackPoint accent',
-  display: "'Helvetica Neue', Helvetica, sans-serif",
-  body: "'Helvetica Neue', Helvetica, sans-serif",
+  display: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
+  body: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'dark',
   colors: {

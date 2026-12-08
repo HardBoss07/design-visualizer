@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const vhs = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('vhs-osd-play'),
   tokens: {
     colors: {
       page: '#18181B',
@@ -113,7 +115,7 @@ export const vhs = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.3,
+      opacity: 0.14,
       color: '#E11D48',
       scale: '8px',
     },

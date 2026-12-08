@@ -1,29 +1,48 @@
 /**
  * Interactive state, corner-shape and inspection types.
- * Kept separate from theme.ts so both files stay focused and under the
- * repository's 250-line limit.
+ * Kept separate from theme.ts so every type file stays focused and compact.
  */
 
+/** Named corner silhouette presets applied to component geometry. */
 export type CornerShape =
-  'sharp' | 'subtle' | 'rounded' | 'pill' | 'circle' | 'squircle' | 'chamfer' | 'notched';
+  | 'sharp'
+  | 'subtle'
+  | 'rounded'
+  | 'pill'
+  | 'circle'
+  | 'squircle'
+  | 'chamfer'
+  | 'notched';
 
-/** "custom" keeps the authored four-corner radii. */
+/** Corner shape selection where `"custom"` keeps the authored four-corner radii. */
 export type CornerShapeOption = CornerShape | 'custom';
 
+/** CSS border-style values supported by component controls. */
 export type BorderStyle =
-  'solid' | 'dashed' | 'dotted' | 'double' | 'groove' | 'ridge' | 'inset' | 'outset' | 'none';
+  | 'solid'
+  | 'dashed'
+  | 'dotted'
+  | 'double'
+  | 'groove'
+  | 'ridge'
+  | 'inset'
+  | 'outset'
+  | 'none';
 
+/** Named border width preset key. */
 export type BorderWidthKey = 'none' | 'hairline' | 'medium' | 'thick' | 'heavy';
 
+/** Hover interaction style tokens for a component family. */
 export interface StateStyle {
   bg: string;
   text: string;
   border: string;
   shadow: string;
-  /** Optional transform applied on hover, e.g. "translateY(-1px)". */
+  /** Optional CSS transform applied on hover, such as `"translateY(-1px)"`. */
   scaleOrOffset?: string;
 }
 
+/** Active/pressed interaction style tokens for a component family. */
 export interface PressedStateStyle {
   bg: string;
   text: string;
@@ -31,6 +50,7 @@ export interface PressedStateStyle {
   shadow: string;
 }
 
+/** Fill, ink, border, and indicator colors for default/on/off states. */
 export interface ToggleStateStyle {
   bg: string;
   text: string;
@@ -38,12 +58,14 @@ export interface ToggleStateStyle {
   indicator: string;
 }
 
+/** Focus-visible outline specification for keyboard accessibility. */
 export interface FocusRingStyle {
   color: string;
   width: string;
   offset: string;
 }
 
+/** Full state machine token bundle attached to each component geometry block. */
 export interface ComponentStates {
   defaultState: ToggleStateStyle;
   hover: StateStyle;
@@ -75,19 +97,23 @@ export type InspectableElementTarget =
   | 'typographyHeading'
   | 'mediaFrame';
 
+/** Forced preview interaction state selectable from the element inspector. */
 export type PreviewState = 'default' | 'hover' | 'active' | 'on' | 'off';
 
+/** OKLCH color adjustment sliders applied on top of resolved preset tokens. */
 export interface ColorAdjust {
   /** Hue rotation in degrees applied in OKLCH space. */
   hue: number;
   /** Multiplier applied to OKLCH chroma. */
   chroma: number;
-  /** -100..100 contrast push between ink and page. */
+  /** Contrast push between ink and page in the range -100 to 100. */
   contrast: number;
 }
 
+/** Neutral zero-adjustment baseline for {@link ColorAdjust}. */
 export const NEUTRAL_COLOR_ADJUST: ColorAdjust = { hue: 0, chroma: 1, contrast: 0 };
 
+/** Ordered list of selectable named corner shapes. */
 export const CORNER_SHAPE_KEYS: readonly CornerShape[] = [
   'sharp',
   'subtle',
@@ -99,6 +125,7 @@ export const CORNER_SHAPE_KEYS: readonly CornerShape[] = [
   'notched',
 ];
 
+/** Ordered list of supported CSS border styles. */
 export const BORDER_STYLES: readonly BorderStyle[] = [
   'solid',
   'dashed',
@@ -111,6 +138,7 @@ export const BORDER_STYLES: readonly BorderStyle[] = [
   'none',
 ];
 
+/** Standard border width presets with display labels and pixel lengths. */
 export const BORDER_WIDTHS: readonly { key: BorderWidthKey; label: string; value: string }[] = [
   { key: 'none', label: 'None', value: '0px' },
   { key: 'hairline', label: 'Hairline', value: '1px' },
@@ -119,4 +147,5 @@ export const BORDER_WIDTHS: readonly { key: BorderWidthKey; label: string; value
   { key: 'heavy', label: 'Heavy', value: '4px' },
 ];
 
+/** All selectable preview states in inspector order. */
 export const PREVIEW_STATES: readonly PreviewState[] = ['default', 'hover', 'active', 'on', 'off'];

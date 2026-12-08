@@ -17,10 +17,10 @@ export const admiraltyChart = defineKitPreset({
     excerpt:
       'A nautical chart translates depth into contour lines and hazards into symbols. It is a working document that must be legible in weather.',
   },
-  fontsLabel: 'Libre Baskerville + DM Mono',
+  fontsLabel: 'Libre Baskerville + Source Serif 4 + DM Mono',
   rulesLabel: '1px chart rule // 2px card radius // bathymetric contour',
   display: "'Libre Baskerville', serif",
-  body: "'Inter', sans-serif",
+  body: "'Source Serif 4', Georgia, serif",
   mono: "'DM Mono', monospace",
   polarity: 'light',
   colors: {

@@ -19,7 +19,7 @@ export const lufthansaIdentity = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Source Sans 3 + IBM Plex Mono',
   rulesLabel: '2px rule // 0px radius // modular flight grid',
-  display: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
   body: "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',

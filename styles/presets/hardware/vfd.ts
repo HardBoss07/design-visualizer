@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -57,6 +58,7 @@ export const vfd = definePreset({
     glow: 'rgba(0,240,255,0.75)',
   },
   polarity: 'dark',
+  ornament: ornamentById('vfd-filament'),
   tokens: {
     colors: {
       page: '#07090E',
@@ -114,7 +116,7 @@ export const vfd = definePreset({
     },
     texture: {
       kind: 'dots',
-      opacity: 0.45,
+      opacity: 0.22,
       color: '#00F0FF',
       scale: '6px',
     },

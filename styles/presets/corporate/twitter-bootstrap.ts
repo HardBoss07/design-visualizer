@@ -19,9 +19,9 @@ export const twitterBootstrap = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + System Sans + SF Mono',
   rulesLabel: '1px rule // 4px radius // 12-column dashboard panels',
-  display: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  body: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  mono: "'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace",
+  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
+  body: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
+  mono: "'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace",
   polarity: 'light',
   colors: {
     page: '#F8F9FA',

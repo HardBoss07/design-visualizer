@@ -133,4 +133,113 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     cssRules:
       '.dv-ornament[data-ornament="mica-accent-pill"] { top: 12px; right: 14px; width: 120px; height: 30px; }\n.dv-ornament[data-ornament="mica-accent-pill"] svg { width: 120px; height: 30px; }',
   },
+  {
+    id: 'teletext-header',
+    name: 'Ceefax Mosaic Header',
+    placement: 'hero-top-bar',
+    description:
+      'Eight-color SAA5050 teletext mosaic blocks spanning the top channel bar in primary red, yellow, cyan, green, and magenta.',
+    svgMarkup:
+      '<svg viewBox="0 0 240 12" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" width="30" height="12" fill="#0000FF"/><rect x="30" width="30" height="12" fill="#FF0000"/><rect x="60" width="30" height="12" fill="#FF00FF"/><rect x="90" width="30" height="12" fill="#00FF00"/><rect x="120" width="30" height="12" fill="#00FFFF"/><rect x="150" width="30" height="12" fill="#FFFF00"/><rect x="180" width="30" height="12" fill="#FFFFFF"/><rect x="210" width="30" height="12" fill="#000000"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="teletext-header"] { top: 0; left: 0; right: 0; width: 100%; height: 10px; }\n.dv-ornament[data-ornament="teletext-header"] svg { width: 100%; height: 10px; }',
+  },
+  {
+    id: 'vhs-osd-play',
+    name: 'VHS Camcorder OSD',
+    placement: 'hero-badge',
+    description:
+      'Crisp phosphor-green camcorder play triangle and SP tape speed block stamped in the upper corner.',
+    svgMarkup:
+      '<svg viewBox="0 0 92 32" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="90" height="30" fill="rgba(10,12,24,0.75)" stroke="#3BFF6E" stroke-width="1.5"/><path d="M12 8 L26 16 L12 24 Z" fill="#3BFF6E"/><rect x="36" y="10" width="18" height="4" fill="#3BFF6E"/><rect x="36" y="18" width="42" height="4" fill="#3BFF6E"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="vhs-osd-play"] { top: 14px; right: 16px; width: 92px; height: 32px; }\n.dv-ornament[data-ornament="vhs-osd-play"] svg { width: 92px; height: 32px; }',
+  },
+  {
+    id: 'msdos-menubar',
+    name: 'MS-DOS Edit Menu Bar',
+    placement: 'window-bar',
+    description:
+      'Full-width MS-DOS 5.0 silver menu bar over cobalt screen chrome with highlighted accelerator key ticks.',
+    svgMarkup:
+      '<svg viewBox="0 0 60 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="16" height="12" fill="#0000AA"/><rect x="22" y="2" width="16" height="12" fill="#000000"/><rect x="43" y="2" width="16" height="12" fill="#AA0000"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="msdos-menubar"] { height: 24px; padding: 0 12px; background: #AAAAAA; border-bottom: 2px solid #000000; color: #000000; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; }\n.dv-ornament[data-ornament="msdos-menubar"]::before { content: "File   Edit   Search   View   Options   Help"; white-space: nowrap; }\n.dv-ornament[data-ornament="msdos-menubar"] svg { width: 60px; height: 16px; flex-shrink: 0; }',
+  },
+  {
+    id: 'amiga-titlebar',
+    name: 'Amiga Workbench 1.3 Bar',
+    placement: 'window-bar',
+    description:
+      'Top Workbench strip in cobalt blue and cream with iconic depth-arrangement gadgets.',
+    svgMarkup:
+      '<svg viewBox="0 0 54 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="22" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><rect x="5" y="4" width="8" height="6" fill="#FF8800"/><rect x="10" y="7" width="9" height="6" fill="#0055AA"/><rect x="29" y="1" width="24" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><rect x="34" y="4" width="14" height="8" fill="#0055AA"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="amiga-titlebar"] { height: 26px; padding: 0 10px; background: #FFFFFF; border-bottom: 2px solid #0055AA; color: #0055AA; font-family: "Silkscreen", monospace; font-size: 11px; font-weight: 700; }\n.dv-ornament[data-ornament="amiga-titlebar"]::before { content: "Workbench 1.3  -  68000 RAM"; white-space: nowrap; }\n.dv-ornament[data-ornament="amiga-titlebar"] svg { width: 54px; height: 16px; flex-shrink: 0; }',
+  },
+  {
+    id: 'gameboy-bezel-led',
+    name: 'DMG-01 Battery Bezel LED',
+    placement: 'hero-edges',
+    description:
+      'Dark grey lens strip with glowing red battery indicator dot and purple/navy racing lines.',
+    svgMarkup:
+      '<svg viewBox="0 0 120 24" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="118" height="22" rx="3" fill="#4A4E59"/><circle cx="16" cy="12" r="4" fill="#E11D48"/><path d="M28 8 H110" stroke="#7E22CE" stroke-width="2"/><path d="M28 15 H110" stroke="#1D4ED8" stroke-width="2"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="gameboy-bezel-led"] { top: 12px; right: 14px; width: 120px; height: 24px; }\n.dv-ornament[data-ornament="gameboy-bezel-led"] svg { width: 120px; height: 24px; }',
+  },
+  {
+    id: 'winamp-eq-bar',
+    name: 'Winamp Spectrum Analyzer',
+    placement: 'hero-badge',
+    description:
+      'Nine-band classic green, amber, and red peak spectrum analyzer housed in brushed slate.',
+    svgMarkup:
+      '<svg viewBox="0 0 108 32" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="106" height="30" fill="#11131A" stroke="#475569" stroke-width="1.5"/><g fill="#22C55E"><rect x="8" y="16" width="8" height="11"/><rect x="19" y="12" width="8" height="15"/><rect x="30" y="18" width="8" height="9"/><rect x="41" y="10" width="8" height="17"/><rect x="52" y="14" width="8" height="13"/><rect x="63" y="20" width="8" height="7"/><rect x="74" y="13" width="8" height="14"/><rect x="85" y="17" width="8" height="10"/></g><g fill="#FACC15"><rect x="19" y="8" width="8" height="3"/><rect x="41" y="6" width="8" height="3"/><rect x="74" y="9" width="8" height="3"/></g><rect x="41" y="3" width="8" height="2" fill="#EF4444"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="winamp-eq-bar"] { top: 12px; right: 14px; width: 108px; height: 32px; }\n.dv-ornament[data-ornament="winamp-eq-bar"] svg { width: 108px; height: 32px; }',
+  },
+  {
+    id: 'templeos-sprite-bar',
+    name: 'VGA 16-Color Frame Bar',
+    placement: 'hero-top-bar',
+    description: 'Classic 640x480 16-color VGA palette strip echoing TempleOS window chrome.',
+    svgMarkup:
+      '<svg viewBox="0 0 160 10" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" width="20" height="10" fill="#0000AA"/><rect x="20" width="20" height="10" fill="#00AA00"/><rect x="40" width="20" height="10" fill="#00AAAA"/><rect x="60" width="20" height="10" fill="#AA0000"/><rect x="80" width="20" height="10" fill="#AA00AA"/><rect x="100" width="20" height="10" fill="#AA5500"/><rect x="120" width="20" height="10" fill="#5555FF"/><rect x="140" width="20" height="10" fill="#FFFF55"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="templeos-sprite-bar"] { top: 0; left: 0; right: 0; width: 100%; height: 10px; }\n.dv-ornament[data-ornament="templeos-sprite-bar"] svg { width: 100%; height: 10px; }',
+  },
+  {
+    id: 'aero-glass-orb',
+    name: 'Aero Specular Glass Orb',
+    placement: 'hero-badge',
+    description:
+      'Glossy translucent sapphire dome with curved specular reflection crescent inspired by Windows Vista/7 Aero.',
+    svgMarkup:
+      '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="aero-g" cx="0.5" cy="0.35" r="0.65"><stop offset="0" stop-color="#E0F7FF"/><stop offset="0.45" stop-color="#22A7E8"/><stop offset="1" stop-color="#0B4F8A"/></radialGradient></defs><circle cx="24" cy="24" r="21" fill="url(#aero-g)" stroke="#FFFFFF" stroke-width="2"/><path d="M10 18 Q24 8 38 18 Q24 14 10 18Z" fill="#FFFFFF" opacity="0.72"/><rect x="15" y="15" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.88"/><rect x="25" y="15" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.72"/><rect x="15" y="25" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.72"/><rect x="25" y="25" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.88"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="aero-glass-orb"] { top: 12px; right: 14px; width: 48px; height: 48px; }\n.dv-ornament[data-ornament="aero-glass-orb"] svg { width: 48px; height: 48px; }',
+  },
+  {
+    id: 'xerox-star-window',
+    name: 'Xerox 8010 Star Titlebar',
+    placement: 'window-bar',
+    description:
+      '1981 Xerox Star solid black window header bar with inverted white document icon and crisp corner control boxes.',
+    svgMarkup:
+      '<svg viewBox="0 0 36 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="14" height="12" fill="#FFFFFF"/><rect x="19" y="2" width="14" height="12" fill="#FFFFFF"/><path d="M5 6 H11 M5 9 H11 M23 5 L29 11 M29 5 L23 11" stroke="#000000" stroke-width="1.5"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="xerox-star-window"] { height: 24px; padding: 0 8px; background: #111111; border-bottom: 1px solid #000000; color: #FFFFFF; font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 700; }\n.dv-ornament[data-ornament="xerox-star-window"]::before { content: "Star 8010 Desktop  -  Folder"; white-space: nowrap; }\n.dv-ornament[data-ornament="xerox-star-window"] svg { width: 36px; height: 16px; flex-shrink: 0; }',
+  },
+  {
+    id: 'terminal-prompt-bar',
+    name: 'Tmux Session Status Bar',
+    placement: 'window-bar',
+    description:
+      'Monochrome green phosphor tmux status strip pinning session index and active shell window.',
+    svgMarkup:
+      '<svg viewBox="0 0 40 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="3" width="10" height="10" fill="#22C55E"/><rect x="15" y="3" width="10" height="10" fill="#14532D"/><rect x="29" y="3" width="10" height="10" fill="#22C55E"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="terminal-prompt-bar"] { height: 24px; padding: 0 12px; background: #0B140E; border-bottom: 1px solid #1E3A2A; color: #4ADE80; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; }\n.dv-ornament[data-ornament="terminal-prompt-bar"]::before { content: "[0] 1:zsh*  |  pts/0  |  utf-8"; white-space: nowrap; }\n.dv-ornament[data-ornament="terminal-prompt-bar"] svg { width: 40px; height: 16px; flex-shrink: 0; }',
+  },
 ];

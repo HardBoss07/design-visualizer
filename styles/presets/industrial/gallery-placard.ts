@@ -19,8 +19,8 @@ export const galleryPlacard = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + IBM Plex Mono',
   rulesLabel: '1px accession rule // 2px card radius // gallery white',
-  display: "'Helvetica Neue', Helvetica, sans-serif",
-  body: "'Helvetica Neue', Helvetica, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Inter', 'Helvetica Neue', Helvetica, sans-serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
   colors: {

@@ -44,6 +44,10 @@ export const cyberpunkNetrunner = defineKitPreset({
   tracking: '0.08em',
   transform: 'uppercase',
   texture: { kind: 'grid', opacity: 0.18, color: '#00F0FF', scale: '24px' },
+  surfaceMaterial: {
+    backdropBlur: 'blur(8px)',
+    stageGradient: 'radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.12) 0%, #05070A 70%)',
+  },
   image: {
     cssFilter: 'saturate(1.4) contrast(1.2) hue-rotate(170deg)',
     mixBlendMode: 'screen',

@@ -19,8 +19,8 @@ export const fluentMica = defineKitPreset({
   },
   fontsLabel: 'Segoe UI Variable + Cascadia Code',
   rulesLabel: '1px mica edge // 8px card radius // blue accent pill',
-  display: "'Segoe UI Variable', 'Segoe UI', sans-serif",
-  body: "'Segoe UI Variable', 'Segoe UI', sans-serif",
+  display: "'Segoe UI Variable', 'Segoe UI', 'Plus Jakarta Sans', sans-serif",
+  body: "'Segoe UI Variable', 'Segoe UI', 'Plus Jakarta Sans', sans-serif",
   mono: "'Cascadia Code', monospace",
   polarity: 'light',
   colors: {
@@ -43,6 +43,12 @@ export const fluentMica = defineKitPreset({
   weight: '600',
   tracking: '0em',
   texture: { kind: 'radial', opacity: 0.08, color: '#8AB4D9', scale: '300px' },
+  surfaceMaterial: {
+    backdropBlur: 'blur(20px) saturate(1.25)',
+    stageGradient: 'linear-gradient(135deg, #EBF3FB 0%, #F3F3F3 52%, #E6EEF8 100%)',
+    surfaceGradient:
+      'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 249, 253, 0.78) 100%)',
+  },
   image: {
     cssFilter: 'saturate(1.05) contrast(1.02)',
     mixBlendMode: 'normal',

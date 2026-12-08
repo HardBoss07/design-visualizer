@@ -19,7 +19,7 @@ export const uberBaseWeb = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Inter + IBM Plex Mono',
   rulesLabel: '1px rule // 0px radius // high-contrast transit panels',
-  display: "'Helvetica Neue', Arial, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Arial, sans-serif",
   body: "'Inter', 'Helvetica Neue', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'SFMono-Regular', monospace",
   polarity: 'light',

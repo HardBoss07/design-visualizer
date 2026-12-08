@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const victorianChromolithography = defineKitPreset({
   id: 'victorian-chromolithography',
@@ -60,7 +60,7 @@ export const victorianChromolithography = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('chrome-litho-ribbon'),
   vibe: 'Victorian chromolithography: saturated burgundy and teal inks, gilt accents, filigree borders, and maximal printed abundance on warm paper.',
   extraDo: [
     'Use double borders and framed panels to evoke ornate poster edging and trade-card medallions.',

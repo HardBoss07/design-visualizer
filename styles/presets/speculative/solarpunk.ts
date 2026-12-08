@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -114,7 +115,7 @@ export const solarpunk = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.45,
+      opacity: 0.14,
       color: '#1E4D3B',
       scale: '18px',
     },
@@ -126,5 +127,6 @@ export const solarpunk = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('solarpunk-leaf-panel'),
   aiDirectives: ai,
 });

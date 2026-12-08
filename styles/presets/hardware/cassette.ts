@@ -109,7 +109,7 @@ export const cassette = definePreset({
     },
     texture: {
       kind: 'dots',
-      opacity: 0.35,
+      opacity: 0.18,
       color: '#3B362E',
       scale: '12px',
     },

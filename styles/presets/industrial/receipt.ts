@@ -119,7 +119,7 @@ export const receipt = definePreset({
     },
   },
   imageTreatment: {
-    cssFilter: 'sepia(0.2) saturate(0.8) contrast(1.08)',
+    cssFilter: 'grayscale(1) contrast(1.32)',
     mixBlendMode: 'multiply',
     overlay: 'halftone',
     overlayOpacity: 0.28,

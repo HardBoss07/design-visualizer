@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { academia } from './academia';
 import { acid } from './acid';
 import { cyberpunkNetrunner } from './cyberpunk-netrunner';

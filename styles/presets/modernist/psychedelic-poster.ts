@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const psychedelicPoster = defineKitPreset({
   id: 'psychedelic-poster',
@@ -53,7 +53,7 @@ export const psychedelicPoster = defineKitPreset({
     overlays: true,
   },
   icon: { stroke: 2, cap: 'round', join: 'round', frame: 'circle', fillAccent: true, glow: 'soft' },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('liquid-bloom'),
   vibe: 'Psychedelic poster art: vibrating orange-green complements, liquid display type, deep purple field, and hallucinatory countercultural warmth.',
   extraDo: [
     'Use saturated complementary accents and rounded, flowing shapes to suggest warped optical movement.',

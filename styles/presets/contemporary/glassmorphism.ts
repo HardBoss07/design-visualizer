@@ -114,9 +114,16 @@ export const glassmorphism = definePreset({
     },
     texture: {
       kind: 'radial',
-      opacity: 0.2,
+      opacity: 0.16,
       color: '#38BDF8',
-      scale: '40px',
+      scale: '48px',
+    },
+    surfaceMaterial: {
+      backdropBlur: 'blur(18px) saturate(1.5)',
+      stageGradient:
+        'radial-gradient(at 15% 20%, rgba(168, 85, 247, 0.42) 0%, transparent 55%), radial-gradient(at 85% 25%, rgba(56, 189, 248, 0.36) 0%, transparent 55%), radial-gradient(at 50% 85%, rgba(244, 114, 182, 0.28) 0%, transparent 55%), #0F172A',
+      surfaceGradient:
+        'linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%)',
     },
   },
   imageTreatment: {

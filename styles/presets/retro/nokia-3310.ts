@@ -20,7 +20,7 @@ export const nokia3310 = defineKitPreset({
   fontsLabel: 'Nokia Sans + Silkscreen',
   rulesLabel: '2px rubber edge // 10px card radius // LCD pixel grid',
   display: "'Silkscreen', monospace",
-  body: "'Nokia Sans', 'Segoe UI', sans-serif",
+  body: "'Nokia Sans', 'Pixelify Sans', 'Segoe UI', sans-serif",
   mono: "'Silkscreen', monospace",
   polarity: 'light',
   colors: {

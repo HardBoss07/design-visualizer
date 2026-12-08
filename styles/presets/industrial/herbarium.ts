@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -112,10 +113,10 @@ export const herbarium = definePreset({
       transitionSpeed: '200ms',
     },
     texture: {
-      kind: 'grid',
-      opacity: 0.32,
+      kind: 'paper',
+      opacity: 0.18,
       color: '#5C4E3C',
-      scale: '36px',
+      scale: '120px',
     },
   },
   imageTreatment: {
@@ -125,5 +126,6 @@ export const herbarium = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('botanical-specimen-tag'),
   aiDirectives: ai,
 });

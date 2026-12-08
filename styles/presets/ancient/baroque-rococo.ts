@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const baroqueRococo = defineKitPreset({
   id: 'baroque-rococo',
@@ -17,9 +17,9 @@ export const baroqueRococo = defineKitPreset({
     excerpt:
       'Baroque and Rococo design replaced Renaissance calm with motion, gilding, and sensual asymmetry. Every curve performs, turning objects and rooms into persuasive theater.',
   },
-  fontsLabel: 'Cormorant Garamond + Spectral + IBM Plex Mono',
-  rulesLabel: '1px gilt rule // 10px radius // cartouche panels',
-  display: "'Cormorant Garamond', 'Times New Roman', serif",
+  fontsLabel: 'Cinzel Decorative + Spectral + IBM Plex Mono',
+  rulesLabel: '2px double gilt rule // 10px radius // cartouche panels',
+  display: "'Cinzel Decorative', 'Cormorant Garamond', 'Times New Roman', serif",
   body: "'Spectral', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
@@ -38,10 +38,10 @@ export const baroqueRococo = defineKitPreset({
   },
   cardRadius: 10,
   controlRadius: 8,
-  borderWidth: 1,
-  borderStyle: 'solid',
+  borderWidth: 2,
+  borderStyle: 'double',
   shadow: '0 2px 6px rgba(43,30,23,0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
-  weight: '600',
+  weight: '700',
   tracking: '0.01em',
   transform: 'none',
   texture: { kind: 'paper', opacity: 0.12, color: '#8A6A3A', scale: '140px' },
@@ -60,7 +60,7 @@ export const baroqueRococo = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('wax-seal'),
   vibe: 'Baroque and Rococo ornament: gilded scrollwork, velvet maroon, warm plaster, and theatrical chiaroscuro rendered as refined courtly UI.',
   extraDo: [
     'Use curved-feeling compositions through spacing and framed panels; keep surfaces warm and luminous.',

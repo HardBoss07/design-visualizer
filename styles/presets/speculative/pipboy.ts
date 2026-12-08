@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -109,7 +110,7 @@ export const pipboy = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.45,
+      opacity: 0.2,
       color: '#18FF6D',
       scale: '3px',
     },
@@ -121,5 +122,6 @@ export const pipboy = definePreset({
     overlayOpacity: 0.32,
     overlays: true,
   },
+  ornament: ornamentById('pipboy-vats-reticle'),
   aiDirectives: ai,
 });

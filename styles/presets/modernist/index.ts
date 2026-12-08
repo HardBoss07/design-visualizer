@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { agitprop } from './agitprop';
 import { artDeco1925 } from './art-deco-1925';
 import { artNouveau } from './art-nouveau';

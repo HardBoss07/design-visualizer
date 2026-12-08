@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,10 +114,10 @@ export const medieval = definePreset({
       transitionSpeed: '240ms',
     },
     texture: {
-      kind: 'dots',
-      opacity: 0.35,
-      color: '#B91C1C',
-      scale: '16px',
+      kind: 'paper',
+      opacity: 0.24,
+      color: '#8A6A3A',
+      scale: '140px',
     },
   },
   imageTreatment: {
@@ -126,5 +127,6 @@ export const medieval = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('rubric-dropcap'),
   aiDirectives: ai,
 });

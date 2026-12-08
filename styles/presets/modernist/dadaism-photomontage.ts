@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const dadaismPhotomontage = defineKitPreset({
   id: 'dadaism-photomontage',
@@ -60,7 +60,7 @@ export const dadaismPhotomontage = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('dada-cutout'),
   vibe: 'Dada photomontage: newsprint collage, ransom-note type, cut-paper black and red, and anti-harmonious protest against polite design.',
   extraDo: [
     'Use hard-edged panels, stark black rules, and typewriter/mono textures to evoke cut-and-paste assembly.',

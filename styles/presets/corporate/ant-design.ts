@@ -19,8 +19,9 @@ export const antDesign = defineKitPreset({
   },
   fontsLabel: 'Inter / PingFang SC + Inter / PingFang SC + JetBrains Mono',
   rulesLabel: '1px control border // 6px radius // compact data panels',
-  display: "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
-  body: "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
+  display:
+    "'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
+  body: "'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif",
   mono: "'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace",
   polarity: 'light',
   colors: {

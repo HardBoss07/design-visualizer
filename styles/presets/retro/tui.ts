@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const tui = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('terminal-prompt-bar'),
   tokens: {
     colors: {
       page: '#000084',
@@ -113,7 +115,7 @@ export const tui = definePreset({
     },
     texture: {
       kind: 'dots',
-      opacity: 0.2,
+      opacity: 0.12,
       color: '#55FFFF',
       scale: '8px',
     },

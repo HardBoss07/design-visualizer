@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -112,9 +113,13 @@ export const stainedglass = definePreset({
       headlineWeight: '800',
       transitionSpeed: '220ms',
     },
+    surfaceMaterial: {
+      stageGradient:
+        'radial-gradient(circle at 20% 20%, rgba(37,99,235,0.22), transparent 55%), radial-gradient(circle at 80% 75%, rgba(220,38,38,0.18), transparent 55%)',
+    },
     texture: {
       kind: 'diagonal',
-      opacity: 0.75,
+      opacity: 0.22,
       color: '#DC2626',
       scale: '40px',
     },
@@ -126,5 +131,6 @@ export const stainedglass = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('stained-rose-window'),
   aiDirectives: ai,
 });

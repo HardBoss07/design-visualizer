@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const renaissanceHumanist = defineKitPreset({
   id: 'renaissance-humanist',
@@ -60,7 +60,7 @@ export const renaissanceHumanist = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('wax-seal'),
   vibe: 'Renaissance humanist printing: warm paper, Venetian red ink, airy Roman typography, measured margins, and calm scholarly authority.',
   extraDo: [
     'Use generous whitespace and clear typographic hierarchy like a well-set title page.',

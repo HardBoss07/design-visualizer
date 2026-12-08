@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const cnc = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('cnc-caliper-rule'),
   tokens: {
     colors: {
       page: '#18181B',
@@ -113,16 +115,16 @@ export const cnc = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.35,
+      opacity: 0.18,
       color: '#52525B',
       scale: '14px',
     },
   },
   imageTreatment: {
-    cssFilter: 'saturate(1.1) contrast(1.05)',
-    mixBlendMode: 'overlay',
-    overlay: 'dots',
-    overlayOpacity: 0.18,
+    cssFilter: 'contrast(1.12) saturate(0.9)',
+    mixBlendMode: 'normal',
+    overlay: 'grid',
+    overlayOpacity: 0.14,
     overlays: true,
   },
   aiDirectives: ai,

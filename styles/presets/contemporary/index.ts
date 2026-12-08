@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { bentoApple } from './bento-apple';
 import { claymorphism } from './claymorphism';
 import { dichroicFoil } from './dichroic-foil';

@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -112,10 +113,10 @@ export const academia = definePreset({
       transitionSpeed: '240ms',
     },
     texture: {
-      kind: 'dots',
-      opacity: 0.3,
-      color: '#6E2626',
-      scale: '24px',
+      kind: 'paper',
+      opacity: 0.16,
+      color: '#594836',
+      scale: '6px',
     },
   },
   imageTreatment: {
@@ -125,5 +126,6 @@ export const academia = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('library-catalog-stamp'),
   aiDirectives: ai,
 });

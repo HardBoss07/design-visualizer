@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const msdos = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('msdos-menubar'),
   tokens: {
     colors: {
       page: '#0000AA',
@@ -113,7 +115,7 @@ export const msdos = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.2,
+      opacity: 0.12,
       color: '#FFFFFF',
       scale: '4px',
     },

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const swissFederalEch = defineKitPreset({
   id: 'swiss-federal-ech',
@@ -19,8 +19,8 @@ export const swissFederalEch = defineKitPreset({
   },
   fontsLabel: 'Frutiger / Helvetica Neue + Helvetica Neue + IBM Plex Mono',
   rulesLabel: '1px rule // 0px radius // strict federal grid',
-  display: "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
-  body: "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+  display: "'Frutiger', 'Helvetica Neue', 'Inter', Helvetica, Arial, 'Liberation Sans', sans-serif",
+  body: "'Frutiger', 'Helvetica Neue', 'Inter', Helvetica, Arial, 'Liberation Sans', sans-serif",
   mono: "'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const swissFederalEch = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('swiss-cross-rule'),
   vibe: 'Swiss Federal eCH: International Typographic Style discipline, Helvetica clarity, confederation red, and multilingual grid resilience for neutral civic service.',
   extraDo: [
     'Use strict modular alignment and clear typographic hierarchy that survives language expansion and contraction.',

@@ -112,10 +112,10 @@ export const wabisabi = definePreset({
       transitionSpeed: '280ms',
     },
     texture: {
-      kind: 'dots',
-      opacity: 0.45,
+      kind: 'paper',
+      opacity: 0.16,
       color: '#665748',
-      scale: '14px',
+      scale: '6px',
     },
   },
   imageTreatment: {

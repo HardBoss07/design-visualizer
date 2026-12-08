@@ -19,8 +19,8 @@ export const unixCde = defineKitPreset({
   },
   fontsLabel: 'Helvetica + Courier',
   rulesLabel: '2px Motif bevel // 2px card radius // grey front panel',
-  display: "'Helvetica Neue', Helvetica, sans-serif",
-  body: "'Helvetica Neue', Helvetica, sans-serif",
+  display: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
+  body: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
   mono: "'Courier New', monospace",
   polarity: 'light',
   colors: {

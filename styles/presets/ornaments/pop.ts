@@ -122,4 +122,92 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     cssRules:
       '.dv-ornament[data-ornament="rubric-dropcap"] { top: 14px; right: 16px; width: 56px; height: 56px; }\n.dv-ornament[data-ornament="rubric-dropcap"] svg { width: 56px; height: 56px; }',
   },
+  {
+    id: 'constructivist-wedge',
+    name: 'Constructivist Red Wedge',
+    placement: 'hero-edges',
+    description:
+      'El Lissitzky-inspired crimson geometric wedge piercing an architectural charcoal circle.',
+    svgMarkup:
+      '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><circle cx="56" cy="54" r="24" fill="#181818"/><path d="M6 12 L68 50 L28 66 Z" fill="#C81E1E"/><rect x="10" y="74" width="68" height="6" fill="#181818"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="constructivist-wedge"] { top: 12px; right: 14px; width: 90px; height: 90px; opacity: 0.9; }\n.dv-ornament[data-ornament="constructivist-wedge"] svg { width: 90px; height: 90px; }',
+  },
+  {
+    id: 'bauhaus-triad',
+    name: 'Bauhaus Primary Triad',
+    placement: 'hero-badge',
+    description:
+      'Kandinsky form-color correspondence: yellow triangle, vermilion square, and ultramarine circle.',
+    svgMarkup:
+      '<svg viewBox="0 0 96 36" xmlns="http://www.w3.org/2000/svg"><path d="M18 4 L32 32 H4 Z" fill="#F2B705"/><rect x="38" y="4" width="26" height="28" fill="#D92B2B"/><circle cx="80" cy="18" r="14" fill="#1B4D9B"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="bauhaus-triad"] { top: 14px; right: 16px; width: 96px; height: 36px; }\n.dv-ornament[data-ornament="bauhaus-triad"] svg { width: 96px; height: 36px; }',
+  },
+  {
+    id: 'liquid-bloom',
+    name: 'Psychedelic Liquid Wave',
+    placement: 'hero-edges',
+    description:
+      'Organic late-1960s Fillmore concert poster contour waves in magenta, tangerine, and indigo.',
+    svgMarkup:
+      '<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg"><path d="M10 90 Q40 20 80 40 T106 16" fill="none" stroke="#FF2E93" stroke-width="10" stroke-linecap="round"/><path d="M20 100 Q50 38 86 58 T108 38" fill="none" stroke="#FF8C00" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="36" r="10" fill="#7C3AED"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="liquid-bloom"] { right: 14px; bottom: 14px; width: 110px; height: 110px; opacity: 0.72; }\n.dv-ornament[data-ornament="liquid-bloom"] svg { width: 110px; height: 110px; }',
+  },
+  {
+    id: 'zine-safety-pin',
+    name: 'Photocopy Safety Pin',
+    placement: 'hero-badge',
+    description:
+      'High-contrast Xerox punk zine cutout held by a coarse steel safety pin and torn newsprint block.',
+    svgMarkup:
+      '<svg viewBox="0 0 88 44" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="78" height="32" fill="#111111" transform="rotate(-3 44 22)"/><rect x="8" y="10" width="70" height="24" fill="#F5F3EE" stroke="#111111" stroke-width="2"/><path d="M18 22 H68 M58 16 C68 16 68 28 58 28 H18 C12 28 12 16 18 16 Z" fill="none" stroke="#E11D48" stroke-width="2.4"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="zine-safety-pin"] { top: 12px; right: 14px; width: 88px; height: 44px; }\n.dv-ornament[data-ornament="zine-safety-pin"] svg { width: 88px; height: 44px; }',
+  },
+  {
+    id: 'raygun-smudge',
+    name: 'Ray Gun Crop Marks',
+    placement: 'hero-edges',
+    description:
+      'Off-axis 1990s deconstructivist registration ticks, crossed ink slashes, and raw baseline blocks.',
+    svgMarkup:
+      '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><g stroke="#111111" stroke-width="2.5"><path d="M12 24 H78 M45 6 V54"/><path d="M18 68 L74 36" stroke="#E11D48" stroke-width="4"/></g><rect x="52" y="58" width="28" height="14" fill="#FACC15" transform="rotate(8 52 58)"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="raygun-smudge"] { top: 14px; right: 16px; width: 90px; height: 90px; opacity: 0.85; }\n.dv-ornament[data-ornament="raygun-smudge"] svg { width: 90px; height: 90px; }',
+  },
+  {
+    id: 'swiss-grid-cross',
+    name: 'Swiss Registration Target',
+    placement: 'stage-margin',
+    description:
+      'Minimalist Basel International Style press registration crosshair and typographic unit rule.',
+    svgMarkup:
+      '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="28" r="14" fill="none" stroke="#D92B2B" stroke-width="1.5"/><path d="M28 4 V52 M4 28 H52" stroke="#111111" stroke-width="1.5"/><circle cx="28" cy="28" r="3" fill="#D92B2B"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="swiss-grid-cross"] { right: 16px; bottom: 16px; width: 56px; height: 56px; opacity: 0.85; }\n.dv-ornament[data-ornament="swiss-grid-cross"] svg { width: 56px; height: 56px; }',
+  },
+  {
+    id: 'dada-cutout',
+    name: 'Dada Collage Strip',
+    placement: 'hero-badge',
+    description:
+      'Skewed broadside newsprint clipping with inverted letterpress bars and manicule accent.',
+    svgMarkup:
+      '<svg viewBox="0 0 96 42" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="84" height="22" fill="#1C1917" transform="rotate(4 46 19)"/><rect x="10" y="12" width="32" height="14" fill="#EFE7D6"/><rect x="48" y="12" width="32" height="14" fill="#DC2626"/><circle cx="80" cy="19" r="5" fill="#FACC15"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="dada-cutout"] { top: 12px; right: 14px; width: 96px; height: 42px; }\n.dv-ornament[data-ornament="dada-cutout"] svg { width: 96px; height: 42px; }',
+  },
+  {
+    id: 'futurist-vectors',
+    name: 'Futurist Speed Vectors',
+    placement: 'hero-edges',
+    description:
+      'Sharp diagonal aerodynamic thrust blades inspired by Italian Futurist manifesto typography.',
+    svgMarkup:
+      '<svg viewBox="0 0 110 70" xmlns="http://www.w3.org/2000/svg"><path d="M8 62 L58 8 H74 L24 62 Z" fill="#D92B2B"/><path d="M40 62 L84 14 H94 L50 62 Z" fill="#141414"/><path d="M68 62 L102 24 H108 L74 62 Z" fill="#D92B2B"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="futurist-vectors"] { top: 12px; right: 14px; width: 110px; height: 70px; opacity: 0.85; }\n.dv-ornament[data-ornament="futurist-vectors"] svg { width: 110px; height: 70px; }',
+  },
 ];

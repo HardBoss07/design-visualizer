@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { admiraltyChart } from './admiralty-chart';
 import { biometricPassport } from './biometric-passport';
 import { blueprint } from './blueprint';

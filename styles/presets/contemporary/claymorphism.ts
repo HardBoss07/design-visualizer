@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const claymorphism = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('clay-pill-puff'),
   tokens: {
     colors: {
       page: '#F1F5F9',
@@ -73,19 +75,22 @@ export const claymorphism = definePreset({
     geometry: {
       card: {
         radius: corners('28px', '28px', '28px', '28px'),
-        shadow: '12px 12px 24px rgba(148, 163, 184, 0.35)',
+        shadow:
+          '10px 12px 24px rgba(148, 163, 184, 0.35), inset -6px -6px 14px rgba(148, 163, 184, 0.24), inset 6px 6px 14px #FFFFFF',
         borderWidth: '0px',
         borderStyle: 'solid',
       },
       buttonPrimary: {
         radius: corners('20px', '20px', '20px', '20px'),
-        shadow: '0 8px 16px rgba(244, 63, 94, 0.35)',
+        shadow:
+          '0 8px 16px rgba(244, 63, 94, 0.28), inset 0 4px 8px rgba(255, 255, 255, 0.45), inset 0 -4px 8px rgba(190, 18, 60, 0.22)',
         borderWidth: '0px',
         borderStyle: 'solid',
       },
       buttonSecondary: {
         radius: corners('20px', '20px', '20px', '20px'),
-        shadow: '0 8px 16px rgba(244, 63, 94, 0.35)',
+        shadow:
+          '0 8px 16px rgba(59, 130, 246, 0.24), inset 0 4px 8px rgba(255, 255, 255, 0.5), inset 0 -4px 8px rgba(30, 64, 175, 0.16)',
         borderWidth: '0px',
         borderStyle: 'solid',
       },
@@ -119,10 +124,10 @@ export const claymorphism = definePreset({
     },
   },
   imageTreatment: {
-    cssFilter: 'saturate(1.1) contrast(1.05)',
-    mixBlendMode: 'overlay',
-    overlay: 'dots',
-    overlayOpacity: 0.18,
+    cssFilter: 'saturate(1.12) contrast(1.03)',
+    mixBlendMode: 'normal',
+    overlay: 'radial',
+    overlayOpacity: 0.12,
     overlays: true,
   },
   aiDirectives: ai,

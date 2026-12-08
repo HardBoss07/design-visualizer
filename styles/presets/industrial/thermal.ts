@@ -112,9 +112,13 @@ export const thermal = definePreset({
       headlineWeight: '800',
       transitionSpeed: '160ms',
     },
+    surfaceMaterial: {
+      stageGradient:
+        'radial-gradient(circle at 20% 20%, rgba(247,127,0,0.22), transparent 55%), radial-gradient(circle at 80% 80%, rgba(214,40,40,0.18), transparent 55%)',
+    },
     texture: {
       kind: 'radial',
-      opacity: 0.5,
+      opacity: 0.26,
       color: '#F77F00',
       scale: '60px',
     },

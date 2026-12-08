@@ -113,9 +113,9 @@ export const topographic = definePreset({
     },
     texture: {
       kind: 'rings',
-      opacity: 0.55,
+      opacity: 0.22,
       color: '#3F6212',
-      scale: '36px',
+      scale: '56px',
     },
   },
   imageTreatment: {

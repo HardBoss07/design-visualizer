@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const egyptianHieroglyphic = defineKitPreset({
   id: 'egyptian-hieroglyphic',
@@ -17,10 +17,10 @@ export const egyptianHieroglyphic = defineKitPreset({
     excerpt:
       'Hieroglyphic composition locks figures into horizontal registers and cartouches. Size is hierarchy, alignment is law, and color carries sacred meaning.',
   },
-  fontsLabel: 'Cinzel + Noto Sans + IBM Plex Mono',
+  fontsLabel: 'Cinzel + Source Serif 4 + IBM Plex Mono',
   rulesLabel: '2px register rule // 2px radius // cartouche-framed panels',
   display: "'Cinzel', 'Times New Roman', serif",
-  body: "'Noto Sans', 'Segoe UI', sans-serif",
+  body: "'Source Serif 4', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const egyptianHieroglyphic = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('cartouche-scarab'),
   vibe: 'Egyptian hieroglyphic registers: papyrus ground, lapis and ochre pigments, cartouche-like framing, and strict horizontal bands of ranked meaning.',
   extraDo: [
     'Use horizontal register dividers and framed panels to suggest cartouches and bands.',

@@ -113,7 +113,7 @@ export const mac1bit = definePreset({
     },
     texture: {
       kind: 'checker',
-      opacity: 1,
+      opacity: 0.12,
       color: '#000000',
       scale: '4px',
     },

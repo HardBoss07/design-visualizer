@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { adobeSpectrum } from './adobe-spectrum';
 import { airbnbDls } from './airbnb-dls';
 import { antDesign } from './ant-design';

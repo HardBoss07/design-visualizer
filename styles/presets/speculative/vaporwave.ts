@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -114,9 +115,12 @@ export const vaporwave = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.38,
+      opacity: 0.16,
       color: '#1A0B2E',
       scale: '4px',
+    },
+    surfaceMaterial: {
+      stageGradient: 'linear-gradient(165deg, #FF71CE 0%, #FFB5A7 42%, #B967FF 72%, #01CDFE 100%)',
     },
   },
   imageTreatment: {
@@ -126,5 +130,6 @@ export const vaporwave = definePreset({
     overlayOpacity: 0.24,
     overlays: true,
   },
+  ornament: ornamentById('vaporwave-bust-win'),
   aiDirectives: ai,
 });

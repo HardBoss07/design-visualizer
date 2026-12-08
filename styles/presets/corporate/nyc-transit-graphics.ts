@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const nycTransitGraphics = defineKitPreset({
   id: 'nyc-transit-graphics',
@@ -19,8 +19,8 @@ export const nycTransitGraphics = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Arial + IBM Plex Mono',
   rulesLabel: '4px rule bar // 999px bullet radius // strict wayfinding grid',
-  display: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  body: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
+  body: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const nycTransitGraphics = defineKitPreset({
     fillAccent: true,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('nyc-bullet-cluster'),
   vibe: 'NYC Transit Graphics Standards Manual: Helvetica on white, heavy black bars, color-coded route bullets, and uncompromising civic wayfinding clarity.',
   extraDo: [
     'Use strong horizontal bars and circular badge/icon framing to echo route bullets and station signage.',

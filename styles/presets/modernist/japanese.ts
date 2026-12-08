@@ -119,11 +119,11 @@ export const japanese = definePreset({
     },
   },
   imageTreatment: {
-    cssFilter: 'sepia(0.14) saturate(0.7) contrast(1.04)',
-    mixBlendMode: 'multiply',
-    overlay: 'paper',
-    overlayOpacity: 0.34,
-    overlays: true,
+    cssFilter: 'contrast(1.06) saturate(0.95)',
+    mixBlendMode: 'normal',
+    overlay: 'none',
+    overlayOpacity: 0,
+    overlays: false,
   },
   aiDirectives: ai,
 });

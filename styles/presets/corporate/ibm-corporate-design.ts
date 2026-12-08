@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const ibmCorporateDesign = defineKitPreset({
   id: 'ibm-corporate-design',
@@ -60,7 +60,7 @@ export const ibmCorporateDesign = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('ibm-eight-bar'),
   vibe: 'IBM corporate design program: black-and-white discipline, IBM blue accents, striped 8-bar rhythm, and rational modernist trust.',
   extraDo: [
     'Use strong horizontal rules and modular spacing to echo IBM’s systematic identity.',

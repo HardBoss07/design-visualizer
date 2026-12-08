@@ -114,7 +114,7 @@ export const avionics = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.35,
+      opacity: 0.18,
       color: '#00FF66',
       scale: '48px',
     },

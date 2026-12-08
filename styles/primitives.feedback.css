@@ -71,6 +71,9 @@
   position: relative;
   padding: 0.95rem;
   background-color: var(--ds-bg-surface);
+  background-image: var(--ds-surface-gradient, none);
+  -webkit-backdrop-filter: var(--ds-backdrop-blur, none);
+  backdrop-filter: var(--ds-backdrop-blur, none);
   color: var(--ds-text-primary);
   border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color);
   border-radius: var(--ds-card-radius);

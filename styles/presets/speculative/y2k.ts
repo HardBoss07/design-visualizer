@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -114,9 +115,13 @@ export const y2k = definePreset({
     },
     texture: {
       kind: 'radial',
-      opacity: 0.65,
+      opacity: 0.18,
       color: '#6366F1',
       scale: '40px',
+    },
+    surfaceMaterial: {
+      stageGradient: 'linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 48%, #E0E7FF 100%)',
+      surfaceGradient: 'linear-gradient(180deg, #FFFFFF 0%, #E6F4FF 100%)',
     },
   },
   imageTreatment: {
@@ -126,5 +131,6 @@ export const y2k = definePreset({
     overlayOpacity: 0.24,
     overlays: true,
   },
+  ornament: ornamentById('y2k-chrome-pill'),
   aiDirectives: ai,
 });

@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -103,8 +104,8 @@ export const geocities = definePreset({
       },
     },
     typography: {
-      display: "'Times New Roman', Times, serif",
-      body: "'Times New Roman', Times, serif",
+      display: "'Times New Roman', 'Tinos', Times, serif",
+      body: "'Times New Roman', 'Tinos', Times, serif",
       mono: "'Courier Prime', monospace",
       headlineTransform: 'none',
       headlineTracking: '0em',
@@ -113,7 +114,7 @@ export const geocities = definePreset({
     },
     texture: {
       kind: 'dots',
-      opacity: 1,
+      opacity: 0.24,
       color: '#FFFF00',
       scale: '60px',
     },
@@ -125,5 +126,6 @@ export const geocities = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('geocities-counter'),
   aiDirectives: ai,
 });

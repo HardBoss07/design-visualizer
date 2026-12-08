@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const byzantineMosaic = defineKitPreset({
   id: 'byzantine-mosaic',
@@ -17,9 +17,9 @@ export const byzantineMosaic = defineKitPreset({
     excerpt:
       'Byzantine mosaics rejected naturalistic depth for shimmering gold ground and hierarchical frontality. The image is not a window but a threshold.',
   },
-  fontsLabel: 'Cormorant Garamond + EB Garamond + IBM Plex Mono',
+  fontsLabel: 'Cinzel + EB Garamond + IBM Plex Mono',
   rulesLabel: '2px mosaic lead rule // 4px radius // gold-ground panels',
-  display: "'Cormorant Garamond', 'Times New Roman', serif",
+  display: "'Cinzel', 'Cormorant Garamond', serif",
   body: "'EB Garamond', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
@@ -41,9 +41,13 @@ export const byzantineMosaic = defineKitPreset({
   borderWidth: 2,
   borderStyle: 'solid',
   shadow: '0 1px 0 rgba(138,106,42,0.25), inset 0 0 0 1px rgba(255,248,220,0.35)',
-  weight: '600',
-  tracking: '0.02em',
+  weight: '700',
+  tracking: '0.03em',
   transform: 'none',
+  surfaceMaterial: {
+    surfaceGradient:
+      'linear-gradient(160deg, rgba(251,245,227,0.98) 0%, rgba(234,219,175,0.94) 100%)',
+  },
   texture: { kind: 'dots', opacity: 0.12, color: '#A07A2A', scale: '10px' },
   image: {
     cssFilter: 'sepia(0.3) saturate(0.9) contrast(1.05) brightness(1.02)',
@@ -60,7 +64,7 @@ export const byzantineMosaic = defineKitPreset({
     fillAccent: false,
     glow: 'soft',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('tesserae-border'),
   vibe: 'Byzantine mosaic gold-ground: tessellated gold field, lapis and tyrian accents, frontal sacred hierarchy, and luminous devotional stillness.',
   extraDo: [
     'Use gold-toned borders and restrained halos/glows only for focus and sacred emphasis.',

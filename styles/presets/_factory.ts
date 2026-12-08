@@ -2,24 +2,26 @@ import type {
   AiDirectives,
   Category,
   CornerRadii,
+  EditorialContent,
+  IconStyle,
   ImageTreatment,
+  Polarity,
+  PresetOrnament,
   RadiusScale,
   ResponsiveTokens,
+  SurfaceMaterial,
+  TextureShader,
   ThemeColors,
   ThemePreset,
   ThemeTokens,
   ThemeTypography,
-  TextureShader,
-  IconStyle,
-  EditorialContent,
-  Polarity,
-  PresetOrnament,
 } from '@/types/theme';
 import { NO_ORNAMENT } from '@/types/theme';
 import {
   DEFAULT_IMAGE_TREATMENT,
   DEFAULT_RADIUS_SCALE,
   DEFAULT_RESPONSIVE,
+  DEFAULT_SURFACE_MATERIAL,
   normalizeGeometry,
   type ThemeGeometryInput,
 } from './_defaults';
@@ -37,7 +39,12 @@ export function tagCategory(category: Category, presets: readonly ThemePreset[])
 export type PresetColorsInput = Omit<ThemeColors, 'success' | 'warning' | 'danger'> &
   Partial<Pick<ThemeColors, 'success' | 'warning' | 'danger'>>;
 
-export { DEFAULT_IMAGE_TREATMENT, DEFAULT_RADIUS_SCALE, DEFAULT_RESPONSIVE };
+export {
+  DEFAULT_IMAGE_TREATMENT,
+  DEFAULT_RADIUS_SCALE,
+  DEFAULT_RESPONSIVE,
+  DEFAULT_SURFACE_MATERIAL,
+};
 
 export interface PresetTokensInput {
   colors: PresetColorsInput;
@@ -46,6 +53,7 @@ export interface PresetTokensInput {
   texture: TextureShader;
   radiusScale?: RadiusScale;
   responsive?: ResponsiveTokens;
+  surfaceMaterial?: Partial<SurfaceMaterial>;
 }
 
 export interface DefinePresetInput {
@@ -123,6 +131,10 @@ export function definePreset(input: DefinePresetInput): ThemePreset {
     texture: input.tokens.texture,
     radiusScale: input.tokens.radiusScale ?? DEFAULT_RADIUS_SCALE,
     responsive: input.tokens.responsive ?? DEFAULT_RESPONSIVE,
+    surfaceMaterial: {
+      ...DEFAULT_SURFACE_MATERIAL,
+      ...input.tokens.surfaceMaterial,
+    },
   };
 
   return {

@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const gameboy = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('gameboy-bezel-led'),
   tokens: {
     colors: {
       page: '#8BAC0F',
@@ -113,9 +115,9 @@ export const gameboy = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.35,
+      opacity: 0.14,
       color: '#0F380F',
-      scale: '4px',
+      scale: '6px',
     },
   },
   imageTreatment: {

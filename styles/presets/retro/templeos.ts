@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const templeos = definePreset({
     glow: 'none',
   },
   polarity: 'light',
+  ornament: ornamentById('templeos-sprite-bar'),
   tokens: {
     colors: {
       page: '#55FFFF',
@@ -113,7 +115,7 @@ export const templeos = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.2,
+      opacity: 0.12,
       color: '#0000AA',
       scale: '8px',
     },

@@ -1,10 +1,10 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { aero } from './aero';
 import { amiga } from './amiga';
 import { commodore64 } from './commodore-64';
-import { frutigerMetro } from './frutiger-metro';
 import { frutiger } from './frutiger';
+import { frutigerMetro } from './frutiger-metro';
 import { gameboy } from './gameboy';
 import { macOsAqua } from './mac-os-aqua';
 import { mac1bit } from './mac1bit';

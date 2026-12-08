@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -56,6 +57,7 @@ export const splitflap = definePreset({
     glow: 'none',
   },
   polarity: 'dark',
+  ornament: ornamentById('splitflap-header'),
   tokens: {
     colors: {
       page: '#121214',
@@ -113,7 +115,7 @@ export const splitflap = definePreset({
     },
     texture: {
       kind: 'scanlines',
-      opacity: 0.3,
+      opacity: 0.12,
       color: '#F4F4F5',
       scale: '4px',
     },

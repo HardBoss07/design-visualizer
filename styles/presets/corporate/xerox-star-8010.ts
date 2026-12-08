@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const xeroxStar8010 = defineKitPreset({
   id: 'xerox-star-8010',
@@ -60,7 +60,7 @@ export const xeroxStar8010 = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('xerox-star-window'),
   vibe: 'Xerox Star 8010: pale office desktop, bitmapped window chrome, property sheets, and the calm first language of graphical office computing.',
   extraDo: [
     'Use window-like panels, clear labels, and document/property-sheet structure.',

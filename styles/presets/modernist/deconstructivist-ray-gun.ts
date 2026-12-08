@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const deconstructivistRayGun = defineKitPreset({
   id: 'deconstructivist-ray-gun',
@@ -17,9 +17,9 @@ export const deconstructivistRayGun = defineKitPreset({
     excerpt:
       'Deconstructivist graphic design fractured the Swiss grid into overlapping layers, distressed textures, and experimental spacing. The page performs emotion first, then invites reading as discovery.',
   },
-  fontsLabel: 'Arial Black + Times New Roman + IBM Plex Mono',
+  fontsLabel: 'Rubik Glitch + Times New Roman + IBM Plex Mono',
   rulesLabel: '2px fractured rule // 0px radius // overprint panels',
-  display: "'Arial Black', 'Helvetica Neue', Impact, sans-serif",
+  display: "'Rubik Glitch', 'Arial Black', Impact, sans-serif",
   body: "'Times New Roman', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
@@ -41,7 +41,7 @@ export const deconstructivistRayGun = defineKitPreset({
   borderWidth: 2,
   borderStyle: 'solid',
   shadow: '3px 3px 0 rgba(26,24,22,0.18)',
-  weight: '900',
+  weight: '400',
   tracking: '-0.01em',
   transform: 'uppercase',
   texture: { kind: 'stipple', opacity: 0.16, color: '#4A4540', scale: '10px' },
@@ -60,7 +60,7 @@ export const deconstructivistRayGun = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('raygun-smudge'),
   vibe: 'Ray Gun-era deconstruction: distressed newsprint, broken-grid slabs, overprinted red and teal, and typographic attitude that resists clean corporate order.',
   extraDo: [
     'Use blunt blocks, hard offsets, and high-contrast type scales to suggest fractured composition.',

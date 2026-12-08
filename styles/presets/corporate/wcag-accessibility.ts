@@ -19,8 +19,8 @@ export const wcagAccessibility = defineKitPreset({
   },
   fontsLabel: 'Atkinson Hyperlegible / Source Sans 3 + Source Sans 3 + IBM Plex Mono',
   rulesLabel: '2px focus rule // 4px radius // high-contrast semantic panels',
-  display: "'Source Sans 3', 'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif",
-  body: "'Source Sans 3', 'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif",
+  display: "'Atkinson Hyperlegible', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
+  body: "'Atkinson Hyperlegible', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace",
   polarity: 'light',
   colors: {

@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,17 +114,18 @@ export const swiss = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.35,
-      color: '#111111',
+      opacity: 0.14,
+      color: '#999997',
       scale: '64px',
     },
   },
   imageTreatment: {
-    cssFilter: 'sepia(0.2) saturate(0.8) contrast(1.08)',
-    mixBlendMode: 'multiply',
+    cssFilter: 'grayscale(1) contrast(1.18)',
+    mixBlendMode: 'normal',
     overlay: 'halftone',
-    overlayOpacity: 0.28,
+    overlayOpacity: 0.14,
     overlays: true,
   },
+  ornament: ornamentById('swiss-grid-cross'),
   aiDirectives: ai,
 });

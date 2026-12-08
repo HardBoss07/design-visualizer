@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const portolanSeaChart = defineKitPreset({
   id: 'portolan-sea-chart',
@@ -60,7 +60,7 @@ export const portolanSeaChart = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('compass-rose'),
   vibe: 'Portolan sea chart on aged vellum: rhumb-line red ink, sea-blue notation, compass-gold accents, and practical maritime cartography.',
   extraDo: [
     'Use thin ruled lines and small compass-like labels to suggest charting instruments.',

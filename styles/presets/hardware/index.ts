@@ -1,5 +1,5 @@
-import type { ThemePreset } from '@/types/theme';
 import { tagCategory } from '@/styles/presets/_factory';
+import type { ThemePreset } from '@/types/theme';
 import { apolloDsky } from './apollo-dsky';
 import { arcadeCabinet } from './arcade-cabinet';
 import { avionics } from './avionics';
