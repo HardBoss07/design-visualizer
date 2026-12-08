@@ -13,9 +13,11 @@ import { galleryPlacard } from './gallery-placard';
 import { herbarium } from './herbarium';
 import { medical } from './medical';
 import { morse } from './morse';
+import { patentDrawings } from './patent-drawings';
 import { punchCardIbm } from './punch-card-ibm';
 import { receipt } from './receipt';
 import { redacted } from './redacted';
+import { securityGuilloche } from './security-guilloche';
 import { thermal } from './thermal';
 import { topographic } from './topographic';
 import { vinylTestPress } from './vinyl-test-press';
@@ -34,9 +36,11 @@ export const INDUSTRIAL_PRESETS: ThemePreset[] = tagCategory('Industrial & Burea
   herbarium,
   medical,
   morse,
+  patentDrawings,
   punchCardIbm,
   receipt,
   redacted,
+  securityGuilloche,
   thermal,
   topographic,
   vinylTestPress,

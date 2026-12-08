@@ -1,0 +1,73 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { NO_ORNAMENT } from '@/types/theme';
+
+export const baroqueRococo = defineKitPreset({
+  id: 'baroque-rococo',
+  number: '107',
+  name: '107. Baroque & Rococo Ornamentation',
+  era: 'c. 1600 - 1780',
+  kicker: 'ROCAILLE // CHIAROSCURO',
+  headline: 'Baroque & Rococo',
+  subline:
+    'Gilded scrollwork, dramatic chiaroscuro, and asymmetrical cartouches. Ornament as spectacle, persuasion, and courtly power.',
+  motifs: ['Gilded Scrollwork', 'Velvet Maroon', 'Cartouche Frame', 'Chiaroscuro Contrast'],
+  editorial: {
+    kicker: 'THEATRICAL SPLENDOR',
+    title: 'The Drama of Surface',
+    excerpt:
+      'Baroque and Rococo design replaced Renaissance calm with motion, gilding, and sensual asymmetry. Every curve performs, turning objects and rooms into persuasive theater.',
+  },
+  fontsLabel: 'Cormorant Garamond + Spectral + IBM Plex Mono',
+  rulesLabel: '1px gilt rule // 10px radius // cartouche panels',
+  display: "'Cormorant Garamond', 'Times New Roman', serif",
+  body: "'Spectral', Georgia, serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#F6F0E4',
+    surface: '#FFF9EE',
+    surfaceAlt: '#EFE2C8',
+    inset: '#E6D5B2',
+    textPrimary: '#2B1E17',
+    textSecondary: '#5A4336',
+    textInverse: '#FFF9EE',
+    accentPrimary: '#7A2430', // velvet maroon
+    accentSecondary: '#8A5A12', // antique gold
+    accentHighlight: '#B07A1A',
+    border: '#9A7A4A',
+  },
+  cardRadius: 10,
+  controlRadius: 8,
+  borderWidth: 1,
+  borderStyle: 'solid',
+  shadow: '0 2px 6px rgba(43,30,23,0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
+  weight: '600',
+  tracking: '0.01em',
+  transform: 'none',
+  texture: { kind: 'paper', opacity: 0.12, color: '#8A6A3A', scale: '140px' },
+  image: {
+    cssFilter: 'sepia(0.22) saturate(0.9) contrast(1.1) brightness(0.98)',
+    mixBlendMode: 'multiply',
+    overlay: 'radial',
+    overlayOpacity: 0.18,
+    overlays: true,
+  },
+  icon: {
+    stroke: 1.5,
+    cap: 'round',
+    join: 'round',
+    frame: 'circle',
+    fillAccent: false,
+    glow: 'none',
+  },
+  ornament: NO_ORNAMENT,
+  vibe: 'Baroque and Rococo ornament: gilded scrollwork, velvet maroon, warm plaster, and theatrical chiaroscuro rendered as refined courtly UI.',
+  extraDo: [
+    'Use curved-feeling compositions through spacing and framed panels; keep surfaces warm and luminous.',
+    'Reserve maroon for primary actions and gold for borders, focus, and ceremonial emphasis.',
+  ],
+  extraDont: [
+    'Do not use flat brutalist blocks or cold tech grays as the dominant language.',
+    'Do not overuse gold fills; gilding should read as accent, not noise.',
+  ],
+});

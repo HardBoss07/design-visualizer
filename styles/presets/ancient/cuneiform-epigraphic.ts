@@ -1,0 +1,73 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { NO_ORNAMENT } from '@/types/theme';
+
+export const cuneiformEpigraphic = defineKitPreset({
+  id: 'cuneiform-epigraphic',
+  number: '101',
+  name: '101. Cuneiform & Epigraphic Stone Inscription',
+  era: 'c. 3200 BCE - Classical Antiquity',
+  kicker: 'TABULA I // LAPIS',
+  headline: 'Cuneiform & Epigraphic Stone',
+  subline:
+    'Wedge-impressed clay and chiseled square capitals on weathered stone. Law, lineage, and permanence carved into a strict baseline grid.',
+  motifs: ['Weathered Limestone', 'Incised Wedge Mark', 'Baseline Grid', 'Monumental Serif'],
+  editorial: {
+    kicker: 'MONUMENTAL RECORD',
+    title: 'Carved for Permanence',
+    excerpt:
+      'From clay tablets to Roman capitals, inscription systems turned speech into civic infrastructure. The grid is authority; the chisel is the interface.',
+  },
+  fontsLabel: 'Cinzel + Cormorant Garamond + IBM Plex Mono',
+  rulesLabel: '1px incised rule // 0px radius // stone slab surfaces',
+  display: "'Cinzel', 'Times New Roman', serif",
+  body: "'Cormorant Garamond', Georgia, serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#E8E0D0',
+    surface: '#F2EBDE',
+    surfaceAlt: '#DDD2BC',
+    inset: '#D4C7AE',
+    textPrimary: '#2B2620',
+    textSecondary: '#4A4338',
+    textInverse: '#F2EBDE',
+    accentPrimary: '#7A5A2E',
+    accentSecondary: '#5C6B5A',
+    accentHighlight: '#A67C3D',
+    border: '#8A7D67',
+  },
+  cardRadius: 0,
+  controlRadius: 0,
+  borderWidth: 1,
+  borderStyle: 'solid',
+  shadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(43,38,32,0.12)',
+  weight: '600',
+  tracking: '0.06em',
+  transform: 'uppercase',
+  texture: { kind: 'paper', opacity: 0.18, color: '#6B5F4A', scale: '120px' },
+  image: {
+    cssFilter: 'sepia(0.35) contrast(1.08) brightness(0.96) saturate(0.55)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.18,
+    overlays: true,
+  },
+  icon: {
+    stroke: 1.75,
+    cap: 'square',
+    join: 'miter',
+    frame: 'square',
+    fillAccent: false,
+    glow: 'none',
+  },
+  ornament: NO_ORNAMENT,
+  vibe: 'Cuneiform tablet and Roman epigraphic stone: incised marks, weathered limestone, baseline discipline, and monumental civic authority.',
+  extraDo: [
+    'Use ruled horizontal dividers to echo carved baselines and register lines.',
+    'Keep surfaces matte and mineral; depth should feel carved, not glossy.',
+  ],
+  extraDont: [
+    'Do not use playful rounded UI, neon gradients, or soft SaaS shadows.',
+    'Do not mix more than one accent color per component state.',
+  ],
+});

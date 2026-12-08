@@ -1,0 +1,73 @@
+import { defineKitPreset } from '@/styles/presets/_kit';
+import { NO_ORNAMENT } from '@/types/theme';
+
+export const portolanSeaChart = defineKitPreset({
+  id: 'portolan-sea-chart',
+  number: '105',
+  name: '105. Portolan Sea Charts',
+  era: 'c. 13th - 16th Century',
+  kicker: 'RHUMB LINE // MARE NOSTRUM',
+  headline: 'Portolan Sea Chart',
+  subline:
+    'Vellum coastal maps crossed by rhumb-line networks and compass roses. Navigation drawn from wind, ink, and lived coastline.',
+  motifs: ['Aged Vellum', 'Rhumb-Line Ink', 'Compass Rose', 'Coastal Script'],
+  editorial: {
+    kicker: 'NAUTICAL CARTOGRAPHY',
+    title: 'The Coast as Evidence',
+    excerpt:
+      'Portolan charts abandoned symbolic world diagrams for empirical sailing routes. Dense rhumb lines radiate from compass roses, turning sea travel into readable geometry.',
+  },
+  fontsLabel: 'IM Fell English + Cormorant Garamond + IBM Plex Mono',
+  rulesLabel: '1px ink rule // 2px radius // vellum chart panels',
+  display: "'IM Fell English', 'Times New Roman', serif",
+  body: "'Cormorant Garamond', Georgia, serif",
+  mono: "'IBM Plex Mono', monospace",
+  polarity: 'light',
+  colors: {
+    page: '#EFE3C8',
+    surface: '#F8F1DD',
+    surfaceAlt: '#E6D6B3',
+    inset: '#DCCAA2',
+    textPrimary: '#2A241B',
+    textSecondary: '#4A4032',
+    textInverse: '#F8F1DD',
+    accentPrimary: '#8B2E2A', // rhumb red
+    accentSecondary: '#2F5C6E', // sea ink
+    accentHighlight: '#B8892E', // compass gold
+    border: '#7A6A52',
+  },
+  cardRadius: 2,
+  controlRadius: 2,
+  borderWidth: 1,
+  borderStyle: 'solid',
+  shadow: '0 1px 2px rgba(42,36,27,0.1)',
+  weight: '400',
+  tracking: '0.01em',
+  transform: 'none',
+  texture: { kind: 'paper', opacity: 0.2, color: '#7A6545', scale: '160px' },
+  image: {
+    cssFilter: 'sepia(0.42) saturate(0.72) contrast(1.06) brightness(0.97)',
+    mixBlendMode: 'multiply',
+    overlay: 'paper',
+    overlayOpacity: 0.18,
+    overlays: true,
+  },
+  icon: {
+    stroke: 1.5,
+    cap: 'round',
+    join: 'round',
+    frame: 'circle',
+    fillAccent: false,
+    glow: 'none',
+  },
+  ornament: NO_ORNAMENT,
+  vibe: 'Portolan sea chart on aged vellum: rhumb-line red ink, sea-blue notation, compass-gold accents, and practical maritime cartography.',
+  extraDo: [
+    'Use thin ruled lines and small compass-like labels to suggest charting instruments.',
+    'Keep the palette sun-faded and inked; contrast should feel handwritten but legible.',
+  ],
+  extraDont: [
+    'Do not use satellite-photo realism or modern dashboard neon.',
+    'Do not over-round corners; chart panels should feel like trimmed vellum sheets.',
+  ],
+});

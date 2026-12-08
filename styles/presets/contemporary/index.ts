@@ -4,6 +4,7 @@ import { bentoApple } from './bento-apple';
 import { claymorphism } from './claymorphism';
 import { dichroicFoil } from './dichroic-foil';
 import { eink } from './eink';
+import { flatDesignMetro } from './flat-design-metro';
 import { fluentMica } from './fluent-mica';
 import { glassmorphism } from './glassmorphism';
 import { kintsugiUrushi } from './kintsugi-urushi';
@@ -21,6 +22,7 @@ export const CONTEMPORARY_PRESETS: ThemePreset[] = tagCategory('Contemporary & T
   claymorphism,
   dichroicFoil,
   eink,
+  flatDesignMetro,
   fluentMica,
   glassmorphism,
   kintsugiUrushi,
