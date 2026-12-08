@@ -68,7 +68,7 @@ const ALERTS = [
   },
 ] as const;
 
-function navigationSection(): string {
+export function navigationSection(): string {
   const tabs = TABS.map(
     (tab, index) =>
       `<button type="button" class="ds-tab" role="tab" data-nav-tab data-state="${index === 0 ? 'on' : 'off'}" aria-selected="${index === 0}"><span class="ds-tab-dot" aria-hidden="true"></span>${tab}</button>`,
@@ -92,7 +92,8 @@ function navigationSection(): string {
       </article>`;
 }
 
-function formControlsSection(): string {
+export function formControlsSection(nameSuffix = ''): string {
+  const radioName = `ds-plan${nameSuffix ? `-${nameSuffix}` : ''}`;
   return `      <article class="ds-surface ds-panel">
         <div class="panel-head">
           <span class="ds-eyebrow">07 / Form Controls</span><span class="ds-badge ds-badge--xxs">ON / OFF STATES</span>
@@ -104,8 +105,8 @@ function formControlsSection(): string {
         <div class="ds-form-grid">
           <label class="ds-check-row"><input type="checkbox" class="ds-checkbox" checked /><span>Include texture</span></label>
           <label class="ds-check-row"><input type="checkbox" class="ds-checkbox" /><span>Reduce motion</span></label>
-          <label class="ds-check-row"><input type="radio" name="ds-plan" class="ds-radio" checked /><span>Compact</span></label>
-          <label class="ds-check-row"><input type="radio" name="ds-plan" class="ds-radio" /><span>Comfortable</span></label>
+          <label class="ds-check-row"><input type="radio" name="${radioName}" class="ds-radio" checked /><span>Compact</span></label>
+          <label class="ds-check-row"><input type="radio" name="${radioName}" class="ds-radio" /><span>Comfortable</span></label>
         </div>
         <div class="ds-field">
           <div class="u-row u-between"><span class="ds-label">Density</span><span class="ds-mono u-xs-2" data-range-output>64%</span></div>
@@ -120,7 +121,7 @@ function formControlsSection(): string {
       </article>`;
 }
 
-function dataLedgerSection(): string {
+export function dataLedgerSection(): string {
   const rows = LEDGER_ROWS.map((row) => {
     const bars = row.spark
       .map((height) => `<span class="ds-spark-bar" style="--v:${height * 10}%"></span>`)
@@ -134,7 +135,7 @@ function dataLedgerSection(): string {
       </article>`;
 }
 
-function feedbackStackSection(): string {
+export function feedbackStackSection(): string {
   const alerts = ALERTS.map(
     (item) =>
       `<div class="ds-alert" data-tone="${item.tone}"><span class="ds-alert-icon" aria-hidden="true">${item.icon}</span><span><strong class="alert-title">${item.title}</strong><span class="u-op-85">${item.body}</span></span></div>`,
@@ -147,7 +148,7 @@ function feedbackStackSection(): string {
       </article>`;
 }
 
-function codeTerminalSection(): string {
+export function codeTerminalSection(): string {
   const command = 'npx design-visualizer export --preset swiss --format all';
   return `      <article class="ds-surface ds-panel">
         <div class="panel-head"><span class="ds-eyebrow">10 / Code Terminal</span><span class="ds-badge ds-badge--xxs">TOKENS v4</span></div>
@@ -158,7 +159,7 @@ function codeTerminalSection(): string {
       </article>`;
 }
 
-function mediaLabSection(input: HtmlCompileInput): string {
+export function mediaLabSection(input: HtmlCompileInput): string {
   const active = activeSampleMeta(input.activeSampleUrl);
   const activeSrc = active.id === '__upload__' ? ` src="${escapeAttr(active.dataUri)}"` : '';
   const overlay = input.preset.imageTreatment;
@@ -204,6 +205,12 @@ function ornamentSection(input: HtmlCompileInput): string {
   return `      <div class="dv-ornament" data-ornament="${escapeAttr(ornament.id)}" data-placement="${escapeAttr(ornament.placement)}" aria-hidden="true">${ornament.svgMarkup}</div>`;
 }
 
+/**
+ * Render extended interactive specimen sections (navigation, forms, ledger, feedback, terminal, media lab, footer).
+ *
+ * @param input Compiled HTML document input configuration.
+ * @returns HTML markup for extended showcase sections.
+ */
 export function renderExtendedSections(input: HtmlCompileInput): string {
   return [
     `      <div class="ds-grid-2">`,

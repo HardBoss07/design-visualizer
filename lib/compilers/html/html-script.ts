@@ -21,9 +21,26 @@ export function htmlInlineScript(sampleUris: Record<string, string> = {}): strin
       paint();
     });
   });
+  each('[data-page-tab]', function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-page-tab');
+      each('[data-page-tab]', function (other) {
+        var active = other === tab;
+        other.setAttribute('aria-selected', String(active));
+        other.setAttribute('data-active', String(active));
+      });
+      each('[data-page-view]', function (view) {
+        var visible = view.getAttribute('data-page-view') === target;
+        view.hidden = !visible;
+        view.setAttribute('data-active', String(visible));
+      });
+    });
+  });
   each('[data-nav-link]', function (link) {
     link.addEventListener('click', function () {
-      each('[data-nav-link]', function (other) {
+      var nav = link.closest('.dv-navbar');
+      var list = nav ? nav.querySelectorAll('[data-nav-link]') : document.querySelectorAll('[data-nav-link]');
+      Array.prototype.forEach.call(list, function (other) {
         other.setAttribute('data-active', String(other === link));
       });
     });
@@ -40,7 +57,8 @@ export function htmlInlineScript(sampleUris: Record<string, string> = {}): strin
         if (layer) layer.style.display = next ? '' : 'none';
       }
       if (name === 'alert') {
-        var badge = document.querySelector('[data-control-badge]');
+        var panel = button.closest('.ds-panel') || document;
+        var badge = panel.querySelector('[data-control-badge]');
         if (badge) badge.textContent = next ? 'ALERT' : 'ARMED';
       }
     });
@@ -51,18 +69,16 @@ export function htmlInlineScript(sampleUris: Record<string, string> = {}): strin
     button.addEventListener('click', function () {
       gain = gain >= 94 ? 68 : gain + 6;
       pulse += 1;
-      var bar = document.querySelector('[data-telemetry-bar]');
-      var value = document.querySelector('[data-telemetry-value]');
-      var counter = document.querySelector('[data-telemetry-pulse]');
-      if (bar) bar.style.width = gain + '%';
-      if (value) value.textContent = (gain * 1.2).toFixed(1) + ' dB';
-      if (counter) counter.textContent = String(pulse);
+      each('[data-telemetry-bar]', function (bar) { bar.style.width = gain + '%'; });
+      each('[data-telemetry-value]', function (value) { value.textContent = (gain * 1.2).toFixed(1) + ' dB'; });
+      each('[data-telemetry-pulse]', function (counter) { counter.textContent = String(pulse); });
     });
   });
   each('[data-control-apply]', function (button) {
     button.addEventListener('click', function () {
-      var input = document.querySelector('[data-control-input]');
-      var feedback = document.querySelector('[data-control-feedback]');
+      var panel = button.closest('.ds-panel') || document;
+      var input = panel.querySelector('[data-control-input]');
+      var feedback = panel.querySelector('[data-control-feedback]');
       if (input && feedback) {
         var tag = input.value.trim().toUpperCase() || 'UNTITLED';
         feedback.textContent = 'TAG COMMITTED // ' + tag;
@@ -71,25 +87,28 @@ export function htmlInlineScript(sampleUris: Record<string, string> = {}): strin
   });
   each('[data-nav-tab]', function (tab) {
     tab.addEventListener('click', function () {
-      each('[data-nav-tab]', function (other) {
+      var panel = tab.closest('.ds-panel') || document;
+      Array.prototype.forEach.call(panel.querySelectorAll('[data-nav-tab]'), function (other) {
         var on = other === tab;
         other.setAttribute('data-state', on ? 'on' : 'off');
         other.setAttribute('aria-selected', String(on));
       });
-      var label = document.querySelector('[data-nav-brand-label]');
+      var label = panel.querySelector('[data-nav-brand-label]');
       if (label) label.textContent = tab.textContent.trim();
     });
   });
   each('[data-nav-filter]', function (pill) {
     pill.addEventListener('click', function () {
-      each('[data-nav-filter]', function (other) {
+      var panel = pill.closest('.ds-panel') || document;
+      Array.prototype.forEach.call(panel.querySelectorAll('[data-nav-filter]'), function (other) {
         other.setAttribute('aria-pressed', String(other === pill));
       });
     });
   });
   each('[data-range]', function (range) {
     range.addEventListener('input', function () {
-      var output = document.querySelector('[data-range-output]');
+      var panel = range.closest('.ds-panel') || document;
+      var output = panel.querySelector('[data-range-output]');
       if (output) output.textContent = range.value + '%';
     });
   });

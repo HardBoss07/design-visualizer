@@ -72,6 +72,12 @@ function frameDecoration(frame: IconStyle['frame']): string {
   return '';
 }
 
+/**
+ * Render the HTML adaptive iconography grid section for a standalone specimen.
+ *
+ * @param preset Active theme preset defining stroke, cap, join, and frame styling.
+ * @returns HTML section markup.
+ */
 export function iconGridSection(preset: ThemePreset): string {
   const { stroke, cap, join, frame, fillAccent, glow } = preset.iconStyle;
   const stageClass = glow !== 'none' ? ' has-glow' : '';
@@ -119,6 +125,13 @@ function colorRows(tokens: ThemeTokens): string {
     .join('\n');
 }
 
+/**
+ * Render the HTML typography and palette specimen table section.
+ *
+ * @param preset Active theme preset metadata.
+ * @param tokens Resolved token tree supplying colors and font stacks.
+ * @returns HTML section markup.
+ */
 export function specimenSection(preset: ThemePreset, tokens: ThemeTokens): string {
   const swatches = SWATCHES.map(
     (swatch) => `          <div class="ds-swatch">

@@ -86,6 +86,7 @@ const SVG_BY_ID: Record<string, string> = {
 </svg>`,
 };
 
+/** Self-contained CC0 image metadata with an inlined data URI for offline HTML exports. */
 export interface InlineSample {
   id: string;
   label: string;
@@ -98,6 +99,12 @@ function svgToDataUri(svg: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/**
+ * Resolve a sample image URL or data URI to an inline SVG data URI.
+ *
+ * @param url Sample asset URL or uploaded data URI.
+ * @returns Inline data URI string.
+ */
 export function sampleDataUri(url: string): string {
   if (url.startsWith('data:')) return url;
   const sample = sampleByUrl(url);
@@ -127,6 +134,12 @@ export function inlineSamples(): InlineSample[] {
   }));
 }
 
+/**
+ * Resolve display metadata and inline data URI for the currently selected media lab image.
+ *
+ * @param activeSampleUrl Active sample URL or uploaded data URI.
+ * @returns Sample metadata record for the exported media lab frame.
+ */
 export function activeSampleMeta(activeSampleUrl: string): {
   id: string;
   label: string;

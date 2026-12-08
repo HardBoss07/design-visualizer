@@ -43,12 +43,12 @@ export function layoutControlsCss(): string {
 .ds-meta-strip dt { opacity: .55; text-transform: uppercase; letter-spacing: .08em; }
 .ds-meta-strip dd { margin: .1rem 0 0; font-weight: 700; }
 @media (max-width: 1024px) {
-  .ds-grid-3, .ds-grid-2, .ds-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-grid-4, .ds-grid-3, .ds-grid-2, .ds-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ds-specimen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ds-panel, .ds-hero-body { padding: var(--ds-tablet-surface-padding); }
 }
 @media (max-width: 640px) {
-  .ds-grid-3, .ds-grid-2, .ds-form-grid, .ds-specimen-grid, .u-grid-3, .u-grid-2 { grid-template-columns: 1fr; }
+  .ds-grid-4, .ds-grid-3, .ds-grid-2, .ds-form-grid, .ds-specimen-grid, .u-grid-3, .u-grid-2 { grid-template-columns: 1fr; }
   .ds-hero-top { flex-direction: column; }
   .ds-hero-stamp { width: 100%; text-align: left; }
   .ds-nav { flex-direction: column; align-items: flex-start; }

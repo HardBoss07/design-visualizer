@@ -119,5 +119,13 @@ export function layoutBaseCss(): string {
 .media-grid { grid-template-columns: 1.6fr 1fr; gap: 1rem; margin-top: 1rem; }
 .ds-sample { overflow: hidden; padding: .25rem; text-align: left; font-size: .62rem; }
 .ds-sample-img { display: block; height: 3.5rem; width: 100%; object-fit: cover; filter: var(--ds-image-filter); }
-.ds-sample-label { display: block; margin-top: .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`;
+.ds-sample-label { display: block; margin-top: .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.ds-kpi-value { margin-top: .25rem; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ds-page-switcher { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .9rem; background-color: var(--ds-card-bg); color: var(--ds-text-primary); border: var(--ds-card-border-width) var(--ds-card-border-style) var(--ds-card-border-color); border-radius: var(--ds-card-radius); }
+.ds-page-tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ds-page-tab { background-color: var(--ds-bg-surface-alt); color: var(--ds-text-secondary); border: 1px solid color-mix(in srgb, var(--ds-border-color) 55%, transparent); border-radius: var(--ds-badge-radius, var(--ds-comp-radius)); padding: .35rem .7rem; font-family: var(--ds-font-mono); font-size: .66rem; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+.ds-page-tab[data-active='true'] { background-color: var(--ds-accent-primary); color: var(--ds-on-accent); border-color: var(--ds-accent-primary); }
+.ds-page-view { display: flex; flex-direction: column; gap: 1.5rem; }
+.ds-page-view[hidden] { display: none; }`;
 }

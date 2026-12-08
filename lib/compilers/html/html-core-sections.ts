@@ -1,11 +1,11 @@
 import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
-import { escapeHtml } from './html-escape';
 import { iconGridSection, specimenSection } from './html-core-extras';
+import { escapeHtml } from './html-escape';
 import type { HtmlCompileInput } from './html-types';
 
 const NAV_LINKS = ['Overview', 'Systems', 'Archive', 'Specs'] as const;
 
-function navbarSection(includeBothPolarities: boolean): string {
+export function navbarSection(includeBothPolarities: boolean): string {
   const links = NAV_LINKS.map(
     (link, index) =>
       `          <button type="button" class="dv-navbar-link" data-nav-link data-active="${index === 0}">${link}</button>`,
@@ -28,7 +28,7 @@ ${themeToggle}          <button type="button" class="dv-navbar-search" title="Se
       </header>`;
 }
 
-function heroSection(preset: ThemePreset): string {
+export function heroSection(preset: ThemePreset): string {
   const motifs = preset.motifs
     .map((motif) => `<span class="ds-badge ds-badge--hero">${escapeHtml(motif)}</span>`)
     .join('');
@@ -58,7 +58,7 @@ function heroSection(preset: ThemePreset): string {
       </section>`;
 }
 
-function telemetrySection(): string {
+export function telemetrySection(): string {
   return `      <article class="ds-surface ds-panel">
         <div class="ds-card-head">
           <div class="panel-head">
@@ -87,7 +87,7 @@ function telemetrySection(): string {
       </article>`;
 }
 
-function editorialSection(preset: ThemePreset): string {
+export function editorialSection(preset: ThemePreset): string {
   return `      <article class="ds-surface ds-panel">
         <div class="ds-card-head">
           <div class="panel-head">
@@ -121,7 +121,8 @@ function switchRow(label: string, hint: string, checked: boolean, name: string):
         </div>`;
 }
 
-function controlsSection(): string {
+export function controlsSection(idSuffix = ''): string {
+  const inputId = `ds-console-input${idSuffix ? `-${idSuffix}` : ''}`;
   return `      <article class="ds-surface ds-panel">
         <div class="ds-card-head">
           <div class="panel-head">
@@ -135,9 +136,9 @@ ${switchRow('Surface Texture Grain', 'Ambient pattern &amp; scanlines', true, 't
 ${switchRow('High-Alert Accent', 'Boost primary signal state', false, 'alert')}
         </div>
         <div class="u-col u-gap-3">
-          <label for="ds-console-input" class="ds-eyebrow u-op-80">Command / Tag Label</label>
+          <label for="${inputId}" class="ds-eyebrow u-op-80">Command / Tag Label</label>
           <div class="u-row control-row">
-            <input id="ds-console-input" type="text" class="ds-input" value="SECTOR-07" maxlength="18" data-control-input />
+            <input id="${inputId}" type="text" class="ds-input" value="SECTOR-07" maxlength="18" data-control-input />
             <button type="button" class="ds-btn-primary u-none" data-control-apply>Set</button>
           </div>
         </div>
@@ -145,6 +146,12 @@ ${switchRow('High-Alert Accent', 'Boost primary signal state', false, 'alert')}
       </article>`;
 }
 
+/**
+ * Render the primary specimen sections (navbar, hero, core cards, icons, and token table).
+ *
+ * @param input Compiled HTML document input configuration.
+ * @returns HTML markup for the top half of the standalone specimen.
+ */
 export function renderCoreSections(input: HtmlCompileInput): string {
   return [
     navbarSection(input.includeBothPolarities ?? false),
