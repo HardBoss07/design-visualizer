@@ -1,5 +1,11 @@
 import type { DeepPartial } from '@/types/theme';
 
+/**
+ * Check whether an unknown value is a non-null, non-array plain record.
+ *
+ * @param value Value to inspect.
+ * @returns True when `value` is a plain object.
+ */
 export function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -16,7 +22,13 @@ function mergeValue(base: unknown, patch: unknown): unknown {
   return patch;
 }
 
-/** Recursively merge a sparse override patch over the preset token tree. */
+/**
+ * Recursively merge a sparse override patch over the preset token tree.
+ *
+ * @param base Base token object.
+ * @param patch Sparse override patch.
+ * @returns Newly merged token object without mutating `base` or `patch`.
+ */
 export function deepMerge<T>(base: T, patch: DeepPartial<T>): T {
   return mergeValue(base, patch as unknown) as T;
 }
@@ -40,8 +52,11 @@ function deleteAt(node: unknown, path: readonly string[]): unknown {
 }
 
 /**
- * Reset a single control: delete the leaf key and prune any empty parent
- * objects. Returns a new tree; the input is never mutated.
+ * Reset a single control by deleting its leaf key and pruning empty parent objects.
+ *
+ * @param source Sparse overrides object.
+ * @param path Property path segments to delete.
+ * @returns New override tree without mutating `source`.
  */
 export function deleteLeafPath<T>(source: T, path: readonly string[]): T {
   return deleteAt(source, path) as T;
@@ -55,11 +70,25 @@ function setAt(node: unknown, path: readonly string[], value: unknown): unknown 
   return copy;
 }
 
-/** Write a leaf into a sparse override tree, creating parents as needed. */
+/**
+ * Write a leaf value into a sparse override tree, creating parent objects as needed.
+ *
+ * @param source Existing overrides tree.
+ * @param path Property path segments to update.
+ * @param value New leaf value.
+ * @returns New override tree without mutating `source`.
+ */
 export function setLeafPath<T>(source: T, path: readonly string[], value: unknown): T {
   return setAt(source, path, value) as T;
 }
 
+/**
+ * Read a nested value by path from an object tree, returning `undefined` when missing.
+ *
+ * @param source Target object tree.
+ * @param path Property path segments.
+ * @returns Value at `path` or `undefined`.
+ */
 export function getLeafPath(source: unknown, path: readonly string[]): unknown {
   let current: unknown = source;
   for (const key of path) {
@@ -69,11 +98,24 @@ export function getLeafPath(source: unknown, path: readonly string[]): unknown {
   return current;
 }
 
+/**
+ * Check whether an override leaf is defined at the given property path.
+ *
+ * @param source Overrides tree.
+ * @param path Property path segments.
+ * @returns True when a non-undefined value exists at `path`.
+ */
 export function hasLeafPath(source: unknown, path: readonly string[]): boolean {
   return getLeafPath(source, path) !== undefined;
 }
 
-/** Flatten a token tree to "colors.page" -> value string pairs. */
+/**
+ * Flatten a nested token tree into `[dotPath, stringValue]` pairs.
+ *
+ * @param source Token subtree to flatten.
+ * @param prefix Accumulated dot-separated key prefix.
+ * @returns Array of flattened `[path, value]` tuples.
+ */
 export function flattenTokens(source: unknown, prefix = ''): Array<[string, string]> {
   if (!isPlainObject(source)) return [];
   const entries: Array<[string, string]> = [];

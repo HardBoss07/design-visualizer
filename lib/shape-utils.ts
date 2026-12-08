@@ -1,5 +1,6 @@
 import type { BorderStyle, BorderWidthKey, CornerRadii, CornerShapeOption } from '@/types/theme';
 
+/** Human-readable display labels for every corner shape preset option. */
 export const CORNER_SHAPE_LABELS: Record<CornerShapeOption, string> = {
   custom: 'Custom',
   sharp: 'Sharp',
@@ -12,6 +13,7 @@ export const CORNER_SHAPE_LABELS: Record<CornerShapeOption, string> = {
   notched: 'Notched',
 };
 
+/** Named CSS length presets for component border widths. */
 export const BORDER_WIDTH_VALUES: Record<BorderWidthKey, string> = {
   none: '0px',
   hairline: '1px',
@@ -32,12 +34,22 @@ const SHAPE_VALUE: Record<CornerShapeOption, string> = {
   notched: '0px',
 };
 
+/** Resolved CSS radius, corner-shape, and clip-path declarations for a component. */
 export interface CornerShapeDeclarations {
+  /** Explicit four-corner CSS border-radius lengths. */
   radius: CornerRadii;
+  /** CSS `corner-shape` declaration value (`'round'` or `'squircle'`). */
   cornerShape: string;
+  /** CSS `clip-path` polygon declaration for chamfered/notched shapes, or `'none'`. */
   clipPath: string;
 }
 
+/**
+ * Resolves explicit four-corner radius, `corner-shape`, and `clip-path` values for a corner shape preset.
+ * @param shape Selected corner shape option.
+ * @param authored Explicit four-corner radii used when `shape === 'custom'`.
+ * @returns Resolved CSS geometry declarations.
+ */
 export function cornerShapeDeclarations(
   shape: CornerShapeOption,
   authored: CornerRadii,
@@ -69,6 +81,11 @@ export function cornerShapeDeclarations(
   };
 }
 
+/**
+ * Checks whether a string is a valid CSS border-style value supported by the workbench.
+ * @param value Candidate border style string.
+ * @returns `true` when `value` matches a valid `BorderStyle`.
+ */
 export function isBorderStyle(value: string): value is BorderStyle {
   return [
     'solid',
@@ -83,12 +100,21 @@ export function isBorderStyle(value: string): value is BorderStyle {
   ].includes(value);
 }
 
-/** Human readable border summary used by DESIGN.md and the workbench. */
+/**
+ * Formats a human-readable border specification summary for DESIGN.md and the workbench.
+ * @param width Border width CSS length.
+ * @param style Candidate border style string.
+ * @returns Combined border summary string (falls back to `'solid'` when unrecognized).
+ */
 export function borderSummary(width: string, style: string): string {
   return `${width} ${isBorderStyle(style) ? style : 'solid'}`;
 }
 
-/** Return a human-readable preview thumbnail style for shape selectors. */
+/**
+ * Builds inline thumbnail preview styles for corner shape selector buttons.
+ * @param shape Corner shape option to preview.
+ * @returns React style object with `borderRadius` and optional `clipPath`.
+ */
 export function shapeThumbnailStyle(shape: CornerShapeOption): {
   borderRadius: string;
   clipPath?: string;

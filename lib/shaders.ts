@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ShaderKind } from '@/types/theme';
 
+/** CSS background properties produced for a named procedural shader. */
 export interface ShaderLayers {
   backgroundImage?: string;
   backgroundSize?: string;
@@ -8,23 +9,28 @@ export interface ShaderLayers {
   backgroundColor?: string;
 }
 
-const s = (scale: string | undefined, fallback: string): string => scale ?? fallback;
+const scaleOrFallback = (scale: string | undefined, fallback: string): string => scale ?? fallback;
 
 /**
- * The single source of truth for every named shader. Used by the live preview
- * (React style object) and by both CSS compilers (declaration string).
+ * Build CSS background layer properties for a named procedural shader.
+ * Shared by the live preview and both CSS export compilers.
+ *
+ * @param kind Named shader pattern.
+ * @param color Pattern ink color.
+ * @param scale Optional tile dimension override (e.g. `"12px"`).
+ * @returns CSS background declarations for the requested shader.
  */
 export function shaderLayers(kind: ShaderKind, color: string, scale?: string): ShaderLayers {
   switch (kind) {
     case 'dots':
       return {
         backgroundImage: `radial-gradient(${color} 1px, transparent 0)`,
-        backgroundSize: `${s(scale, '12px')} ${s(scale, '12px')}`,
+        backgroundSize: `${scaleOrFallback(scale, '12px')} ${scaleOrFallback(scale, '12px')}`,
       };
     case 'grid':
       return {
         backgroundImage: `linear-gradient(to right, ${color} 1px, transparent 1px), linear-gradient(to bottom, ${color} 1px, transparent 1px)`,
-        backgroundSize: `${s(scale, '48px')} ${s(scale, '48px')}`,
+        backgroundSize: `${scaleOrFallback(scale, '48px')} ${scaleOrFallback(scale, '48px')}`,
       };
     case 'scanlines':
       return {
@@ -33,7 +39,7 @@ export function shaderLayers(kind: ShaderKind, color: string, scale?: string): S
     case 'halftone':
       return {
         backgroundImage: `radial-gradient(${color} 1px, transparent 1px), radial-gradient(${color} 1px, transparent 1px)`,
-        backgroundSize: `${s(scale, '8px')} ${s(scale, '8px')}`,
+        backgroundSize: `${scaleOrFallback(scale, '8px')} ${scaleOrFallback(scale, '8px')}`,
         backgroundPosition: '0 0, 4px 4px',
       };
     case 'diagonal':
@@ -65,7 +71,7 @@ export function shaderLayers(kind: ShaderKind, color: string, scale?: string): S
     case 'stipple':
       return {
         backgroundImage: `radial-gradient(${color} 1.5px, transparent 1.5px)`,
-        backgroundSize: `${s(scale, '10px')} ${s(scale, '14px')}`,
+        backgroundSize: `${scaleOrFallback(scale, '10px')} ${scaleOrFallback(scale, '14px')}`,
       };
     case 'hazard':
       return {
@@ -78,7 +84,7 @@ export function shaderLayers(kind: ShaderKind, color: string, scale?: string): S
     case 'checker':
       return {
         backgroundImage: `linear-gradient(45deg, ${color} 25%, transparent 25%), linear-gradient(-45deg, ${color} 25%, transparent 25%), linear-gradient(45deg, transparent 75%, ${color} 75%), linear-gradient(-45deg, transparent 75%, ${color} 75%)`,
-        backgroundSize: `${s(scale, '8px')} ${s(scale, '8px')}`,
+        backgroundSize: `${scaleOrFallback(scale, '8px')} ${scaleOrFallback(scale, '8px')}`,
         backgroundPosition: '0 0, 0 4px, 4px -4px, -4px 0',
       };
     case 'weave':
@@ -86,12 +92,20 @@ export function shaderLayers(kind: ShaderKind, color: string, scale?: string): S
         backgroundImage: `linear-gradient(to right, ${color} 1px, transparent 1px), linear-gradient(to bottom, ${color} 1px, transparent 1px)`,
         backgroundSize: '6px 6px',
       };
-    case 'none':
     default:
       return {};
   }
 }
 
+/**
+ * Build a React inline style object for a preview stage texture overlay.
+ *
+ * @param kind Named shader pattern.
+ * @param color Pattern ink color.
+ * @param opacity Layer opacity (`0..1`).
+ * @param scale Optional tile dimension override.
+ * @returns React CSSProperties object with `pointerEvents: 'none'`.
+ */
 export function shaderStyle(
   kind: ShaderKind,
   color: string,
@@ -102,7 +116,14 @@ export function shaderStyle(
   return { ...layers, opacity, pointerEvents: 'none' };
 }
 
-/** Emit shader declarations for style.css / theme.css. */
+/**
+ * Format CSS background declarations for `style.css` and `theme.css` exports.
+ *
+ * @param kind Named shader pattern.
+ * @param color Pattern ink color.
+ * @param scale Optional tile dimension override.
+ * @returns Indented CSS declaration lines separated by newlines.
+ */
 export function shaderDeclarations(kind: ShaderKind, color: string, scale?: string): string {
   const layers = shaderLayers(kind, color, scale);
   const lines: string[] = [];

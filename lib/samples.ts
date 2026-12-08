@@ -1,7 +1,14 @@
+/**
+ * Descriptor for a built-in Creative Commons Zero reference artwork asset.
+ */
 export interface Cc0Sample {
+  /** Unique sample identifier. */
   id: string;
+  /** Human-readable artwork title. */
   label: string;
+  /** Public path under `/samples`. */
   url: string;
+  /** Attribution and category label shown inside the media studio frame. */
   credit: string;
 }
 
@@ -33,8 +40,14 @@ export const CC0_SAMPLES: Cc0Sample[] = [
   },
 ];
 
+/** Default sample artwork URL displayed on initial stage render. */
 export const DEFAULT_SAMPLE_URL = CC0_SAMPLES[0].url;
 
+/**
+ * Finds a built-in CC0 sample entry matching the provided URL.
+ * @param url Sample asset URL or uploaded data URL.
+ * @returns Matching `Cc0Sample` descriptor or `undefined` for custom uploads.
+ */
 export function sampleByUrl(url: string): Cc0Sample | undefined {
   return CC0_SAMPLES.find((sample) => sample.url === url);
 }

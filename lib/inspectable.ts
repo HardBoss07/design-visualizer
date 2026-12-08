@@ -1,15 +1,28 @@
 import type { ComponentKey, InspectableElementTarget, PreviewState } from '@/types/theme';
 
+/**
+ * Editable semantic color token path displayed in the element inspector.
+ */
 export interface TokenColorPath {
+  /** Human-readable field label. */
   label: string;
+  /** Path segments into `ThemeTokens`. */
   path: readonly string[];
 }
 
+/**
+ * Inspector configuration for a clickable stage element target.
+ */
 export interface InspectableDefinition {
+  /** Machine-readable inspectable target key. */
   target: InspectableElementTarget;
+  /** Human-readable element title. */
   label: string;
+  /** Short inspector hint describing what tokens the element controls. */
   description: string;
+  /** Component family key when the target exposes geometry and interactive states. */
   componentKey?: ComponentKey;
+  /** State tabs available for editing and preview forcing. */
   stateTabs: readonly PreviewState[];
   /** Semantic token paths for elements without component geometry. */
   tokenColors?: readonly TokenColorPath[];
@@ -18,6 +31,7 @@ export interface InspectableDefinition {
 const BASE_STATES: readonly PreviewState[] = ['default', 'hover', 'active'];
 const STATEFUL: readonly PreviewState[] = ['default', 'hover', 'active', 'on', 'off'];
 
+/** Registry mapping every stage `data-inspectable` target to its inspector schema. */
 export const INSPECTABLE_ELEMENTS: Record<InspectableElementTarget, InspectableDefinition> = {
   heroHeader: {
     target: 'heroHeader',
@@ -163,6 +177,11 @@ export const INSPECTABLE_ELEMENTS: Record<InspectableElementTarget, InspectableD
   },
 };
 
+/**
+ * Looks up the inspector configuration for a stage element target.
+ * @param target Inspectable target identifier or `null` when nothing is selected.
+ * @returns Matching `InspectableDefinition`, or `null` when `target` is `null`.
+ */
 export function inspectableDefinition(
   target: InspectableElementTarget | null,
 ): InspectableDefinition | null {
