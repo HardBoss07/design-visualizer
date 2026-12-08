@@ -1,18 +1,18 @@
 import { ensureReadableForeground } from '@/lib/color-math';
 import type { ComponentKey, ThemeTokens } from '@/types/theme';
 import { COMPONENT_KEYS } from '@/types/theme';
-import { tokensToCssVars, paletteAliasMap, paletteReference } from './to-css-vars';
 import { buildComponentBase, isNoopGeometryValue, resolveGeometry } from './compactor/geometry';
 import {
   COMPONENT_SLUGS,
-  GEOMETRY_CSS_PROP,
-  STATEFUL_COMPONENTS,
   type CompactedComponent,
   type CompactedDesignSpec,
   type CompactedGeometry,
   type CompactedGeometryKey,
   type ExportOptions,
+  GEOMETRY_CSS_PROP,
+  STATEFUL_COMPONENTS,
 } from './compactor/types';
+import { paletteAliasMap, paletteReference, tokensToCssVars } from './to-css-vars';
 
 const ALIAS_KEYS = new Set([
   '--ds-kicker-text',

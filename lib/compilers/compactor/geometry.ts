@@ -42,6 +42,12 @@ export function resolveGeometry(geometry: ComponentGeometry): CompactedGeometry 
   };
 }
 
+/**
+ * Compute the shared modal base geometry across all component groups.
+ *
+ * @param geometries Resolved geometry list for every component.
+ * @returns Modal baseline geometry used for `--ds-comp-*` tokens.
+ */
 export function buildComponentBase(geometries: readonly CompactedGeometry[]): CompactedGeometry {
   const pick = (key: keyof CompactedGeometry): string => modalValue(geometries.map((g) => g[key]));
   const borderWidth = pick('borderWidth');

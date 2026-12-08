@@ -1,6 +1,7 @@
 import { invertPolarity } from '@/lib/color-math';
 import type { ThemeTokens } from '@/types/theme';
 
+/** Paired light and dark resolved token trees derived from a single theme state. */
 export interface PolarityPair {
   light: ThemeTokens;
   dark: ThemeTokens;

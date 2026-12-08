@@ -1,16 +1,27 @@
-import { contrastRatio, hexToRgb } from '@/lib/color-math';
 import { flattenTokens, getLeafPath } from '@/lib/merge-tokens';
 import type { ColorAdjust, DeepPartial, Polarity, ThemePreset, ThemeTokens } from '@/types/theme';
-import { CATEGORY_FULL_NAMES, COMPONENT_KEYS } from '@/types/theme';
-import { COMPONENT_LABELS } from '@/lib/token-utils';
+import { CATEGORY_FULL_NAMES } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
-import { paletteAliasMap } from './to-css-vars';
-import type { CompactedComponent, CompactedDesignSpec } from './compactor/types';
-import { GEOMETRY_CSS_PROP } from './compactor/types';
+import {
+  buildContrastCallout,
+  buildDualContrastCallout,
+  buildDualPaletteTable,
+  buildPaletteTable,
+  POLARITY_CONTRACT,
+} from './design-md-palette';
+import {
+  buildGeometryNotes,
+  buildGeometryTable,
+  buildStatefulTable,
+  buildStateTable,
+  buildTokenArchitectureSection,
+  buildVibeSection,
+} from './design-md-sections';
 import { ornamentDesignSection } from './ornament-export';
-import { siteChromeDesignSection } from './site-chrome-md';
 import { resolvePolarityPair } from './polarity';
+import { siteChromeDesignSection } from './site-chrome-md';
 
+/** Input payload for compiling an AI-ready `DESIGN.md` specification. */
 export interface DesignMdInput {
   preset: ThemePreset;
   tokens: ThemeTokens;
@@ -21,7 +32,7 @@ export interface DesignMdInput {
   includeBothPolarities?: boolean;
 }
 
-function overrideSection(input: DesignMdInput): string {
+function buildOverrideSection(input: DesignMdInput): string {
   const overrides = input.overrides ?? {};
   const entries = flattenTokens(overrides);
   const lines: string[] = [];
@@ -42,194 +53,7 @@ function overrideSection(input: DesignMdInput): string {
   return `The following tokens were changed at runtime and must be treated as authoritative:\n\n${lines.join('\n')}`;
 }
 
-function paletteTable(tokens: ThemeTokens): string {
-  const rows = Object.entries(tokens.colors).map(([name, value]) => {
-    const rgb = hexToRgb(value);
-    return `| ${name} | \`${value}\` | \`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})\` | ${rgb.a.toFixed(2)} |`;
-  });
-  return `| Token | HEX | RGB (0-255) | Alpha |\n| --- | --- | --- | --- |\n${rows.join('\n')}`;
-}
-
-function contrastCallout(tokens: ThemeTokens): string {
-  const ratio = contrastRatio(tokens.colors.textPrimary, tokens.colors.surface);
-  const muted = contrastRatio(tokens.colors.textSecondary, tokens.colors.surface);
-  return `- Primary ink on surface: **${ratio.toFixed(2)}:1**
-- Muted ink on surface: **${muted.toFixed(2)}:1**
-- Target WCAG 2.1: AAA ≥ 7:1, AA ≥ 4.5:1 for body copy.`;
-}
-
-function dualPaletteTable(light: ThemeTokens, dark: ThemeTokens): string {
-  const rows = Object.entries(light.colors).map(([name, lightValue]) => {
-    const darkValue = dark.colors[name as keyof typeof dark.colors];
-    const lightRgb = hexToRgb(lightValue);
-    const darkRgb = hexToRgb(darkValue);
-    return `| ${name} | \`${lightValue}\` | \`${darkValue}\` | \`rgb(${lightRgb.r}, ${lightRgb.g}, ${lightRgb.b})\` | \`rgb(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b})\` |`;
-  });
-  return `| Token | Light | Dark | Light RGB | Dark RGB |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
-}
-
-function dualContrastCallout(light: ThemeTokens, dark: ThemeTokens): string {
-  const line = (label: string, tokens: ThemeTokens): string => {
-    const page = contrastRatio(tokens.colors.textPrimary, tokens.colors.page);
-    const surface = contrastRatio(tokens.colors.textPrimary, tokens.colors.surface);
-    return `- ${label}: primary ink on page **${page.toFixed(2)}:1**, on surface **${surface.toFixed(2)}:1**`;
-  };
-  return `${line('Light', light)}
-${line('Dark', dark)}
-- Target WCAG 2.1: AAA ≥ 7:1, AA ≥ 4.5:1 for body copy.`;
-}
-
-const POLARITY_CONTRACT = `### Polarity Switching Contract
-
-Emit the light palette in \`:root\` and keep the dark palette in overrides:
-
-\`\`\`css
-:root { color-scheme: light; /* light tokens */ }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light) { color-scheme: dark; /* changed tokens */ }
-}
-
-:root[data-theme="dark"], :root.dark { color-scheme: dark; /* changed tokens */ }
-\`\`\`
-
-- System preference selects dark automatically.
-- \`data-theme="light"\` (or \`.light\`) pins light even when the OS is dark.
-- \`data-theme="dark"\` (or \`.dark\`) pins dark regardless of the OS.
-- Every surface, border, text and component state token switches together; never
-  override only \`bg-page\` or \`text-primary\`.`;
-
-function geometryGroups(spec: CompactedDesignSpec): CompactedComponent[][] {
-  const groups: CompactedComponent[][] = [];
-  const index = new Map<string, CompactedComponent[]>();
-  for (const component of spec.components) {
-    const { geometry } = component;
-    const tuple = [
-      geometry.cornerShape,
-      geometry.radius,
-      `${geometry.borderWidth} ${geometry.borderStyle}`,
-      geometry.shadow,
-    ].join('|');
-    const existing = index.get(tuple);
-    if (existing) {
-      existing.push(component);
-    } else {
-      const group = [component];
-      index.set(tuple, group);
-      groups.push(group);
-    }
-  }
-  return groups;
-}
-
-function geometryTable(spec: CompactedDesignSpec): string {
-  const rows = geometryGroups(spec).map((group) => {
-    const names = group.map((component) => COMPONENT_LABELS[component.key]);
-    const label =
-      group.length === spec.components.length
-        ? `All Components (${names.join(', ')})`
-        : names.join(', ');
-    const { geometry } = group[0];
-    return `| ${label} | \`${geometry.cornerShape}\` | \`${geometry.radius}\` | \`${geometry.borderWidth} ${geometry.borderStyle}\` | \`${geometry.shadow}\` |`;
-  });
-  return `| Component | Corner Shape | Radius (tl tr br bl) | Border | Shadow |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
-}
-
-function geometryNotes(spec: CompactedDesignSpec): string {
-  const notes: string[] = [];
-  const asymmetric = spec.components.some((component) => component.geometry.radius.includes(' '));
-  const squircle = spec.components.some(
-    (component) => component.geometry.cornerShape === 'squircle',
-  );
-  const clipped = spec.components.some((component) => component.geometry.clipPath !== 'none');
-  if (asymmetric) {
-    notes.push(
-      'Asymmetric corners are active; keep all four corners independent and never flatten them to a single shorthand.',
-    );
-  }
-  if (squircle) {
-    notes.push('`squircle` uses `corner-shape: squircle` with a high-order radius.');
-  }
-  if (clipped) {
-    notes.push('`chamfer` and `notched` components emit an explicit `clip-path` polygon fallback.');
-  }
-  if (notes.length === 0) {
-    notes.push(
-      'All eight components share one uniform geometry tuple; apply the base radius, border and shadow everywhere.',
-    );
-  }
-  return notes.join('\n\n');
-}
-
-function tokenArchitecture(spec: CompactedDesignSpec): string {
-  const base = spec.componentBaseVars;
-  const radius = base['--ds-comp-radius'] ?? '0px';
-  const border = base['--ds-comp-border'] ?? 'none';
-  const shadow = base['--ds-comp-shadow'] ?? 'none';
-  const deltas = spec.components.flatMap((component) =>
-    component.deltas.map((delta) => {
-      const suffix = delta === 'border' ? 'border' : GEOMETRY_CSS_PROP[delta];
-      const name = `--ds-${component.slug}-${suffix}`;
-      return `- \`${name}\` = \`${component.vars[name] ?? 'none'}\``;
-    }),
-  );
-  const deltaLines =
-    deltas.length > 0
-      ? deltas.join('\n')
-      : '- No component geometry deltas; every component inherits the base tokens above.';
-  return `### Token Architecture
-
-Base geometry is emitted once: \`--ds-comp-radius\` (\`${radius}\`),
-\`--ds-comp-border\` (\`${border}\`), \`--ds-comp-shadow\`
-(\`${shadow}\`), plus \`--ds-comp-corner-shape\`, \`--ds-comp-clip-path\`,
-\`--ds-comp-focus-width\` and \`--ds-comp-focus-offset\`.
-
-Component deltas present in this export:
-${deltaLines}`;
-}
-
-function vibeSection(preset: ThemePreset): string {
-  const vibe = preset.aiDirectives.vibe.trim();
-  const subline = preset.subline.trim();
-  if (!subline) return vibe;
-  const normalize = (value: string) =>
-    value
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, ' ')
-      .trim();
-  const normalizedVibe = normalize(vibe);
-  const normalizedSubline = normalize(subline);
-  if (normalizedVibe.includes(normalizedSubline)) return vibe;
-  if (normalizedSubline.includes(normalizedVibe)) return subline;
-  return `${vibe}\n\n${subline}`;
-}
-
-function colorCell(value: string, palette: ReadonlyMap<string, string>): string {
-  const name = palette.get(value.toLowerCase());
-  return name ? `\`var(${name})\`` : `\`${value}\``;
-}
-
-function stateTable(spec: CompactedDesignSpec): string {
-  const { tokens } = spec;
-  const palette = paletteAliasMap(spec.baseVars);
-  const rows = COMPONENT_KEYS.map((key) => {
-    const s = tokens.geometry[key].states;
-    return `| ${COMPONENT_LABELS[key]} | ${colorCell(s.defaultState.bg, palette)} | ${colorCell(s.hover.bg, palette)} / ${colorCell(s.hover.text, palette)} | ${colorCell(s.active.bg, palette)} / ${colorCell(s.active.text, palette)} | ${colorCell(s.focusRing.color, palette)} ${s.focusRing.width} |`;
-  });
-  return `| Component | Default fill | Hover fill / ink | Active fill / ink | Focus ring |\n| --- | --- | --- | --- | --- |\n${rows.join('\n')}`;
-}
-
-function statefulTable(spec: CompactedDesignSpec): string {
-  const { tokens } = spec;
-  const palette = paletteAliasMap(spec.baseVars);
-  const rows = (['toggle', 'tab', 'alert'] as const).map((key) => {
-    const s = tokens.geometry[key].states;
-    return `| ${COMPONENT_LABELS[key]} | ${colorCell(s.offState.bg, palette)} / ${colorCell(s.offState.indicator, palette)} | ${colorCell(s.onState.bg, palette)} / ${colorCell(s.onState.indicator, palette)} |`;
-  });
-  return `| Component | Off fill / indicator | On fill / indicator |\n| --- | --- | --- |\n${rows.join('\n')}`;
-}
-
-function responsiveSection(tokens: ThemeTokens): string {
+function buildResponsiveSection(tokens: ThemeTokens): string {
   const { tablet, mobile } = tokens.responsive;
   return `## Responsive Breakpoints (Mobile & Tablet)
 
@@ -251,7 +75,13 @@ and specimen swatches in that order. Keep the 44px minimum tappable area even wh
 visual density of the aesthetic is high.`;
 }
 
-/** LLM-ready DESIGN.md combining authored intent, resolved tokens and overrides. */
+/**
+ * Compile an LLM-ready `DESIGN.md` combining authored intent, resolved tokens,
+ * contrast metrics, component geometry, and explicit runtime overrides.
+ *
+ * @param input Preset, resolved tokens, and optional runtime override context.
+ * @returns Complete Markdown specification document.
+ */
 export function compileDesignMd(input: DesignMdInput): string {
   const { preset, tokens } = input;
   const { aiDirectives } = preset;
@@ -261,10 +91,14 @@ export function compileDesignMd(input: DesignMdInput): string {
     ornamentsEnabled: input.ornamentsEnabled ?? true,
   });
   const pair = input.includeBothPolarities ? resolvePolarityPair(tokens) : null;
-  const colorTable = pair ? dualPaletteTable(pair.light, pair.dark) : paletteTable(tokens);
-  const contrast = pair ? dualContrastCallout(pair.light, pair.dark) : contrastCallout(tokens);
+  const colorTable = pair
+    ? buildDualPaletteTable(pair.light, pair.dark)
+    : buildPaletteTable(tokens);
+  const contrast = pair
+    ? buildDualContrastCallout(pair.light, pair.dark)
+    : buildContrastCallout(tokens);
   const polarityLine = pair
-    ? '**Text polarity:** Both (Light + Dark), authored as ' + preset.polarity + '.'
+    ? `**Text polarity:** Both (Light + Dark), authored as ${preset.polarity}.`
     : `**Text polarity:** ${input.polarity ?? preset.polarity} (authored as ${preset.polarity}).`;
   const polarityContract = pair ? `\n\n${POLARITY_CONTRACT}` : '';
   const bullets = (items: string[]): string => items.map((item) => `- ${item}`).join('\n');
@@ -274,7 +108,7 @@ export function compileDesignMd(input: DesignMdInput): string {
 > ${preset.name} · ${preset.category} (${CATEGORY_FULL_NAMES[preset.category]}) · ${preset.era} · preset \`${preset.id}\`
 
 ## Vibe
-${vibeSection(preset)}
+${buildVibeSection(preset)}
 
 ## Color Tokens
 ${colorTable}
@@ -292,17 +126,17 @@ ${polarityLine}${polarityContract}
 - Motion: \`${tokens.typography.transitionSpeed}\` for color, border, shadow and radius transitions.
 
 ## Geometry & Components
-${geometryTable(spec)}
+${buildGeometryTable(spec)}
 
-${geometryNotes(spec)}
+${buildGeometryNotes(spec)}
 
-${tokenArchitecture(spec)}
+${buildTokenArchitectureSection(spec)}
 
 ## Interactive States
-${stateTable(spec)}
+${buildStateTable(spec)}
 
 ### Toggle, Tab & Alert On/Off
-${statefulTable(spec)}
+${buildStatefulTable(spec)}
 
 Hover, active and focus-visible rules must read from the generated state tokens. Force a
 state with \`[data-state="on"]\` / \`[data-state="off"]\` on toggle, tab and alert elements.
@@ -312,7 +146,18 @@ state with \`[data-state="on"]\` / \`[data-state="off"]\` on toggle, tab and ale
 - Layer opacity: \`${tokens.texture.opacity}\`
 - Pattern ink: \`${tokens.texture.color ?? tokens.colors.border}\`
 - Pattern scale: \`${tokens.texture.scale ?? '12px'}\`
-
+${
+  tokens.surfaceMaterial &&
+  (
+    tokens.surfaceMaterial.backdropBlur !== 'none' ||
+      tokens.surfaceMaterial.stageGradient !== 'none' ||
+      tokens.surfaceMaterial.surfaceGradient !== 'none'
+  )
+    ? `- Backdrop filter: \`${tokens.surfaceMaterial.backdropBlur}\`
+- Stage gradient: \`${tokens.surfaceMaterial.stageGradient}\`
+- Surface gradient: \`${tokens.surfaceMaterial.surfaceGradient}\`\n`
+    : ''
+}
 ## Image Treatment
 - CSS filter: \`${preset.imageTreatment.cssFilter}\`
 - Blend mode: \`${preset.imageTreatment.mixBlendMode}\`
@@ -334,9 +179,9 @@ ${ornamentDesignSection(preset.ornament, input.ornamentsEnabled ?? true)}
 
 ${siteChromeDesignSection()}
 
-${responsiveSection(tokens)}
+${buildResponsiveSection(tokens)}
 
 ## Runtime Overrides
-${overrideSection(input)}
+${buildOverrideSection(input)}
 `;
 }

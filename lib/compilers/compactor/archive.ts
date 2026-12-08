@@ -1,5 +1,6 @@
 import JSZip from 'jszip';
 
+/** Named text entry bundled inside a design-system ZIP export. */
 export interface ArchiveFile {
   name: string;
   content: string;
@@ -16,6 +17,12 @@ export async function buildExportArchive(files: readonly ArchiveFile[]): Promise
   });
 }
 
+/**
+ * Build the download filename for a preset's design-system ZIP archive.
+ *
+ * @param presetId Active preset identifier.
+ * @returns ZIP archive filename.
+ */
 export function designSystemArchiveName(presetId: string): string {
   return `${presetId}-design-system.zip`;
 }

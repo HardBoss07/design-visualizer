@@ -20,6 +20,7 @@ export type CompactedGeometryKey =
   | 'focusWidth'
   | 'focusOffset';
 
+/** Resolved per-component geometry declarations ready for CSS emission. */
 export interface CompactedGeometry {
   /** Normalised shorthand: one value when all four corners match. */
   radius: string;
@@ -34,6 +35,7 @@ export interface CompactedGeometry {
   focusOffset: string;
 }
 
+/** Compacted geometry and emitted delta variables for a single UI component. */
 export interface CompactedComponent {
   key: ComponentKey;
   slug: string;
@@ -45,6 +47,7 @@ export interface CompactedComponent {
   deltas: CompactedGeometryKey[];
 }
 
+/** Shared lossless compacted specification consumed by all export compilers. */
 export interface CompactedDesignSpec {
   /** Source token tree, retained for non-geometry helpers (shaders, fonts, tables). */
   tokens: ThemeTokens;
@@ -61,6 +64,7 @@ export interface CompactedDesignSpec {
   imageVars: Record<string, string>;
 }
 
+/** Map from component token keys to kebab-case CSS custom property slugs. */
 export const COMPONENT_SLUGS: Record<ComponentKey, string> = {
   card: 'card',
   buttonPrimary: 'button-primary',
@@ -72,8 +76,10 @@ export const COMPONENT_SLUGS: Record<ComponentKey, string> = {
   alert: 'alert',
 };
 
+/** Component slugs that expose binary on/off interactive state variables. */
 export const STATEFUL_COMPONENTS = ['toggle', 'tab', 'alert'] as const;
 
+/** Map from compacted geometry property keys to CSS custom property suffixes. */
 export const GEOMETRY_CSS_PROP: Record<Exclude<CompactedGeometryKey, 'border'>, string> = {
   radius: 'radius',
   borderWidth: 'border-width',

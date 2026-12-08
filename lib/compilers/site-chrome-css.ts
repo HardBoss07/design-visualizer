@@ -72,6 +72,7 @@ export function siteChromeBaseCss(spec: CompactedDesignSpec): string {
 .dv-footer-chip { padding: .25rem .55rem; background-color: var(--ds-bg-surface-alt); color: var(--ds-text-primary); border: 1px solid color-mix(in srgb, var(--ds-border-color) 55%, transparent); border-radius: ${badgeRadius}; font-size: .6rem; cursor: pointer; }`;
 }
 
+/** Tablet and mobile CSS rule snippets for exported navbar and footer chrome. */
 export interface SiteChromeResponsiveCss {
   tablet: string;
   mobile: string;

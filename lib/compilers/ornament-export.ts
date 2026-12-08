@@ -1,5 +1,11 @@
 import type { PresetOrnament } from '@/types/theme';
 
+/**
+ * Check whether an ornament specification contains renderable SVG markup.
+ *
+ * @param ornament Optional preset ornament configuration.
+ * @returns True when the ornament has an active ID and non-empty SVG markup.
+ */
 export function hasOrnament(ornament: PresetOrnament | undefined): ornament is PresetOrnament {
   return Boolean(ornament && ornament.id !== 'none' && ornament.svgMarkup);
 }
