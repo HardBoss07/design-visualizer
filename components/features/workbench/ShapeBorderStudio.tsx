@@ -3,7 +3,7 @@
 import { ResetButton } from '@/components/ui/ResetButton';
 import { TinyButton } from '@/components/ui/TinyButton';
 import { useShapeBorderStudio } from '@/hooks/useShapeBorderStudio';
-import { CORNER_SHAPE_LABELS, shapeThumbnailStyle } from '@/lib/shape-utils';
+import { CORNER_SHAPE_LABELS } from '@/lib/shape-utils';
 import { COMPONENT_LABELS } from '@/lib/token-utils';
 import {
   BORDER_STYLES,
@@ -13,6 +13,7 @@ import {
   type CornerKey,
   type CornerShapeOption,
 } from '@/types/theme';
+import { ShapePresetIcon } from './ShapePresetIcon';
 
 const SHAPE_OPTIONS: readonly CornerShapeOption[] = [
   'custom',
@@ -82,11 +83,7 @@ export function ShapeBorderStudio({ componentKey }: ShapeBorderStudioProps) {
                   : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10'
               }`}
             >
-              <span
-                className="block h-4 w-6 border border-current"
-                style={shapeThumbnailStyle(shape)}
-                aria-hidden="true"
-              />
+              <ShapePresetIcon shape={shape} />
               {CORNER_SHAPE_LABELS[shape]}
             </button>
           );

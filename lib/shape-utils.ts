@@ -109,23 +109,3 @@ export function isBorderStyle(value: string): value is BorderStyle {
 export function borderSummary(width: string, style: string): string {
   return `${width} ${isBorderStyle(style) ? style : 'solid'}`;
 }
-
-/**
- * Builds inline thumbnail preview styles for corner shape selector buttons.
- * @param shape Corner shape option to preview.
- * @returns React style object with `borderRadius` and optional `clipPath`.
- */
-export function shapeThumbnailStyle(shape: CornerShapeOption): {
-  borderRadius: string;
-  clipPath?: string;
-} {
-  const declarations = cornerShapeDeclarations(shape, {
-    tl: '8px',
-    tr: '8px',
-    br: '8px',
-    bl: '8px',
-  });
-  const radius = declarations.radius.tl;
-  const clipPath = declarations.clipPath === 'none' ? undefined : declarations.clipPath;
-  return { borderRadius: radius, clipPath };
-}
