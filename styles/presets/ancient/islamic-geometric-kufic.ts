@@ -19,8 +19,8 @@ export const islamicGeometricKufic = defineKitPreset({
   },
   fontsLabel: 'Reem Kufi + Noto Naskh Arabic + IBM Plex Mono',
   rulesLabel: '1px inlaid rule // 2px radius // girih tile panels',
-  display: "'Reem Kufi', 'Cinzel', sans-serif",
-  body: "'Noto Naskh Arabic', 'Noto Sans', serif",
+  display: "'Noto Kufi Arabic', 'Reem Kufi', 'Cinzel', sans-serif",
+  body: "'Aref Ruqaa', 'Noto Naskh Arabic', 'Noto Sans', serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
   colors: {
@@ -44,7 +44,7 @@ export const islamicGeometricKufic = defineKitPreset({
   weight: '700',
   tracking: '0.05em',
   transform: 'uppercase',
-  texture: { kind: 'grid', opacity: 0.1, color: '#1F6A6A', scale: '24px' },
+  texture: { kind: 'rings', opacity: 0.08, color: '#1F6A6A', scale: '28px' },
   image: {
     cssFilter: 'saturate(0.82) contrast(1.04) sepia(0.12)',
     mixBlendMode: 'multiply',
@@ -56,7 +56,7 @@ export const islamicGeometricKufic = defineKitPreset({
     stroke: 1.75,
     cap: 'square',
     join: 'miter',
-    frame: 'square',
+    frame: 'reticle',
     fillAccent: false,
     glow: 'none',
   },

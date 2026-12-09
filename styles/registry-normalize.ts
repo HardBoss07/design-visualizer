@@ -19,6 +19,7 @@ const SEVERE_DISPLAY_CLEARANCE_IDS: ReadonlySet<string> = new Set([
   'flat-design-metro',
   'kintsugi-urushi',
   'solarpunk',
+  'medieval',
 ]);
 
 const BORDERLINE_DISPLAY_CLEARANCE_IDS: ReadonlySet<string> = new Set([

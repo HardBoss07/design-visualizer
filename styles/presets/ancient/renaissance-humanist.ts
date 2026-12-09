@@ -40,9 +40,9 @@ export const renaissanceHumanist = defineKitPreset({
   controlRadius: 2,
   borderWidth: 1,
   borderStyle: 'solid',
-  shadow: '0 1px 2px rgba(42,35,28,0.08)',
+  shadow: 'none',
   weight: '500',
-  tracking: '0.01em',
+  tracking: '0',
   transform: 'none',
   texture: { kind: 'paper', opacity: 0.14, color: '#7A6A52', scale: '150px' },
   image: {
@@ -60,7 +60,7 @@ export const renaissanceHumanist = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: ornamentById('wax-seal'),
+  ornament: ornamentById('printer-colophon'),
   vibe: 'Renaissance humanist printing: warm paper, Venetian red ink, airy Roman typography, measured margins, and calm scholarly authority.',
   extraDo: [
     'Use generous whitespace and clear typographic hierarchy like a well-set title page.',

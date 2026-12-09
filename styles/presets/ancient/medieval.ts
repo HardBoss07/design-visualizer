@@ -75,9 +75,9 @@ export const medieval = definePreset({
     geometry: {
       card: {
         radius: corners('6px', '6px', '6px', '6px'),
-        shadow: '0 8px 20px rgba(45, 26, 12, 0.22)',
-        borderWidth: '2px',
-        borderStyle: 'solid',
+        shadow: '0 2px 0 rgba(45, 26, 12, 0.25)',
+        borderWidth: '3px',
+        borderStyle: 'double',
       },
       buttonPrimary: {
         radius: corners('4px', '4px', '4px', '4px'),
@@ -115,7 +115,7 @@ export const medieval = definePreset({
     },
     texture: {
       kind: 'paper',
-      opacity: 0.24,
+      opacity: 0.22,
       color: '#8A6A3A',
       scale: '140px',
     },

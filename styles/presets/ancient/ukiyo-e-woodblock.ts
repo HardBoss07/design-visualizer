@@ -42,7 +42,10 @@ export const ukiyoEWoodblock = defineKitPreset({
   shadow: '0 2px 0 rgba(27,42,68,0.16)',
   weight: '600',
   tracking: '0.02em',
-  texture: { kind: 'paper', opacity: 0.22, color: '#A98F63', scale: '4px' },
+  texture: { kind: 'paper', opacity: 0.2, color: '#A98F63', scale: '120px' },
+  surfaceMaterial: {
+    surfaceGradient: 'linear-gradient(180deg, #E9EEF5 0%, #F4EFE3 55%, #FAF6EC 100%)',
+  },
   image: {
     cssFilter: 'sepia(0.2) saturate(0.9) contrast(1.08)',
     mixBlendMode: 'multiply',
@@ -50,6 +53,7 @@ export const ukiyoEWoodblock = defineKitPreset({
     overlayOpacity: 0.2,
     overlays: true,
   },
+  icon: { frame: 'offset' },
   ornament: ornamentById('hanko-seal'),
   vibe: 'Ukiyo-e woodblock print: Prussian blue and washi cream, carved keylines, flat colour registration and a vermilion hanko seal.',
 });

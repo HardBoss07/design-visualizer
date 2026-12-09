@@ -36,13 +36,17 @@ export const celestialAstrolabe = defineKitPreset({
     accentHighlight: '#F4E4B8',
     border: '#3A4560',
   },
-  cardRadius: 12,
+  cardRadius: 0,
   controlRadius: 8,
   borderWidth: 1,
-  shadow: '0 0 20px rgba(201,162,39,0.12)',
+  shadow: '0 0 0 1px rgba(201,162,39,0.45), 0 0 24px rgba(201,162,39,0.16)',
   weight: '500',
   tracking: '0.04em',
-  texture: { kind: 'radial', opacity: 0.18, color: '#C9A227', scale: '260px' },
+  texture: { kind: 'radial', opacity: 0.12, color: '#C9A227', scale: '220px' },
+  surfaceMaterial: {
+    stageGradient:
+      'repeating-radial-gradient(circle at 50% 50%, rgba(201,162,39,0.16) 0 1px, transparent 1px 72px), radial-gradient(circle at 50% 50%, #17203A 0%, #0B1020 70%)',
+  },
   image: {
     cssFilter: 'sepia(0.2) contrast(1.15) brightness(0.9)',
     mixBlendMode: 'screen',
@@ -50,6 +54,7 @@ export const celestialAstrolabe = defineKitPreset({
     overlayOpacity: 0.16,
     overlays: true,
   },
+  icon: { frame: 'reticle' },
   ornament: ornamentById('orbital-reticle'),
   vibe: 'Celestial astrolabe and star atlas: brass rete rings, engraved star ticks, deep indigo night and instrument-grade precision.',
 });

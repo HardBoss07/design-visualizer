@@ -40,11 +40,11 @@ export const cuneiformEpigraphic = defineKitPreset({
   controlRadius: 0,
   borderWidth: 1,
   borderStyle: 'solid',
-  shadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(43,38,32,0.12)',
+  shadow: 'inset 0 1px 0 rgba(255,244,214,0.35), inset 0 -2px 0 rgba(62,42,18,0.45)',
   weight: '600',
   tracking: '0.06em',
   transform: 'uppercase',
-  texture: { kind: 'paper', opacity: 0.18, color: '#6B5F4A', scale: '120px' },
+  texture: { kind: 'crosshatch', opacity: 0.12, color: '#7A5A2E', scale: '10px' },
   image: {
     cssFilter: 'sepia(0.35) contrast(1.08) brightness(0.96) saturate(0.55)',
     mixBlendMode: 'multiply',
@@ -56,7 +56,7 @@ export const cuneiformEpigraphic = defineKitPreset({
     stroke: 1.75,
     cap: 'square',
     join: 'miter',
-    frame: 'square',
+    frame: 'bevel',
     fillAccent: false,
     glow: 'none',
   },
@@ -65,6 +65,7 @@ export const cuneiformEpigraphic = defineKitPreset({
   extraDo: [
     'Use ruled horizontal dividers to echo carved baselines and register lines.',
     'Keep surfaces matte and mineral; depth should feel carved, not glossy.',
+    'Inset wedge-stroke marks at 45 degrees for every section delimiter.',
   ],
   extraDont: [
     'Do not use playful rounded UI, neon gradients, or soft SaaS shadows.',

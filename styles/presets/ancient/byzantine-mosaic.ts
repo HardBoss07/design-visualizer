@@ -38,8 +38,8 @@ export const byzantineMosaic = defineKitPreset({
   },
   cardRadius: 4,
   controlRadius: 2,
-  borderWidth: 2,
-  borderStyle: 'solid',
+  borderWidth: 3,
+  borderStyle: 'double',
   shadow: '0 1px 0 rgba(138,106,42,0.25), inset 0 0 0 1px rgba(255,248,220,0.35)',
   weight: '700',
   tracking: '0.03em',
@@ -48,7 +48,7 @@ export const byzantineMosaic = defineKitPreset({
     surfaceGradient:
       'linear-gradient(160deg, rgba(251,245,227,0.98) 0%, rgba(234,219,175,0.94) 100%)',
   },
-  texture: { kind: 'dots', opacity: 0.12, color: '#A07A2A', scale: '10px' },
+  texture: { kind: 'dots', opacity: 0.18, color: '#A86A12', scale: '6px' },
   image: {
     cssFilter: 'sepia(0.3) saturate(0.9) contrast(1.05) brightness(1.02)',
     mixBlendMode: 'multiply',

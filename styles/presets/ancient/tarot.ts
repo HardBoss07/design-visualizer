@@ -13,7 +13,8 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Jet Black Block Ink and Antique Cotton Rag as the full palette logic.',
     'Repeat Roman Numeral Cartouche as a recognizable wayfinding signature.',
-    'Keep borders and radii exactly as authored: 2px solid #181411 // Double inset woodcut rule // Hard ink shadow.',
+    'Rule a gilded inner hairline inset 8px from every card edge.',
+    'Keep borders and radii exactly as authored: 3px double #181411 // Double inset woodcut rule // Hard ink shadow.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
   dontRules: [
@@ -75,8 +76,8 @@ export const tarot = definePreset({
       card: {
         radius: corners('6px', '6px', '6px', '6px'),
         shadow: '6px 6px 0 #181411',
-        borderWidth: '2px',
-        borderStyle: 'solid',
+        borderWidth: '3px',
+        borderStyle: 'double',
       },
       buttonPrimary: {
         radius: corners('4px', '4px', '4px', '4px'),
@@ -113,10 +114,10 @@ export const tarot = definePreset({
       transitionSpeed: '200ms',
     },
     texture: {
-      kind: 'diagonal',
-      opacity: 0.18,
+      kind: 'stipple',
+      opacity: 0.12,
       color: '#181411',
-      scale: '5px',
+      scale: '3px',
     },
   },
   imageTreatment: {

@@ -55,7 +55,7 @@ export const stainedglass = definePreset({
     join: 'miter',
     frame: 'dial',
     fillAccent: true,
-    glow: 'rgba(251,191,36,0.55)',
+    glow: 'rgba(251,191,36,0.35)',
   },
   polarity: 'dark',
   tokens: {
@@ -75,9 +75,9 @@ export const stainedglass = definePreset({
     geometry: {
       card: {
         radius: corners('12px', '12px', '12px', '12px'),
-        shadow: '0 8px 20px rgba(0, 0, 0, 0.5)',
-        borderWidth: '3px',
-        borderStyle: 'solid',
+        shadow: 'inset 0 0 0 2px #090A0F',
+        borderWidth: '4px',
+        borderStyle: 'double',
       },
       buttonPrimary: {
         radius: corners('8px', '8px', '8px', '8px'),
@@ -118,10 +118,10 @@ export const stainedglass = definePreset({
         'radial-gradient(circle at 20% 20%, rgba(37,99,235,0.22), transparent 55%), radial-gradient(circle at 80% 75%, rgba(220,38,38,0.18), transparent 55%)',
     },
     texture: {
-      kind: 'diagonal',
-      opacity: 0.22,
-      color: '#DC2626',
-      scale: '40px',
+      kind: 'crosshatch',
+      opacity: 0.2,
+      color: '#090A0F',
+      scale: '28px',
     },
   },
   imageTreatment: {
