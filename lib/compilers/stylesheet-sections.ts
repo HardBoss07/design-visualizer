@@ -1,8 +1,7 @@
 import type { ImageTreatment, PresetOrnament, ThemeTokens } from '@/types/theme';
 import type { CompactedDesignSpec } from './compactor/types';
-import { ornamentCssBlock } from './ornament-export';
-import { siteChromeBaseCss } from './site-chrome-css';
 import { interactiveStateRules } from './state-rules';
+import { buildOrnamentChromeCss } from './stylesheet-chrome-css';
 import {
   buildPatternRules,
   buildResponsiveCss,
@@ -10,6 +9,7 @@ import {
   groupedMonoRules,
   toggleThumbRadius,
 } from './stylesheet-rules';
+import { buildSurfaceMaterialRules } from './stylesheet-surface';
 
 /**
  * Render the CSS rule body (layout, components, interactive states, ornaments, and
@@ -32,24 +32,7 @@ export function buildStylesheetBody(
   ornamentsEnabled = true,
 ): string {
   const thumbRadius = toggleThumbRadius(spec);
-  const material = baseTokens.surfaceMaterial;
-  const hasStageGradient = Boolean(material?.stageGradient && material.stageGradient !== 'none');
-  const hasSurfaceGradient = Boolean(
-    material?.surfaceGradient && material.surfaceGradient !== 'none',
-  );
-  const hasBackdropBlur = Boolean(material?.backdropBlur && material.backdropBlur !== 'none');
-  const stageBgImage = hasStageGradient ? '\n  background-image: var(--ds-stage-gradient);' : '';
-  const surfaceMaterialDecls = [
-    hasSurfaceGradient ? '  background-image: var(--ds-surface-gradient);' : '',
-    hasBackdropBlur
-      ? '  -webkit-backdrop-filter: var(--ds-backdrop-blur);\n  backdrop-filter: var(--ds-backdrop-blur);'
-      : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-  const surfaceMaterialRule = surfaceMaterialDecls
-    ? `\n.ds-surface, .ds-surface-alt, .dv-navbar, .dv-footer, .ds-modal {\n${surfaceMaterialDecls}\n}`
-    : '';
+  const { stageBgImage, surfaceMaterialRule } = buildSurfaceMaterialRules(baseTokens);
   return `*, *::before, *::after { box-sizing: border-box; }
 
 ::selection {
@@ -202,64 +185,7 @@ ${buildPatternRules(baseTokens, treatment)}
 
 ${interactiveStateRules(spec)}
 
-/* 4. Site Chrome & Ornaments */
-.dv-ornament {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.dv-ornament svg {
-  display: block;
-}
-
-.dv-ornament[data-placement="window-bar"] {
-  position: sticky;
-  top: var(--dv-sticky-top, 0px);
-  left: 0;
-  right: 0;
-  z-index: 20;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.dv-hero-badge-anchor {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  max-width: 100%;
-  pointer-events: none;
-}
-
-.dv-hero-badge-anchor:empty {
-  display: none;
-}
-
-.dv-hero-badge-anchor .dv-ornament[data-placement="hero-badge"] {
-  position: relative;
-  inset: auto;
-  max-width: 100%;
-}
-
-.dv-ornament[data-placement="card-corners"]:not([data-quad="true"]) {
-  top: auto;
-  left: auto;
-  right: 14px;
-  bottom: 14px;
-}
-
-.dv-ornament,
-.dv-ornament * {
-  pointer-events: none;
-}
-
-${siteChromeBaseCss(spec)}
-
-${ornamentCssBlock(ornament, ornamentsEnabled)}
+${buildOrnamentChromeCss(spec, ornament, ornamentsEnabled)}
 
 ${buildResponsiveCss(baseTokens)}
 `;
