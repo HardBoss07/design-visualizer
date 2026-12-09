@@ -210,6 +210,10 @@ ${interactiveStateRules(spec)}
   overflow: hidden;
 }
 
+.dv-ornament svg {
+  display: block;
+}
+
 .dv-ornament[data-placement="window-bar"] {
   position: sticky;
   top: var(--dv-sticky-top, 0px);
@@ -220,6 +224,37 @@ ${interactiveStateRules(spec)}
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.dv-hero-badge-anchor {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.dv-hero-badge-anchor:empty {
+  display: none;
+}
+
+.dv-hero-badge-anchor .dv-ornament[data-placement="hero-badge"] {
+  position: relative;
+  inset: auto;
+  max-width: 100%;
+}
+
+.dv-ornament[data-placement="card-corners"]:not([data-quad="true"]) {
+  top: auto;
+  left: auto;
+  right: 14px;
+  bottom: 14px;
+}
+
+.dv-ornament,
+.dv-ornament * {
+  pointer-events: none;
 }
 
 ${siteChromeBaseCss(spec)}

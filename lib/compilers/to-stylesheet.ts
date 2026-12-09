@@ -1,6 +1,7 @@
 import { buildGoogleFontsUrl, extractGoogleFonts } from '@/lib/fonts/google-fonts';
 import type { ImageTreatment, PresetOrnament, ThemeTokens } from '@/types/theme';
 import { compactDesignSpec } from './compact-tokens';
+import { hasOrnament } from './ornament-export';
 import { resolvePolarityPair } from './polarity';
 import { buildStylesheetBody } from './stylesheet-sections';
 import { compactedVariableMap, serializeDeclarationBlock } from './to-css-vars';
@@ -16,7 +17,7 @@ const AUTHOR_BANNER = `/*!
 function buildDarkPolarityBlock(
   darkTokens: ThemeTokens,
   lightVars: Record<string, string>,
-  body: string,
+  referenceCss: string,
   treatment?: ImageTreatment,
   ornament?: PresetOrnament,
   ornamentsEnabled = true,
@@ -26,7 +27,7 @@ function buildDarkPolarityBlock(
     ornament,
     ornamentsEnabled,
   });
-  const darkVars = compactedVariableMap(darkSpec, body);
+  const darkVars = compactedVariableMap(darkSpec, referenceCss);
   const changed: Record<string, string> = {};
   for (const [name, value] of Object.entries(darkVars)) {
     if (lightVars[name] !== value) changed[name] = value;
@@ -84,12 +85,23 @@ export function compileStylesheet(
   });
 
   const body = buildStylesheetBody(tokens, baseTokens, spec, treatment, ornament, ornamentsEnabled);
-  const lightVars = compactedVariableMap(spec, body);
+  // Ornament SVG fills/strokes live in markup, not in `body`; include them so
+  // preset palette variables they reference are not pruned from `:root`.
+  const referenceCss =
+    ornamentsEnabled && hasOrnament(ornament) ? `${body}\n${ornament.svgMarkup}` : body;
+  const lightVars = compactedVariableMap(spec, referenceCss);
   const lightBlock = pair
     ? serializeDeclarationBlock(lightVars, ':root', ['color-scheme: light;'])
     : serializeDeclarationBlock(lightVars, ':root');
   const darkBlock = pair
-    ? buildDarkPolarityBlock(pair.dark, lightVars, body, treatment, ornament, ornamentsEnabled)
+    ? buildDarkPolarityBlock(
+        pair.dark,
+        lightVars,
+        referenceCss,
+        treatment,
+        ornament,
+        ornamentsEnabled,
+      )
     : '';
   const fontImport = googleFontsUrl ? `\n@import url('${googleFontsUrl}');\n` : '';
 

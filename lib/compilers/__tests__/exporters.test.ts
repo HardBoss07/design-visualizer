@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deepMerge } from '@/lib/merge-tokens';
-import { getPresetById } from '@/styles/registry';
+import { buildOrnamentContactSheet, collectAllOrnaments } from '@/scripts/export-helpers';
+import { getPresetById, PRESETS } from '@/styles/registry';
 import { sampleDataUriById } from '../html/html-samples';
 import { compileDesignMd } from '../to-design-md';
 import { compileHtmlDocument } from '../to-html';
@@ -131,5 +132,29 @@ describe('document and metadata exporters', () => {
     expect(html).toMatch(
       /<meta name="author" content="Matteo Bosshard \(m4tt3o\) - https:\/\/m4tt3o\.dev" \/>/,
     );
+  });
+
+  it('lists the registry style index and name for every ornament card', () => {
+    const html = buildOrnamentContactSheet([...collectAllOrnaments().values()]);
+    const styleLabel = (presetId: string): string => {
+      const preset = getPresetById(presetId);
+      const index = PRESETS.findIndex((entry) => entry.id === presetId) + 1;
+      return `${index} ${preset.name.replace(/^\s*\d+\.\s*/, '')}`;
+    };
+
+    // Single-style ornament.
+    expect(html).toContain(`Used in Style: ${styleLabel('vignelli')}`);
+
+    // Shared ornament lists every matching style in registry order.
+    expect(html).toContain(
+      `Used in Style: ${styleLabel('portolan-sea-chart')}, ${styleLabel('admiralty-chart')}`,
+    );
+
+    // Unreferenced ornaments fall back cleanly.
+    const unused = {
+      ...getPresetById('vignelli').ornament,
+      id: 'none' as const,
+    };
+    expect(buildOrnamentContactSheet([unused])).toContain('Used in Style: Unused');
   });
 });

@@ -1,6 +1,6 @@
 import { ORIGINAL_ORNAMENT_IDS, ornamentById } from '@/styles/presets/ornaments';
 import { PRESETS } from '@/styles/registry';
-import type { PresetOrnament } from '@/types/theme';
+import type { PresetOrnament, ThemePreset } from '@/types/theme';
 
 /** Supported output artifact formats for CLI exports. */
 export type ExportFormat = 'svg' | 'html' | 'css' | 'tailwind' | 'design' | 'zip';
@@ -139,6 +139,22 @@ export function toStandaloneSvg(svgMarkup: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n${withXmlns}\n`;
 }
 
+/** Registry style label (`1-based index` + numbered title without its prefix). */
+function styleLabel(preset: ThemePreset, index: number): string {
+  return `${index + 1} ${preset.name.replace(/^\s*\d+\.\s*/, '')}`;
+}
+
+/** Map each ornament ID to the registry styles that reference it, in catalog order. */
+function ornamentStyleUsage(): Map<string, string[]> {
+  const usage = new Map<string, string[]>();
+  PRESETS.forEach((preset, index) => {
+    const { id } = preset.ornament;
+    if (id === 'none') return;
+    usage.set(id, [...(usage.get(id) ?? []), styleLabel(preset, index)]);
+  });
+  return usage;
+}
+
 /**
  * Build a visual HTML contact sheet displaying exported ornament SVGs.
  *
@@ -146,9 +162,12 @@ export function toStandaloneSvg(svgMarkup: string): string {
  * @returns Standalone HTML document string.
  */
 export function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]): string {
+  const usage = ornamentStyleUsage();
   const cards = ornaments
-    .map(
-      (item) => `<article class="card">
+    .map((item) => {
+      const styles = usage.get(item.id) ?? [];
+      const usageText = styles.length > 0 ? styles.join(', ') : 'Unused';
+      return `<article class="card">
   <header class="meta">
     <div>
       <h2>${escapeHtml(item.name)}</h2>
@@ -158,8 +177,9 @@ export function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]):
   </header>
   <div class="preview">${item.svgMarkup}</div>
   <p>${escapeHtml(item.description)}</p>
-</article>`,
-    )
+  <p class="usage">Used in Style: ${escapeHtml(usageText)}</p>
+</article>`;
+    })
     .join('\n');
 
   return `<!doctype html>
@@ -182,6 +202,7 @@ export function buildOrnamentContactSheet(ornaments: readonly PresetOrnament[]):
     .preview { display: grid; place-items: center; min-height: 128px; padding: 16px; background-color: #1e2128; background-image: radial-gradient(#343946 1px, transparent 1px); background-size: 12px 12px; border: 1px solid #2a2e37; }
     .preview svg { max-width: 100%; max-height: 120px; width: auto; height: auto; display: block; }
     p { margin: 0; font-size: 0.82rem; line-height: 1.45; color: #b0b6c2; }
+    .usage { font-family: ui-monospace, monospace; font-size: 0.76rem; color: #8ab4f8; }
   </style>
 </head>
 <body>
