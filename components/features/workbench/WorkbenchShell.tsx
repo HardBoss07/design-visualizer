@@ -1,9 +1,46 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { SIDEBAR_MAX_WIDTH, SIDEBAR_MIN_WIDTH, useWorkbenchShell } from '@/hooks/useWorkbenchShell';
 import { WorkbenchHeader } from './WorkbenchHeader';
 import { WorkbenchSidebar } from './WorkbenchSidebar';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function focusableIn(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (element) => element.offsetParent !== null && !element.closest('[aria-hidden="true"]'),
+  );
+}
+
+function trapFocus(container: HTMLElement, restoreTo: HTMLElement | null): () => void {
+  const items = focusableIn(container);
+  items[0]?.focus();
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Tab') return;
+    const currentItems = focusableIn(container);
+    if (currentItems.length === 0) return;
+    const first = currentItems[0];
+    const last = currentItems[currentItems.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey && (active === first || !container.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !container.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  document.addEventListener('keydown', onKeyDown);
+  return () => {
+    document.removeEventListener('keydown', onKeyDown);
+    restoreTo?.focus();
+  };
+}
 
 /**
  * Props for the top-level `WorkbenchShell` layout organism.
@@ -36,11 +73,33 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
     toggleTexture,
     resetWorkbench,
     generateRandomAesthetic,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
   } = useWorkbenchShell();
+  const fullscreenRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const drawer = document.querySelector<HTMLElement>('aside');
+    if (!drawer) return;
+    return trapFocus(drawer, previous);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const node = fullscreenRef.current;
+    if (!node) return;
+    return trapFocus(node, previous);
+  }, [fullscreen]);
 
   if (fullscreen) {
     return (
       <div
+        ref={fullscreenRef}
         className="relative h-dvh overflow-hidden bg-slate-950 text-slate-100"
         data-fullscreen="true"
       >
@@ -71,6 +130,10 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
         onResetAll={resetWorkbench}
         onToggleMobileDrawer={toggleMobileDrawer}
         onToggleFullscreen={toggleFullscreen}
+        onUndo={undo}
+        onRedo={redo}
+        canUndo={canUndo}
+        canRedo={canRedo}
       />
 
       <div className="relative flex min-h-0 flex-1">
@@ -89,8 +152,7 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
           onGenerateRandomAesthetic={generateRandomAesthetic}
         />
 
-        <div
-          role="separator"
+        <hr
           aria-orientation="vertical"
           aria-label="Resize inspector sidebar"
           aria-valuenow={sidebarWidth}
@@ -100,7 +162,7 @@ export function WorkbenchShell({ children }: WorkbenchShellProps) {
           onPointerDown={onSidebarResizeStart}
           onDoubleClick={resetSidebarWidth}
           title="Drag to resize · double-click to reset"
-          className="hidden w-1.5 shrink-0 cursor-col-resize touch-none bg-white/5 transition-colors hover:bg-sky-400/60 lg:block"
+          className="m-0 hidden h-auto w-1.5 shrink-0 cursor-col-resize touch-none self-stretch border-0 bg-white/5 transition-colors hover:bg-sky-400/60 lg:block"
         />
 
         <main className="min-w-0 flex-1 overflow-y-auto">{children}</main>

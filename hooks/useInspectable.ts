@@ -1,6 +1,6 @@
 'use client';
 
-import { type MouseEvent, useCallback } from 'react';
+import { type KeyboardEvent, type MouseEvent, useCallback } from 'react';
 import { INSPECTABLE_ELEMENTS } from '@/lib/inspectable';
 import { useWorkbench } from '@/store/workbench-context';
 import type { InspectableElementTarget } from '@/types/theme';
@@ -11,6 +11,12 @@ import type { InspectableElementTarget } from '@/types/theme';
 export interface InspectableProps {
   /** Capture click handler that selects the target when inspect mode or Shift is active. */
   onClickCapture: (event: MouseEvent<HTMLElement>) => void;
+  /** Keyboard activation for inspect mode (Enter or Space). */
+  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
+  /** Makes the target focusable only while inspection is active. */
+  tabIndex?: number;
+  /** Accessible name exposing the inspect action while active. */
+  'aria-label'?: string;
   /** Optional tooltip shown while inspection affordances are active. */
   title?: string;
   /** Machine-readable inspectable element identifier. */
@@ -51,6 +57,14 @@ export function useInspectable(target: InspectableElementTarget, label?: string)
 
   return {
     onClickCapture,
+    onKeyDown: (event) => {
+      if (!isInspectActive) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      inspectElement(target);
+    },
+    tabIndex: isInspectActive ? 0 : undefined,
+    'aria-label': isInspectActive ? `Inspect ${text}` : undefined,
     title: isInspectActive ? `${text} - Shift+Click to inspect` : undefined,
     'data-inspectable': target,
     'data-inspect-label': text,
