@@ -17,18 +17,12 @@ const ALLOWED_SVG_TAGS = new Set([
   'polyline',
 ]);
 
-const ATTR_MAP: Record<string, string> = {
-  'shape-rendering': 'shapeRendering',
-  'stop-color': 'stopColor',
-  'stop-opacity': 'stopOpacity',
-  'stroke-dasharray': 'strokeDasharray',
-  'stroke-linecap': 'strokeLinecap',
-  'stroke-linejoin': 'strokeLinejoin',
-  'stroke-width': 'strokeWidth',
-  'fill-opacity': 'fillOpacity',
-  'fill-rule': 'fillRule',
-  'clip-rule': 'clipRule',
-};
+/** Convert kebab-case SVG attributes to React DOM prop names, keeping aria-/data- intact. */
+function toReactAttrName(name: string): string {
+  if (name === 'class') return 'className';
+  if (name.startsWith('data-') || name.startsWith('aria-') || !name.includes('-')) return name;
+  return name.replace(/-([a-z])/g, (_, char: string) => char.toUpperCase());
+}
 
 interface ParsedNode {
   tag: string;
@@ -41,7 +35,7 @@ function parseAttributes(raw: string): Record<string, string> {
   for (const match of raw.matchAll(/([a-zA-Z0-9_:-]+)\s*=\s*"([^"]*)"/g)) {
     const [, rawName, value] = match;
     if (rawName === 'xmlns' || rawName.startsWith('on')) continue;
-    const key = ATTR_MAP[rawName] ?? rawName;
+    const key = toReactAttrName(rawName);
     props[key] = value;
   }
   return props;
