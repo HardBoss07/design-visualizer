@@ -1,12 +1,16 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { filterPresetsByFacets, hasActiveQuickFilters } from '@/lib/preset-filters';
+import { useQuickFilters } from '@/store/quick-filter-context';
+import { PRESETS } from '@/styles/registry';
 import { ColorTuner } from './ColorTuner';
 import { ComponentGeometryPanel } from './ComponentGeometryPanel';
 import { CornerMatrix } from './CornerMatrix';
 import { ElementInspector } from './ElementInspector';
 import { ExportBar } from './ExportBar';
 import { PolarityToggle } from './PolarityToggle';
+import { QuickFilterPanel } from './QuickFilterPanel';
 import { ThemeSelector } from './ThemeSelector';
 
 /**
@@ -31,6 +35,10 @@ export function WorkbenchSidebar({
   sidebarWidth,
   onGenerateRandomAesthetic,
 }: WorkbenchSidebarProps) {
+  const { filters } = useQuickFilters();
+  const hasFilters = hasActiveQuickFilters(filters);
+  const randomDisabled = hasFilters && filterPresetsByFacets(PRESETS, filters).length === 0;
+
   return (
     <aside
       style={{ '--dv-sidebar-w': `${sidebarWidth}px` } as CSSProperties}
@@ -49,14 +57,22 @@ export function WorkbenchSidebar({
           <button
             type="button"
             onClick={onGenerateRandomAesthetic}
-            title="Generate a brand-new hybrid aesthetic from every preset"
-            className="w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-[0_0_22px_rgba(16,185,129,0.28)] transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 active:bg-emerald-600 active:text-white"
+            disabled={randomDisabled}
+            title={
+              randomDisabled
+                ? 'No styles match the active random-generation filters. Relax or clear filters first.'
+                : hasFilters
+                  ? 'Generate a hybrid aesthetic from the styles matching the random-generation filters'
+                  : 'Generate a brand-new hybrid aesthetic from every preset'
+            }
+            className="w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-[0_0_22px_rgba(16,185,129,0.28)] transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 active:bg-emerald-600 active:text-white disabled:cursor-not-allowed disabled:bg-emerald-900 disabled:text-emerald-200/60 disabled:shadow-none"
           >
             <span aria-hidden="true" className="mr-1.5">
               ✦
             </span>
             Generate Random Aesthetic
           </button>
+          <QuickFilterPanel />
           <PolarityToggle />
           <ElementInspector />
           <ComponentGeometryPanel />
