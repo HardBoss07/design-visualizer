@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createSavedCustomTheme,
   deleteSavedCustomTheme,
@@ -13,6 +13,11 @@ import {
   serializeSavedThemesBackup,
   toggleStarredPresetId,
 } from '@/store/saved-themes';
+import {
+  parseTokenGroupBackup,
+  serializeTokenGroup,
+  tokenGroupEntries,
+} from '@/store/token-groups';
 import { getPresetById } from '@/styles/registry';
 
 const SOLARPUNK = getPresetById('solarpunk');
@@ -20,6 +25,27 @@ const SOLARPUNK = getPresetById('solarpunk');
 describe('saved themes localStorage store', () => {
   beforeEach(() => {
     window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('reports quota and security write failures without throwing', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    });
+
+    const quotaResult = saveSavedCustomThemes([]);
+    expect(quotaResult).toMatchObject({ ok: false, error: 'quota' });
+    expect(quotaResult.message).toMatch(/JSON backup/i);
+
+    setItem.mockImplementation(() => {
+      throw new DOMException('Storage blocked', 'SecurityError');
+    });
+    const securityResult = saveStarredPresetIds([]);
+    expect(securityResult).toMatchObject({ ok: false, error: 'security' });
+    expect(securityResult.message).toMatch(/blocked/i);
   });
 
   it('persists starred preset IDs and toggles cleanly', () => {
@@ -78,5 +104,32 @@ describe('saved themes localStorage store', () => {
 
     expect(parseSavedThemesBackup('{invalid')).toBeNull();
     expect(parseSavedThemesBackup('{"foo":"bar"}')).toBeNull();
+  });
+
+  it('round-trips single token groups and rejects unsafe payloads', () => {
+    const context = { ornamentsEnabled: true, ornament: SOLARPUNK.ornament };
+
+    const colors = parseTokenGroupBackup(serializeTokenGroup('colors', SOLARPUNK.tokens, context));
+    expect(colors?.group).toBe('colors');
+    expect(tokenGroupEntries(colors as NonNullable<typeof colors>)).toEqual([
+      { path: ['colors'], value: SOLARPUNK.tokens.colors },
+    ]);
+
+    const states = parseTokenGroupBackup(serializeTokenGroup('states', SOLARPUNK.tokens, context));
+    const stateEntries = tokenGroupEntries(states as NonNullable<typeof states>);
+    expect(stateEntries).toHaveLength(8);
+    expect(stateEntries[0]?.path).toEqual(['geometry', 'card', 'states']);
+
+    const ornament = parseTokenGroupBackup(
+      serializeTokenGroup('ornament', SOLARPUNK.tokens, context),
+    );
+    expect(ornament?.ornament).toMatchObject({ enabled: true, name: SOLARPUNK.ornament.name });
+
+    const envelope =
+      '{"kind":"design-visualizer-token-group","version":1,"group":"colors","tokens":';
+    expect(parseTokenGroupBackup(`${envelope}{"geometry":{}}}`)).toBeNull();
+    expect(parseTokenGroupBackup(`${envelope}{"colors":{"page":42}}}`)).toBeNull();
+    expect(parseTokenGroupBackup(`${envelope}{"colors":{"__proto__":{"x":"y"}}}}`)).toBeNull();
+    expect(parseTokenGroupBackup('{invalid')).toBeNull();
   });
 });
