@@ -19,8 +19,8 @@ export const nycTransitGraphics = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Arial + IBM Plex Mono',
   rulesLabel: '4px rule bar // 999px bullet radius // strict wayfinding grid',
-  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
-  body: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  body: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const antDesign = defineKitPreset({
   id: 'ant-design',
@@ -34,7 +34,7 @@ export const antDesign = defineKitPreset({
     textInverse: '#FFFFFF',
     accentPrimary: '#1677FF', // Ant primary blue
     accentSecondary: '#0958D9', // active blue
-    accentHighlight: '#4096FF',
+    accentHighlight: '#0958D9',
     border: '#D9D9D9',
   },
   cardRadius: 6,
@@ -61,7 +61,7 @@ export const antDesign = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('ant-rhombus'),
   vibe: 'Ant Design enterprise UI: crisp Ant blue, compact tables and forms, pagination-ready density, and dependable back-office efficiency.',
   extraDo: [
     'Use compact table rows, clear form labels, and explicit validation/help states for data-heavy workflows.',

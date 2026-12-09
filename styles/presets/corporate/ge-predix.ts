@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const gePredix = defineKitPreset({
   id: 'ge-predix',
@@ -34,6 +34,7 @@ export const gePredix = defineKitPreset({
     accentPrimary: '#2DB3C9', // telemetry cyan
     accentSecondary: '#F5A623', // alert amber
     accentHighlight: '#FF5F5F', // critical red
+    warning: '#F5A623',
     border: '#3A4652',
   },
   cardRadius: 2,
@@ -60,7 +61,7 @@ export const gePredix = defineKitPreset({
     fillAccent: false,
     glow: 'soft',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('predix-gauge'),
   vibe: 'GE Predix industrial IoT: dark control-room panels, telemetry cyan, amber alerts, and mission-critical gauge clarity for heavy machinery.',
   extraDo: [
     'Use dark surfaces with high-contrast data readouts and clear alert severity (cyan info, amber warning, red critical).',

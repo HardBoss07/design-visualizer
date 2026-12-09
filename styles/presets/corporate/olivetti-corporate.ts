@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const olivettiCorporate = defineKitPreset({
   id: 'olivetti-corporate',
@@ -24,7 +24,7 @@ export const olivettiCorporate = defineKitPreset({
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
-    page: '#F3EFE7',
+    page: '#F1EAD9',
     surface: '#FBF8F2',
     surfaceAlt: '#E8E1D5',
     inset: '#DDD4C5',
@@ -60,7 +60,7 @@ export const olivettiCorporate = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('olivetti-pintori'),
   vibe: 'Olivetti corporate humanism: warm ivory paper, typewriter black, Olivetti red, and rational-poetic Italian modernism for the office.',
   extraDo: [
     'Use measured grids and generous margins; let type and geometry feel cultured, not bureaucratic.',

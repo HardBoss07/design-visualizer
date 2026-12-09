@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const githubPrimer = defineKitPreset({
   id: 'github-primer',
@@ -60,7 +60,7 @@ export const githubPrimer = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('github-diff-mark'),
   vibe: 'GitHub Primer: muted canvases, crisp 1px borders, system typography, monospaced code, and calm blue actions for developer-focused clarity.',
   extraDo: [
     'Use subtle borders and muted backgrounds to separate regions without competing with content.',

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const uswds = defineKitPreset({
   id: 'uswds',
@@ -31,7 +31,7 @@ export const uswds = defineKitPreset({
     textPrimary: '#1B1B1B',
     textSecondary: '#4D4D4D',
     textInverse: '#FFFFFF',
-    accentPrimary: '#005EA2', // USWDS primary blue
+    accentPrimary: '#003E73', // USWDS primary navy
     accentSecondary: '#B50909', // USWDS red
     accentHighlight: '#1A4480', // primary darker
     border: '#A9AEB1',
@@ -60,7 +60,7 @@ export const uswds = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('federal-star'),
   vibe: 'USWDS federal civic UI: trustworthy navy, restrained red, Public Sans/Merriweather clarity, and accessible forms for government services.',
   extraDo: [
     'Use clear headings, plain-language labels, and accessible form patterns with visible states.',

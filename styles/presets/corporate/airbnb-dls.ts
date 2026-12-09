@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const airbnbDls = defineKitPreset({
   id: 'airbnb-dls',
@@ -31,7 +31,7 @@ export const airbnbDls = defineKitPreset({
     textPrimary: '#222222',
     textSecondary: '#717171',
     textInverse: '#FFFFFF',
-    accentPrimary: '#D93952', // Rausch-inspired, AA on white
+    accentPrimary: '#FF5A5F', // Rausch coral
     accentSecondary: '#008489', // teal
     accentHighlight: '#FF5A5F',
     border: '#DDDDDD',
@@ -60,7 +60,7 @@ export const airbnbDls = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('dls-editorial-rule'),
   vibe: 'Airbnb DLS: warm white space, Rausch coral accents, rounded hospitality cards, and photography-first editorial calm.',
   extraDo: [
     'Use generous whitespace and rounded cards that let imagery and key content breathe.',

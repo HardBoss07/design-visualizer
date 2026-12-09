@@ -19,7 +19,7 @@ export const bbcGel = defineKitPreset({
   },
   fontsLabel: 'BBC Reith Sans / Helvetica Neue + Georgia + IBM Plex Mono',
   rulesLabel: '0px radius // 4px signal rule // editorial broadcast grid',
-  display: "'Helvetica Neue', 'Work Sans', Arial, 'Liberation Sans', sans-serif",
+  display: "'Work Sans', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif",
   body: "'Source Serif 4', 'Georgia', 'Times New Roman', serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
@@ -42,7 +42,7 @@ export const bbcGel = defineKitPreset({
   borderStyle: 'solid',
   shadow: 'none',
   weight: '700',
-  tracking: '0',
+  tracking: '-0.01em',
   transform: 'none',
   texture: { kind: 'none', opacity: 0, color: '#000000', scale: '0px' },
   image: {

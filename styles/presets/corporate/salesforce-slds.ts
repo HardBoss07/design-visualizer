@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const salesforceSlds = defineKitPreset({
   id: 'salesforce-slds',
@@ -60,7 +60,7 @@ export const salesforceSlds = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('slds-record-header'),
   vibe: 'Salesforce Lightning SLDS: tokenized cloud-blue CRM UI, clean record cards, kanban-ready structure, and scalable enterprise clarity.',
   extraDo: [
     'Use clear record headers, structured form sections, and status badges for dense CRM workflows.',

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const twitterBootstrap = defineKitPreset({
   id: 'twitter-bootstrap',
@@ -31,9 +31,9 @@ export const twitterBootstrap = defineKitPreset({
     textPrimary: '#212529',
     textSecondary: '#495057',
     textInverse: '#FFFFFF',
-    accentPrimary: '#0A58CA', // Bootstrap primary darkened for AA
+    accentPrimary: '#0D6EFD', // Bootstrap 5 blue
     accentSecondary: '#5C636A', // secondary gray
-    accentHighlight: '#0D6EFD', // Bootstrap 5 blue
+    accentHighlight: '#0A58CA',
     border: '#CED4DA',
   },
   cardRadius: 4,
@@ -60,7 +60,7 @@ export const twitterBootstrap = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('bootstrap-grid'),
   vibe: 'Twitter Bootstrap: white dashboard surfaces, 12-column utility grid, primary blue actions, pill badges, and pragmatic responsive SaaS clarity.',
   extraDo: [
     'Use clear labels, consistent spacing, and familiar button/badge/form patterns that feel instantly usable.',

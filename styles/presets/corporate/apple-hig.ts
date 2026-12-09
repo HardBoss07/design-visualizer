@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const appleHig = defineKitPreset({
   id: 'apple-hig',
@@ -19,8 +19,9 @@ export const appleHig = defineKitPreset({
   },
   fontsLabel: 'SF Pro / Helvetica Neue + Inter + SF Mono',
   rulesLabel: '1px hairline // 12px radius // layered white surfaces',
-  display: "'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-  body: "'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif",
+  display:
+    "-apple-system, 'SF Pro Text', 'Inter', 'Helvetica Neue', BlinkMacSystemFont, sans-serif",
+  body: "-apple-system, 'SF Pro Text', 'Inter', 'Helvetica Neue', BlinkMacSystemFont, sans-serif",
   mono: "'SF Mono', 'IBM Plex Mono', ui-monospace, monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +61,7 @@ export const appleHig = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('apple-dock'),
   vibe: 'Apple HIG: calm white surfaces, SF-like typographic hierarchy, subtle depth, and restrained blue focus that keeps content primary.',
   extraDo: [
     'Use generous whitespace, clear hierarchy, and subtle depth to separate layers.',

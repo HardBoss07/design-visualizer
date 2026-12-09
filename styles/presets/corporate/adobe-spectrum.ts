@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const adobeSpectrum = defineKitPreset({
   id: 'adobe-spectrum',
@@ -60,7 +60,7 @@ export const adobeSpectrum = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('spectrum-swatch'),
   vibe: 'Adobe Spectrum: neutral gray tool chrome, precise controls, restrained blue focus, and color-calibrated calm for creative work.',
   extraDo: [
     'Keep chrome neutral so user content and color-critical work remain visually dominant.',

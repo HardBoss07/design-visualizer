@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const siemensIx = defineKitPreset({
   id: 'siemens-ix',
@@ -60,7 +60,7 @@ export const siemensIx = defineKitPreset({
     fillAccent: false,
     glow: 'soft',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('siemens-hmi-bezel'),
   vibe: 'Siemens iX industrial HMI: dark machine surfaces, diagnostic cyan, amber warnings, and glove-friendly touch controls for factory and plant-floor systems.',
   extraDo: [
     'Use large touch-safe targets, clear status colors, and legible numeric telemetry for plant-floor contexts.',

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const sapFiori = defineKitPreset({
   id: 'sap-fiori',
@@ -60,7 +60,7 @@ export const sapFiori = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('fiori-object-kpi'),
   vibe: 'SAP Fiori: airy launchpad tiles, slate-blue enterprise calm, role-based clarity, and clean analytical workspaces for complex business tasks.',
   extraDo: [
     'Use tile-like grouping and clear page hierarchy to make complex workflows feel role-specific and manageable.',

@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const ibmCommonUserAccess = defineKitPreset({
   id: 'ibm-common-user-access',
@@ -60,7 +60,7 @@ export const ibmCommonUserAccess = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('cua-menubar'),
   vibe: 'IBM CUA enterprise UI: dialog gray panels, menu-bar structure, keyboard-first shortcuts, and dependable business-software ergonomics.',
   extraDo: [
     'Use clear menu/dialog hierarchy, visible focus states, and dense but readable form layouts.',

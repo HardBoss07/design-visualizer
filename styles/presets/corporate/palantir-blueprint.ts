@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const palantirBlueprint = defineKitPreset({
   id: 'palantir-blueprint',
@@ -44,7 +44,7 @@ export const palantirBlueprint = defineKitPreset({
   weight: '500',
   tracking: '0',
   transform: 'none',
-  texture: { kind: 'none', opacity: 0, color: '#000000', scale: '0px' },
+  texture: { kind: 'grid', opacity: 0.04, color: '#8B949E', scale: '24px' },
   image: {
     cssFilter: 'grayscale(0.35) contrast(1.08) brightness(0.88)',
     mixBlendMode: 'luminosity',
@@ -60,7 +60,7 @@ export const palantirBlueprint = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('palantir-graph'),
   vibe: 'Palantir Blueprint: dark-slate analytical density, compact controls, crisp blue focus, and keyboard-friendly data exploration for serious investigation.',
   extraDo: [
     'Use compact rows, tight but readable spacing, and clear filter/query affordances for data-heavy screens.',

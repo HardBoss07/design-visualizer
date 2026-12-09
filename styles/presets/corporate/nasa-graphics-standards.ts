@@ -19,8 +19,8 @@ export const nasaGraphicsStandards = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Nimbus Sans + IBM Plex Mono',
   rulesLabel: '2px rule // 0px radius // modular aerospace grid',
-  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
-  body: "'Nimbus Sans', 'Helvetica Neue', 'Inter', Arial, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  body: "'Inter', 'Nimbus Sans', 'Helvetica Neue', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {

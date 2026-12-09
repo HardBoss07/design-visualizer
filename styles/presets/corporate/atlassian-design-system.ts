@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const atlassianDesignSystem = defineKitPreset({
   id: 'atlassian-design-system',
@@ -60,7 +60,7 @@ export const atlassianDesignSystem = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('atlassian-lozenge'),
   vibe: 'Atlassian Design System: cobalt actions, neutral slate surfaces, kanban cards and status lozenges for clear collaborative team software.',
   extraDo: [
     'Use compact cards, lozenge-like badges, and clear status color coding with text labels.',

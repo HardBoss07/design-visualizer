@@ -66,6 +66,7 @@ export const arcoTdesign = defineKitPreset({
   extraDo: [
     'Use clear token-like spacing, compact table/form patterns, and consistent action hierarchy.',
     'Balance consumer friendliness with enterprise density; components should scale across contexts.',
+    'Draw one subtle geometric arc rule as the shared Arco/TDesign module signature.',
   ],
   extraDont: [
     'Do not use ornamental textures or expressive editorial layouts that break workflow efficiency.',

@@ -44,7 +44,7 @@ export const ibmCarbon = defineKitPreset({
   weight: '400',
   tracking: '0',
   transform: 'none',
-  texture: { kind: 'none', opacity: 0, color: '#000000', scale: '0px' },
+  texture: { kind: 'grid', opacity: 0.04, color: '#8D8D8D', scale: '16px' },
   image: {
     cssFilter: 'grayscale(0.2) contrast(1.02)',
     mixBlendMode: 'normal',

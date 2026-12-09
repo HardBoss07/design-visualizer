@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const lufthansaIdentity = defineKitPreset({
   id: 'lufthansa-identity',
@@ -19,8 +19,8 @@ export const lufthansaIdentity = defineKitPreset({
   },
   fontsLabel: 'Helvetica Neue + Source Sans 3 + IBM Plex Mono',
   rulesLabel: '2px rule // 0px radius // modular flight grid',
-  display: "'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif",
-  body: "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  body: "'Source Sans 3', 'Inter', 'Helvetica Neue', Arial, sans-serif",
   mono: "'IBM Plex Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const lufthansaIdentity = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('swiss-flight-grid'),
   vibe: 'Lufthansa / Otl Aicher Ulm system: navy and yellow discipline, strict modular grid, Helvetica clarity, and calm international wayfinding.',
   extraDo: [
     'Use strict alignment, modular blocks, and clear pictogram-like iconography.',

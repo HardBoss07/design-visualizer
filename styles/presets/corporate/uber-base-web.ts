@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const uberBaseWeb = defineKitPreset({
   id: 'uber-base-web',
@@ -60,7 +60,7 @@ export const uberBaseWeb = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('uber-grid'),
   vibe: 'Uber Base Web: stark black-and-white utility, map-like signal accents, zero ornament, and instant legibility for real-time mobility.',
   extraDo: [
     'Use strong typographic contrast and clear state labels for real-time status and routing.',

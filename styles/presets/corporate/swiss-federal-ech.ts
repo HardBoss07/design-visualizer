@@ -19,8 +19,8 @@ export const swissFederalEch = defineKitPreset({
   },
   fontsLabel: 'Frutiger / Helvetica Neue + Helvetica Neue + IBM Plex Mono',
   rulesLabel: '1px rule // 0px radius // strict federal grid',
-  display: "'Frutiger', 'Helvetica Neue', 'Inter', Helvetica, Arial, 'Liberation Sans', sans-serif",
-  body: "'Frutiger', 'Helvetica Neue', 'Inter', Helvetica, Arial, 'Liberation Sans', sans-serif",
+  display: "'Inter', 'Frutiger', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+  body: "'Inter', 'Frutiger', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
   mono: "'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace",
   polarity: 'light',
   colors: {

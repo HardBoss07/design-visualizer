@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const shopifyPolaris = defineKitPreset({
   id: 'shopify-polaris',
@@ -60,7 +60,7 @@ export const shopifyPolaris = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('polaris-bag'),
   vibe: 'Shopify Polaris: calm merchant admin, neutral slate surfaces, subdued green actions, and plain-language operational clarity.',
   extraDo: [
     'Use plain labels, predictable layouts, and gentle grouping to reduce cognitive load.',

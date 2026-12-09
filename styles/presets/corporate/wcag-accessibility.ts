@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const wcagAccessibility = defineKitPreset({
   id: 'wcag-accessibility',
@@ -60,7 +60,7 @@ export const wcagAccessibility = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('wcag-focus-ring'),
   vibe: 'WCAG accessibility made visual: stark contrast, obvious focus yellow, semantic blue links, plain surfaces, and zero ambiguity in controls and hierarchy.',
   extraDo: [
     'Make focus states unmistakable, keep text contrast strong, and use clear labels/icons with text.',
