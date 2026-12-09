@@ -28,6 +28,8 @@ export interface WorkbenchHeaderProps {
   onResetAll: () => void;
   /** Toggles the mobile inspector drawer. */
   onToggleMobileDrawer: () => void;
+  /** Toggles preview-only fullscreen mode. */
+  onToggleFullscreen: () => void;
 }
 
 /**
@@ -46,6 +48,7 @@ export function WorkbenchHeader({
   onToggleTexture,
   onResetAll,
   onToggleMobileDrawer,
+  onToggleFullscreen,
 }: WorkbenchHeaderProps) {
   return (
     <header className="z-40 flex h-14 shrink-0 items-center gap-3 border-b border-white/10 bg-[#0a0e14] px-3 sm:px-4">
@@ -95,6 +98,16 @@ export function WorkbenchHeader({
         <TinyButton onClick={onResetAll} title="Reset all overrides">
           Reset {overrideCount > 0 ? `(${overrideCount})` : ''}
         </TinyButton>
+        <button
+          type="button"
+          onClick={onToggleFullscreen}
+          aria-label="Toggle fullscreen preview"
+          title="Fullscreen preview (Esc to exit)"
+          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold transition hover:bg-white/10"
+        >
+          <span aria-hidden="true">⛶</span>
+          <span className="ml-1 hidden sm:inline">Fullscreen</span>
+        </button>
         <button
           type="button"
           onClick={onToggleMobileDrawer}

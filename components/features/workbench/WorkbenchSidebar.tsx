@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { ColorTuner } from './ColorTuner';
 import { CornerMatrix } from './CornerMatrix';
 import { ElementInspector } from './ElementInspector';
@@ -13,19 +14,26 @@ import { ThemeSelector } from './ThemeSelector';
 export interface WorkbenchSidebarProps {
   /** Controls slide-in visibility on mobile viewports. */
   mobileOpen: boolean;
+  /** Desktop width in pixels set by the resize handle. */
+  sidebarWidth: number;
   /** Callback generating a new hybrid random aesthetic preset. */
   onGenerateRandomAesthetic: () => void;
 }
 
 /**
  * Immune left sidebar containing preset browsing, randomizer, token studios, and exporters.
- * @param props Mobile drawer state and randomizer callback.
+ * @param props Mobile drawer state, desktop width, and randomizer callback.
  * @returns Sidebar `<aside>` panel.
  */
-export function WorkbenchSidebar({ mobileOpen, onGenerateRandomAesthetic }: WorkbenchSidebarProps) {
+export function WorkbenchSidebar({
+  mobileOpen,
+  sidebarWidth,
+  onGenerateRandomAesthetic,
+}: WorkbenchSidebarProps) {
   return (
     <aside
-      className={`absolute inset-y-0 left-0 z-30 w-[88%] max-w-sm transform border-r border-white/10 bg-[#0a0e14] transition-transform duration-200 lg:static lg:z-auto lg:w-[390px] lg:max-w-none lg:translate-x-0 ${
+      style={{ '--dv-sidebar-w': `${sidebarWidth}px` } as CSSProperties}
+      className={`absolute inset-y-0 left-0 z-30 w-[88%] max-w-sm transform border-r border-white/10 bg-[#0a0e14] transition-transform duration-200 lg:static lg:z-auto lg:w-[var(--dv-sidebar-w)] lg:max-w-none lg:shrink-0 lg:translate-x-0 ${
         mobileOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >

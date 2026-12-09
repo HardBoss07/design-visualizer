@@ -63,7 +63,10 @@ export function StageStatusBar({
   onToggleOrnaments,
 }: StageStatusBarProps) {
   return (
-    <div className="sticky top-0 z-30 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0a0e14]/95 px-3 py-1.5 backdrop-blur">
+    <div
+      data-stage-status-bar=""
+      className="sticky top-0 z-30 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0a0e14]/95 px-3 py-1.5 backdrop-blur"
+    >
       <span className="truncate font-mono text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase">
         Preview Stage · {ornamentName}
       </span>
