@@ -31,6 +31,11 @@ export const PresetListItem = memo(function PresetListItem({
   onSelect,
   onToggleStar,
 }: PresetListItemProps) {
+  const { colors, geometry, typography } = preset.tokens;
+  const card = geometry.card;
+  const cardRadius = `${card.radius.tl} ${card.radius.tr} ${card.radius.br} ${card.radius.bl}`;
+  const hasOrnament = preset.ornament.id !== 'none';
+
   return (
     <div
       className={`flex w-full items-center gap-1.5 rounded-lg border pr-1.5 transition ${
@@ -45,6 +50,40 @@ export const PresetListItem = memo(function PresetListItem({
         aria-current={active}
         className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left"
       >
+        <span
+          className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md border border-white/10"
+          style={{ backgroundColor: colors.page }}
+          aria-hidden="true"
+        >
+          <span
+            className="absolute inset-[3px]"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+              borderWidth: card.borderWidth,
+              borderStyle: card.borderStyle,
+              borderRadius: cardRadius,
+            }}
+          />
+          <span
+            className="relative text-[13px] leading-none"
+            style={{ color: colors.textPrimary, fontFamily: typography.display }}
+          >
+            Aa
+          </span>
+          <span className="absolute inset-x-[3px] bottom-[3px] flex h-1 gap-px">
+            <span className="flex-1" style={{ backgroundColor: colors.accentPrimary }} />
+            <span className="flex-1" style={{ backgroundColor: colors.accentSecondary }} />
+            <span className="flex-1" style={{ backgroundColor: colors.accentHighlight }} />
+          </span>
+          {hasOrnament ? (
+            <span
+              className="absolute top-[2px] right-[2px] h-1.5 w-1.5 rounded-full ring-1 ring-black/30"
+              style={{ backgroundColor: colors.accentHighlight }}
+              title={preset.ornament.name}
+            />
+          ) : null}
+        </span>
         <span
           className={`w-6 shrink-0 rounded px-1 py-0.5 text-center font-mono text-[9px] font-bold ${
             active ? 'bg-sky-400 text-slate-950' : 'bg-white/10 text-slate-400'
