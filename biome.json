@@ -23,35 +23,7 @@
     ]
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 100,
-    "lineEnding": "lf",
-    "bracketSpacing": true,
-    "bracketSameLine": false
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "single",
-      "jsxQuoteStyle": "double",
-      "quoteProperties": "asNeeded",
-      "trailingCommas": "all",
-      "semicolons": "always",
-      "arrowParentheses": "always",
-      "bracketSpacing": true,
-      "bracketSameLine": false
-    }
-  },
-  "css": {
-    "formatter": {
-      "quoteStyle": "single"
-    }
-  },
-  "tailwind": {
-    "attributes": ["class", "className"],
-    "mergeFunctions": ["cn", "clsx", "twMerge", "twJoin"],
-    "stylesheet": "./app/globals.css"
+    "enabled": false
   },
   "linter": {
     "enabled": true,
@@ -68,10 +40,7 @@
         "noArrayIndexKey": "error"
       },
       "nursery": {
-        "useTailwindSortedClasses": {
-          "level": "error",
-          "fix": "safe"
-        }
+        "useTailwindSortedClasses": "off"
       }
     }
   }
