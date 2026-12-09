@@ -1,4 +1,4 @@
-import { createElement, type ReactElement } from 'react';
+import { createElement, type CSSProperties, type ReactElement } from 'react';
 
 const ALLOWED_SVG_TAGS = new Set([
   'svg',
@@ -82,11 +82,35 @@ function parseSvgNodes(markup: string): ParsedNode | null {
   return root;
 }
 
+/** Parse an inline SVG `style="a:b; c:d"` string into React CSS properties. */
+function parseStyleAttribute(value: string): CSSProperties {
+  const style: Record<string, string> = {};
+  for (const declaration of value.split(';')) {
+    const separator = declaration.indexOf(':');
+    if (separator === -1) continue;
+    const property = declaration.slice(0, separator).trim();
+    const propertyValue = declaration.slice(separator + 1).trim();
+    if (!property || !propertyValue) continue;
+    const key = property.startsWith('--')
+      ? property
+      : property.replace(/-([a-z])/g, (_, char: string) => char.toUpperCase());
+    style[key] = propertyValue;
+  }
+  return style as CSSProperties;
+}
+
 function renderParsedNode(node: ParsedNode, key: string): ReactElement {
   const children = node.children.map((child, index) =>
     renderParsedNode(child, `${key}-${child.tag}-${index}`),
   );
-  return createElement(node.tag, { ...node.props, key }, ...children);
+  const { style, ...props } = node.props;
+  if (typeof style === 'string') {
+    const parsed = parseStyleAttribute(style);
+    if (Object.keys(parsed).length > 0) {
+      return createElement(node.tag, { ...props, style: parsed, key }, ...children);
+    }
+  }
+  return createElement(node.tag, { ...props, key }, ...children);
 }
 
 /**

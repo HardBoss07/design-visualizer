@@ -24,4 +24,18 @@ describe('renderSvgMarkup', () => {
     expect(html).toContain('aria-label="test"');
     expect(html).toContain('data-id="x"');
   });
+
+  it('converts inline style strings into React style objects', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const element = renderSvgMarkup(
+      '<svg viewBox="0 0 10 10"><g style="mix-blend-mode:multiply;stroke-width:2"><rect width="10" height="10"/></g></svg>',
+    );
+    if (!element) {
+      throw new Error('Expected SVG markup to render a React element');
+    }
+    const html = renderToStaticMarkup(element);
+
+    expect(error).not.toHaveBeenCalled();
+    expect(html).toContain('style="mix-blend-mode:multiply;stroke-width:2"');
+  });
 });

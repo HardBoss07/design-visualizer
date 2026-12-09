@@ -15,7 +15,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="h-full overflow-hidden bg-slate-950 font-sans">{children}</body>
+      <body suppressHydrationWarning className="h-full overflow-hidden bg-slate-950 font-sans">
+        {children}
+      </body>
     </html>
   );
 }

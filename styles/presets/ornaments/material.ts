@@ -6,33 +6,33 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Acid Neo-Brutalist Tag',
     placement: 'hero-badge',
     description:
-      'A rotated acid-lime luggage tag pinned by a punched eyelet: heavy black outline, hard offset shadow and a pink accent block. The lime is the preset accent exactly (#C6FF4A), never a tint.',
+      'A lime neo-brutalist sticker tag with hard shadow and punchy bars, readable as a graphic badge.',
     svgMarkup:
-      '<svg viewBox="0 0 120 48" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="16" width="104" height="28" rx="4" fill="#111111"/><path d="M16 6 H106 A4 4 0 0 1 110 10 V36 A4 4 0 0 1 106 40 H16 L4 23 Z" fill="#C6FF4A" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="23" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><rect x="34" y="13" width="46" height="6" rx="3" fill="#111111"/><rect x="34" y="26" width="30" height="6" rx="3" fill="#111111"/><rect x="86" y="12" width="16" height="16" rx="2" fill="#FF90E8" stroke="#111111" stroke-width="2" transform="rotate(8 94 20)"/></svg>',
+      '<svg viewBox="0 0 140 64" xmlns="http://www.w3.org/2000/svg"><path d="M10 18 L120 12 L132 34 L118 54 L8 58 Z" fill="#111111"/><path d="M6 14 L116 8 L128 30 L114 50 L4 54 Z" fill="#C6FF4A" stroke="#111111" stroke-width="3"/><rect x="18" y="22" width="34" height="8" rx="4" fill="#FF5FA2" stroke="#111111" stroke-width="2"/><path d="M58 24 H104 M58 34 H96" stroke="#111111" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="40" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="brutal-sticker"] { top: 10px; right: 12px; width: 120px; height: 48px; transform: rotate(-4deg); }\n.dv-ornament[data-ornament="brutal-sticker"] svg { width: 120px; height: 48px; }',
+      '.dv-ornament[data-ornament="brutal-sticker"] { top: 12px; right: 12px; width: 140px; height: 64px; }\n.dv-ornament[data-ornament="brutal-sticker"] svg { width: 140px; height: 64px; }',
   },
   {
     id: 'arch-tile',
     name: 'Mediterranean Arch Tile',
     placement: 'card-corners',
     description:
-      'A repeating limewashed arch tile in terracotta and cream. The rounded niche and hand-cut border evoke a Mediterranean courtyard.',
+      'A Mediterranean terracotta arch corner with open frame and subtle plaster speckle texture.',
     svgMarkup:
-      '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="#E8D9C0"/><path d="M12 74 V34 Q12 12 40 12 Q68 12 68 34 V74Z" fill="#C96F4A"/><path d="M22 74 V36 Q22 22 40 22 Q58 22 58 36 V74Z" fill="#E8D9C0"/><path d="M32 74 V40 Q32 34 40 34 Q48 34 48 40 V74Z" fill="#8C4A34"/><g stroke="#A98A66" stroke-width="2"><path d="M0 8 H80 M0 72 H80"/></g></svg>',
+      '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dv-ornament-arch-speckle" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r="0.4" fill="#D9CDB8" opacity="0.6"/><circle cx="5" cy="6" r="0.35" fill="#C9BBA3" opacity="0.5"/></pattern></defs><path d="M4 76 V28 A36 36 0 0 1 76 28 V76" fill="none" stroke="#D97757" stroke-width="6"/><path d="M14 76 V34 A26 26 0 0 1 66 34 V76" fill="none" stroke="#E8DCC8" stroke-width="8"/><path d="M14 76 V34 A26 26 0 0 1 66 34 V76" fill="url(#dv-ornament-arch-speckle)" stroke="none"/><path d="M0 78 H80" stroke="#C96A4B" stroke-width="4"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="arch-tile"] { right: 12px; bottom: 12px; width: 80px; height: 80px; opacity: 0.8; }\n.dv-ornament[data-ornament="arch-tile"] svg { width: 80px; height: 80px; }',
+      '.dv-ornament[data-ornament="arch-tile"] { bottom: 0; left: 0; width: 80px; height: 80px; opacity: 0.8; }\n.dv-ornament[data-ornament="arch-tile"] svg { width: 80px; height: 80px; }',
   },
   {
     id: 'stitch-seam',
-    name: 'Linen Stitch Seam',
+    name: 'Linen Running Stitch',
     placement: 'hero-edges',
     description:
-      'A dashed running stitch traces the inner edge like hand-sewn linen. Tiny thread ticks give the border a woven, domestic softness.',
+      'An open L-shaped linen seam with running stitches and a whip-stitched corner, like hand-sewn cloth.',
     svgMarkup:
-      '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="34" height="34" fill="none" stroke="#8A7A62" stroke-width="1.4" stroke-dasharray="4 4"/><g stroke="#B9A88C" stroke-width="1"><path d="M7 0 V6 M13 0 V6 M19 0 V6 M25 0 V6 M31 0 V6"/><path d="M7 34 V40 M13 34 V40 M19 34 V40 M25 34 V40 M31 34 V40"/><path d="M0 7 H6 M0 13 H6 M0 19 H6 M0 25 H6 M0 31 H6"/><path d="M34 7 H40 M34 13 H40 M34 19 H40 M34 25 H40 M34 31 H40"/></g></svg>',
+      '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg"><path d="M6 50 V6 H50" fill="none" stroke="#B8AFA1" stroke-width="1.6" stroke-dasharray="5 3" stroke-linecap="round"/><g stroke="#8F867A" stroke-width="1.2" stroke-linecap="round"><path d="M2 10 L10 10 M2 18 L10 18 M2 26 L10 26 M2 34 L10 34 M2 42 L10 42 M10 2 L10 10 M18 2 L18 10 M26 2 L26 10 M34 2 L34 10 M42 2 L42 10 M2 2 L10 10"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="stitch-seam"] { right: 14px; bottom: 14px; width: 40px; height: 40px; }\n.dv-ornament[data-ornament="stitch-seam"] svg { width: 40px; height: 40px; }',
+      '.dv-ornament[data-ornament="stitch-seam"] { top: 14px; left: 14px; width: 56px; height: 56px; opacity: 0.7; }\n.dv-ornament[data-ornament="stitch-seam"] svg { width: 56px; height: 56px; }',
   },
   {
     id: 'kintsugi-vein',
@@ -72,11 +72,11 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Guilloche Security Wave',
     placement: 'hero-edges',
     description:
-      'Interlaced security-print sine waves fan across the edge. The fine engine-turned lines are the anti-counterfeit language of passports and banknotes.',
+      'Interlaced guilloche sine bands and rosette hint, like fine banknote security engraving.',
     svgMarkup:
-      '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#1D4E89" stroke-width="0.8" opacity="0.5"><path d="M0 20 Q25 0 50 20 T100 20 T150 20 T200 20"/><path d="M0 32 Q25 12 50 32 T100 32 T150 32 T200 32"/><path d="M0 44 Q25 24 50 44 T100 44 T150 44 T200 44"/><path d="M0 88 Q25 68 50 88 T100 88 T150 88 T200 88"/><path d="M0 100 Q25 80 50 100 T100 100 T150 100 T200 100"/></g></svg>',
+      '<svg viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="0.8"><path d="M0 10 C20 0 40 20 60 10 C80 0 100 20 120 10 C140 0 160 20 180 10 C200 0 220 20 240 10" stroke="#6FA8A0"/><path d="M0 16 C20 6 40 26 60 16 C80 6 100 26 120 16 C140 6 160 26 180 16 C200 6 220 26 240 16" stroke="#8FBFB6"/><path d="M0 22 C20 12 40 32 60 22 C80 12 100 32 120 22 C140 12 160 32 180 22 C200 12 220 32 240 22" stroke="#6FA8A0"/><path d="M0 28 C20 18 40 38 60 28 C80 18 100 38 120 28 C140 18 160 38 180 28 C200 18 220 38 240 28" stroke="#8FBFB6"/><path d="M0 30 C20 40 40 20 60 30 C80 40 100 20 120 30 C140 40 160 20 180 30 C200 40 220 20 240 30" stroke="#5E9C93" opacity="0.8"/><circle cx="120" cy="20" r="8" stroke="#6FA8A0"/><circle cx="120" cy="20" r="5" stroke="#8FBFB6"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="guilloche-wave"] { right: 16px; bottom: 16px; width: 200px; height: 120px; }\n.dv-ornament[data-ornament="guilloche-wave"] svg { width: 200px; height: 120px; }',
+      '.dv-ornament[data-ornament="guilloche-wave"] { bottom: 0; left: 0; right: 0; width: 100%; height: 40px; opacity: 0.7; }\n.dv-ornament[data-ornament="guilloche-wave"] svg { width: 100%; height: 40px; }',
   },
   {
     id: 'compass-rose',
@@ -94,11 +94,11 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Cyanotype Registration Marks',
     placement: 'card-corners',
     description:
-      'Corner registration targets and a tiny plate number, as used to align a cyanotype contact print. The crosshair circles sit in the margin.',
+      'Prussian-blue plate registration crosses and a ruled crop frame, like a cyanotype contact print edge.',
     svgMarkup:
-      '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#F2F7FA" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 0 V24 M0 12 H24"/><circle cx="108" cy="108" r="8"/><path d="M108 96 V120 M96 108 H120"/></g><rect x="46" y="106" width="28" height="10" fill="none" stroke="#F2F7FA"/><path d="M52 109 H68 M52 112 H62" stroke="#F2F7FA"/></svg>',
+      '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="68" height="68" fill="none" stroke="#BFD3E6" stroke-width="1.2"/><g stroke="#E8F2FA" stroke-width="1.2"><path d="M10 18 H24 M17 11 V25"/><path d="M56 18 H70 M63 11 V25"/><path d="M10 62 H24 M17 55 V69"/><path d="M56 62 H70 M63 55 V69"/></g><g fill="none" stroke="#BFD3E6" stroke-width="0.8"><circle cx="17" cy="18" r="4"/><circle cx="63" cy="18" r="4"/><circle cx="17" cy="62" r="4"/><circle cx="63" cy="62" r="4"/></g><path d="M34 40 H46 M40 34 V46" stroke="#E8F2FA" stroke-width="1"/><path d="M6 30 H2 M6 50 H2 M30 6 V2 M50 6 V2" stroke="#BFD3E6" stroke-width="1"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="plate-registration"] { right: 14px; bottom: 14px; width: 120px; height: 120px; opacity: 0.75; }\n.dv-ornament[data-ornament="plate-registration"] svg { width: 120px; height: 120px; }',
+      '.dv-ornament[data-ornament="plate-registration"] { top: 10px; right: 10px; width: 80px; height: 80px; opacity: 0.75; }\n.dv-ornament[data-ornament="plate-registration"] svg { width: 80px; height: 80px; }',
   },
   {
     id: 'orbital-reticle',
@@ -116,75 +116,76 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Hollerith Punch Holes',
     placement: 'card-corners',
     description:
-      'A miniature 80-column Hollerith card with rectangular chads and a corner cut. The grid is the data structure itself.',
+      'A punched manila card with corner cut and rectangular data holes aligned to a strict 12-row matrix.',
     svgMarkup:
-      '<svg viewBox="0 0 120 54" xmlns="http://www.w3.org/2000/svg"><path d="M2 2 H104 L118 16 V52 H2Z" fill="#F2E8CE" stroke="#8A7A5C"/><g fill="#8A7A5C"><rect x="8" y="8" width="4" height="6"/><rect x="16" y="8" width="4" height="6"/><rect x="24" y="16" width="4" height="6"/><rect x="32" y="8" width="4" height="6"/><rect x="40" y="24" width="4" height="6"/><rect x="48" y="8" width="4" height="6"/><rect x="56" y="16" width="4" height="6"/><rect x="64" y="8" width="4" height="6"/><rect x="72" y="24" width="4" height="6"/><rect x="80" y="8" width="4" height="6"/><rect x="88" y="16" width="4" height="6"/><rect x="96" y="8" width="4" height="6"/><rect x="8" y="36" width="4" height="6"/><rect x="24" y="36" width="4" height="6"/><rect x="40" y="36" width="4" height="6"/><rect x="56" y="36" width="4" height="6"/><rect x="72" y="36" width="4" height="6"/><rect x="88" y="36" width="4" height="6"/></g></svg>',
+      '<svg viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg"><path d="M1 1 H52 L69 18 V99 H1 Z" fill="#E8D7A8" stroke="#8A7652"/><path d="M52 1 V18 H69" fill="#DCC892" stroke="#8A7652"/><g fill="#F6F0D8"><rect x="12" y="24" width="6" height="5" rx="0.5"/><rect x="24" y="24" width="6" height="5" rx="0.5"/><rect x="36" y="24" width="6" height="5" rx="0.5"/><rect x="48" y="24" width="6" height="5" rx="0.5"/><rect x="12" y="34" width="6" height="5" rx="0.5"/><rect x="36" y="34" width="6" height="5" rx="0.5"/><rect x="48" y="34" width="6" height="5" rx="0.5"/><rect x="12" y="44" width="6" height="5" rx="0.5"/><rect x="24" y="44" width="6" height="5" rx="0.5"/><rect x="12" y="54" width="6" height="5" rx="0.5"/><rect x="48" y="54" width="6" height="5" rx="0.5"/><rect x="24" y="64" width="6" height="5" rx="0.5"/><rect x="36" y="64" width="6" height="5" rx="0.5"/><rect x="12" y="74" width="6" height="5" rx="0.5"/><rect x="36" y="74" width="6" height="5" rx="0.5"/><rect x="48" y="74" width="6" height="5" rx="0.5"/><rect x="24" y="84" width="6" height="5" rx="0.5"/></g><g fill="#C4AE78"><circle cx="6" cy="26.5" r="0.8"/><circle cx="6" cy="36.5" r="0.8"/><circle cx="6" cy="46.5" r="0.8"/><circle cx="6" cy="56.5" r="0.8"/><circle cx="6" cy="66.5" r="0.8"/><circle cx="6" cy="76.5" r="0.8"/><circle cx="6" cy="86.5" r="0.8"/></g><path d="M8 8 H24 M8 14 H18" stroke="#9A8664" stroke-width="1.2"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="hollerith-holes"] { right: 12px; bottom: 12px; width: 120px; height: 54px; opacity: 0.85; }\n.dv-ornament[data-ornament="hollerith-holes"] svg { width: 120px; height: 54px; }',
+      '.dv-ornament[data-ornament="hollerith-holes"] { top: 10px; right: 10px; width: 70px; height: 100px; opacity: 0.85; }\n.dv-ornament[data-ornament="hollerith-holes"] svg { width: 70px; height: 100px; }',
   },
   {
     id: 'groove-rings',
     name: 'Test Pressing Groove Rings',
     placement: 'card-corners',
     description:
-      'A white-label test pressing with fine concentric grooves and a handwritten catalogue mark. The rings are tight and mechanical.',
+      'A black vinyl test pressing with white label, concentric grooves and a red grease-pencil matrix mark.',
     svgMarkup:
-      '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="#F2EFE8" stroke="#1B1B1B"/><g fill="none" stroke="#C9C4B8" stroke-width="0.8"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="26"/></g><circle cx="50" cy="50" r="16" fill="#1B1B1B"/><circle cx="50" cy="50" r="4" fill="#F2EFE8"/><path d="M28 26 Q40 20 52 26" fill="none" stroke="#B23A2E" stroke-width="2"/></svg>',
+      '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="44" fill="#141414" stroke="#2A2A2A" stroke-width="2"/><g fill="none" stroke="#2F2F2F" stroke-width="0.8"><circle cx="48" cy="48" r="38"/><circle cx="48" cy="48" r="34"/><circle cx="48" cy="48" r="30"/><circle cx="48" cy="48" r="26"/><circle cx="48" cy="48" r="22"/></g><circle cx="48" cy="48" r="16" fill="#F5F1E8" stroke="#D8D2C6"/><circle cx="48" cy="48" r="3" fill="#141414"/><path d="M60 60 L78 72" stroke="#D64541" stroke-width="2.5" stroke-linecap="round"/><path d="M62 18 H78" stroke="#D64541" stroke-width="1.5"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="groove-rings"] { right: 14px; bottom: 14px; width: 100px; height: 100px; opacity: 0.8; }\n.dv-ornament[data-ornament="groove-rings"] svg { width: 100px; height: 100px; }',
+      '.dv-ornament[data-ornament="groove-rings"] { bottom: 10px; right: 10px; width: 96px; height: 96px; opacity: 0.9; }\n.dv-ornament[data-ornament="groove-rings"] svg { width: 96px; height: 96px; }',
   },
   {
     id: 'clay-pill-puff',
     name: 'Soft Claymorphic Capsule',
     placement: 'hero-badge',
     description:
-      'Inflated matte silicone pill with specular top highlight and deep cushioned outer shadow.',
+      'A squishy claymorphic capsule with inner highlight/shadow feel and glossy candy accent.',
     svgMarkup:
-      '<svg viewBox="0 0 96 40" xmlns="http://www.w3.org/2000/svg"><defs><filter id="dv-ornament-clay" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#312E81" flood-opacity="0.32"/></filter></defs><g filter="url(#dv-ornament-clay)"><rect x="6" y="6" width="84" height="26" rx="13" fill="#A5B4FC"/></g><rect x="12" y="9" width="72" height="8" rx="4" fill="#EEF2FF" opacity="0.78"/><circle cx="24" cy="19" r="6" fill="#F472B6"/><circle cx="22.5" cy="17.5" r="2" fill="#FCE7F3" opacity="0.85"/><rect x="38" y="16" width="38" height="6" rx="3" fill="#4338CA"/></svg>',
+      '<svg viewBox="0 0 120 56" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-clay-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDECF2"/><stop offset="1" stop-color="#EBC7D8"/></linearGradient><filter id="dv-ornament-clay-shadow" x="-10%" y="-10%" width="130%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#B889A0" flood-opacity="0.45"/><feDropShadow dx="0" dy="-2" stdDeviation="2" flood-color="#FFFFFF" flood-opacity="0.8"/></filter></defs><rect x="8" y="8" width="104" height="36" rx="18" fill="url(#dv-ornament-clay-fill)" filter="url(#dv-ornament-clay-shadow)"/><rect x="18" y="14" width="60" height="10" rx="5" fill="#FFFFFF" opacity="0.55"/><rect x="18" y="34" width="46" height="4" rx="2" fill="#C98BA6" opacity="0.25"/><circle cx="96" cy="26" r="9" fill="#FF8FB3"/><circle cx="93" cy="23" r="3" fill="#FFFFFF" opacity="0.7"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="clay-pill-puff"] { top: 12px; right: 14px; width: 96px; height: 40px; }\n.dv-ornament[data-ornament="clay-pill-puff"] svg { width: 96px; height: 40px; }',
+      '.dv-ornament[data-ornament="clay-pill-puff"] { top: 12px; right: 12px; width: 120px; height: 56px; }\n.dv-ornament[data-ornament="clay-pill-puff"] svg { width: 120px; height: 56px; }',
   },
   {
     id: 'neumorphic-dial',
     name: 'Extruded Soft-UI Dial',
     placement: 'hero-badge',
-    description:
-      'Circular extruded matte hardware dial matching the stage surface with recessed indicator dot.',
+    description: 'A soft-UI extruded dial with dual shadows and theme-friendly neutral fills.',
     svgMarkup:
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><filter id="dv-ornament-neu" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="3" stdDeviation="2.5" flood-color="#94A3B8" flood-opacity="0.55"/><feDropShadow dx="-2" dy="-2" stdDeviation="2" flood-color="#FFFFFF" flood-opacity="0.9"/></filter></defs><g filter="url(#dv-ornament-neu)"><circle cx="32" cy="32" r="26" fill="#E4E9F0"/></g><circle cx="32" cy="32" r="17" fill="#DCE2EC" stroke="#CBD5E1" stroke-width="1.2"/><circle cx="40" cy="24" r="3.5" fill="#4F46E5"/></svg>',
+      '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><defs><filter id="dv-ornament-neu-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="4" dy="4" stdDeviation="3" flood-color="#A3B1C6" flood-opacity="0.6"/><feDropShadow dx="-4" dy="-4" stdDeviation="3" flood-color="#FFFFFF" flood-opacity="0.9"/></filter></defs><circle cx="36" cy="36" r="26" fill="var(--ds-bg-surface, #E4E9F0)" filter="url(#dv-ornament-neu-shadow)"/><circle cx="36" cy="36" r="18" fill="none" stroke="var(--ds-border-color, #C9D3DF)" stroke-width="1"/><path d="M36 20 V36 L46 44" fill="none" stroke="var(--ds-accent-primary, #7B8CA3)" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="3" fill="var(--ds-accent-primary, #7B8CA3)"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="neumorphic-dial"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="neumorphic-dial"] svg { width: 64px; height: 64px; }',
+      '.dv-ornament[data-ornament="neumorphic-dial"] { top: 10px; right: 10px; width: 72px; height: 72px; }\n.dv-ornament[data-ornament="neumorphic-dial"] svg { width: 72px; height: 72px; }',
   },
   {
     id: 'riso-reg-marks',
     name: 'Riso Spot-Ink Registration',
     placement: 'card-corners',
-    description: 'Misregistered fluorescent-pink and soy-blue Risograph drum alignment crosshairs.',
+    description:
+      'Fluorescent pink and blue Riso registration crosses with multiply overprint where inks overlap.',
     svgMarkup:
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="1.5"><circle cx="30" cy="30" r="14" stroke="#FF48B0"/><path d="M30 8 V52 M8 30 H52" stroke="#FF48B0"/><circle cx="34" cy="34" r="14" stroke="#0078BF"/><path d="M34 12 V56 M12 34 H56" stroke="#0078BF"/></g></svg>',
+      '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><g style="mix-blend-mode:multiply"><g stroke="#FF48B0" stroke-width="2"><path d="M14 18 H30 M22 10 V26"/><circle cx="22" cy="18" r="7" fill="none"/></g><g stroke="#0078BF" stroke-width="2" transform="translate(24 24)"><path d="M14 18 H30 M22 10 V26"/><circle cx="22" cy="18" r="7" fill="none"/></g></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="riso-reg-marks"] { right: 14px; bottom: 14px; width: 64px; height: 64px; opacity: 0.85; }\n.dv-ornament[data-ornament="riso-reg-marks"] svg { width: 64px; height: 64px; }',
+      '.dv-ornament[data-ornament="riso-reg-marks"] { top: 10px; left: 10px; width: 72px; height: 72px; opacity: 0.9; }\n.dv-ornament[data-ornament="riso-reg-marks"] svg { width: 72px; height: 72px; }',
   },
   {
     id: 'pipboy-vats-reticle',
     name: 'V.A.T.S. Phosphor Reticle',
     placement: 'hero-badge',
-    description: 'CRT emerald targeting brackets and segmented Vault-Tec condition bar.',
+    description:
+      'Pip-Boy V.A.T.S. targeting reticle with corner brackets, scanlines and condition bar in phosphor green.',
     svgMarkup:
-      '<svg viewBox="0 0 88 44" xmlns="http://www.w3.org/2000/svg"><path d="M8 14 V6 H22 M66 6 H80 V14 M8 30 V38 H22 M66 38 H80 V30" fill="none" stroke="#39FF6A" stroke-width="2"/><g fill="#39FF6A"><rect x="18" y="18" width="12" height="8"/><rect x="33" y="18" width="12" height="8"/><rect x="48" y="18" width="12" height="8"/></g><rect x="63" y="18" width="8" height="8" fill="#14532D"/></svg>',
+      '<svg viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dv-ornament-pipboy-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#39FF6A" opacity="0.06"/></pattern></defs><rect width="96" height="72" rx="4" fill="#0A1A0D"/><rect width="96" height="72" rx="4" fill="url(#dv-ornament-pipboy-scan)"/><g stroke="#39FF6A" stroke-width="1.8" fill="none"><path d="M18 18 H10 V26 M78 18 H86 V26 M18 54 H10 V46 M78 54 H86 V46"/><circle cx="48" cy="34" r="12"/><path d="M48 16 V22 M48 46 V52 M30 34 H36 M60 34 H66"/></g><circle cx="48" cy="34" r="2" fill="#39FF6A"/><g fill="#39FF6A"><rect x="24" y="60" width="10" height="4"/><rect x="36" y="60" width="10" height="4"/><rect x="48" y="60" width="10" height="4" opacity="0.35"/><rect x="60" y="60" width="10" height="4" opacity="0.2"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="pipboy-vats-reticle"] { top: 12px; right: 14px; width: 88px; height: 44px; }\n.dv-ornament[data-ornament="pipboy-vats-reticle"] svg { width: 88px; height: 44px; }',
+      '.dv-ornament[data-ornament="pipboy-vats-reticle"] { top: 10px; right: 10px; width: 96px; height: 72px; }\n.dv-ornament[data-ornament="pipboy-vats-reticle"] svg { width: 96px; height: 72px; }',
   },
   {
     id: 'vaporwave-bust-win',
     name: 'Vaporwave Chrome Window',
     placement: 'window-bar',
     description:
-      'Win95 window bar tinted in sunset magenta-to-cyan gradient with crisp pixel window gadgets.',
+      'A vaporwave window bar with sunset magenta-to-cyan gradient, Win95 controls and a marble bust silhouette.',
     svgMarkup:
-      '<svg viewBox="0 0 52 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="#E2D9EC" stroke="#2D1B4E" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M5 11 H11 M22 4 H29 V11 H22 Z M22 5.5 H29 M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#2D1B4E" stroke-width="1.4"/></svg>',
+      '<svg viewBox="0 0 76 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="#E8DCC8" stroke="#2D1B4E" stroke-width="0.7"><path d="M4 15 V10 C4 7.5 6 6.5 6 5 C6 3.5 7.5 2.5 9 2.5 C10.5 2.5 12 3.5 12 5 C12 6.5 14 7.5 14 10 V15 Z"/><circle cx="9" cy="5.2" r="2.3" fill="#F3E9D7"/></g><g fill="#E2D9EC" stroke="#2D1B4E" stroke-width="1"><rect x="24" y="1" width="15" height="14"/><rect x="41" y="1" width="15" height="14"/><rect x="59" y="1" width="15" height="14"/></g><path d="M28 11 H34 M45 4 H52 V11 H45 Z M45 5.5 H52 M63 4 L70 11 M70 4 L63 11" fill="none" stroke="#2D1B4E" stroke-width="1.4"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="vaporwave-bust-win"] { height: 26px; padding: 0 8px 0 12px; background: linear-gradient(90deg, #FF71CE 0%, #B967FF 52%, #01CDFE 100%); border-bottom: 2px solid #2D1B4E; color: #FFFFFF; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }\n.dv-ornament[data-ornament="vaporwave-bust-win"]::before { content: "A E S T H E T I C . E X E"; white-space: nowrap; }\n.dv-ornament[data-ornament="vaporwave-bust-win"] svg { width: 52px; height: 16px; flex-shrink: 0; }',
+      '.dv-ornament[data-ornament="vaporwave-bust-win"] { height: 26px; padding: 0 8px 0 12px; background: linear-gradient(90deg, #FF71CE 0%, #B967FF 52%, #01CDFE 100%); border-bottom: 2px solid #2D1B4E; color: #FFFFFF; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }\n.dv-ornament[data-ornament="vaporwave-bust-win"]::before { content: "A E S T H E T I C . E X E"; white-space: nowrap; }\n.dv-ornament[data-ornament="vaporwave-bust-win"] svg { width: 76px; height: 16px; flex-shrink: 0; }',
   },
   {
     id: 'solarpunk-leaf-panel',
@@ -201,9 +202,10 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     id: 'acid-chrome-shard',
     name: 'Acid Tribal Starburst',
     placement: 'hero-badge',
-    description: 'Sharp neo-Y2K chrome-rimmed four-point acid starburst floating over obsidian.',
+    description:
+      'Sharp neo-Y2K liquid-chrome four-point starburst with acid-lime fill and curved tribal barbs.',
     svgMarkup:
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 2 L38 26 L62 32 L38 38 L32 62 L26 38 L2 32 L26 26 Z" fill="#CCFF00" stroke="#0B0B0D" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#0B0B0D"/></svg>',
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-acid-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F5"/><stop offset="0.35" stop-color="#A3A3A3"/><stop offset="0.5" stop-color="#111111"/><stop offset="0.75" stop-color="#D4D4D4"/><stop offset="1" stop-color="#737373"/></linearGradient></defs><path d="M32 2 L36 20 L42 14 L38 26 L62 32 L38 38 L42 50 L36 44 L32 62 L28 44 L22 50 L26 38 L2 32 L26 26 L22 14 L28 20 Z" fill="#CCFF00" stroke="url(#dv-ornament-acid-chrome)" stroke-width="2"/><path d="M32 10 L35 27 L54 32 L35 37 L32 54 L29 37 L10 32 L29 27 Z" fill="none" stroke="#0B0B0D" stroke-width="1.2"/><circle cx="32" cy="32" r="4" fill="#0B0B0D"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="acid-chrome-shard"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="acid-chrome-shard"] svg { width: 64px; height: 64px; }',
   },
@@ -223,11 +225,11 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Y2K Gel Chrome Capsule',
     placement: 'hero-badge',
     description:
-      'Early-2000s brushed-silver and Bondi-blue gel pill emblem with crisp specular bar.',
+      'Y2K liquid-chrome capsule with black-to-silver metal gradient, cyan edge flare and sharp cybercore orbit ring.',
     svgMarkup:
-      '<svg viewBox="0 0 104 34" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="y2k-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect x="2" y="4" width="100" height="26" rx="13" fill="url(#y2k-g)" stroke="#CBD5E1" stroke-width="2"/><rect x="10" y="7" width="84" height="7" rx="3.5" fill="#FFFFFF" opacity="0.65"/><circle cx="20" cy="17" r="4" fill="#FFFFFF"/></svg>',
+      '<svg viewBox="0 0 104 36" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-y2k-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="0.35" stop-color="#9CA3AF"/><stop offset="0.5" stop-color="#111827"/><stop offset="0.7" stop-color="#D1D5DB"/><stop offset="1" stop-color="#4B5563"/></linearGradient></defs><ellipse cx="52" cy="18" rx="48" ry="12" fill="none" stroke="#67E8F9" stroke-width="1" opacity="0.8"/><rect x="4" y="6" width="96" height="24" rx="12" fill="url(#dv-ornament-y2k-chrome)" stroke="#E5E7EB" stroke-width="1.5"/><rect x="12" y="9" width="80" height="5" rx="2.5" fill="#FFFFFF" opacity="0.55"/><path d="M18 18 H42 M62 18 H86" stroke="#67E8F9" stroke-width="1.2" stroke-linecap="round"/><circle cx="52" cy="18" r="3" fill="#111827" stroke="#E5E7EB" stroke-width="1"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="y2k-chrome-pill"] { top: 12px; right: 14px; width: 104px; height: 34px; }\n.dv-ornament[data-ornament="y2k-chrome-pill"] svg { width: 104px; height: 34px; }',
+      '.dv-ornament[data-ornament="y2k-chrome-pill"] { top: 12px; right: 14px; width: 104px; height: 36px; }\n.dv-ornament[data-ornament="y2k-chrome-pill"] svg { width: 104px; height: 36px; }',
   },
   {
     id: 'eink-folio-mark',
@@ -235,20 +237,20 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     placement: 'stage-margin',
     description: 'Hairline page folio corner bracket inspired by E Ink Carta book-reader margins.',
     svgMarkup:
-      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 H38 V6" fill="none" stroke="#292824" stroke-width="1.5"/><path d="M31 6 H38 V13" fill="none" stroke="#292824" stroke-width="1"/><text x="22" y="31" font-family="ui-serif, Georgia, serif" font-size="10" font-weight="600" fill="#292824" text-anchor="middle">p. 42</text></svg>',
+      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><g stroke="var(--ds-text-primary, #292824)" fill="none"><path d="M6 38 H38 V6" stroke-width="1.5"/><path d="M31 6 H38 V13" stroke-width="1"/></g><text x="22" y="31" font-family="ui-serif, Georgia, serif" font-size="10" font-weight="600" fill="var(--ds-text-primary, #292824)" text-anchor="middle">p. 42</text></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="eink-folio-mark"] { right: 16px; bottom: 16px; width: 44px; height: 44px; opacity: 0.7; }\n.dv-ornament[data-ornament="eink-folio-mark"] svg { width: 44px; height: 44px; }',
+      '.dv-ornament[data-ornament="eink-folio-mark"] { right: 16px; bottom: 16px; width: 44px; height: 44px; opacity: 0.7; color: var(--ds-text-primary, #292824); }\n.dv-ornament[data-ornament="eink-folio-mark"] svg { width: 44px; height: 44px; }',
   },
   {
     id: 'glass-caustic',
     name: 'Glass Caustic Refraction',
     placement: 'card-corners',
     description:
-      'Soft caustic arcs and a prismatic bloom where light refracts through a frosted glass edge.',
+      'A frosted glass corner pane with caustic refraction arcs and cyan/pink chromatic dispersion.',
     svgMarkup:
-      '<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round"><path d="M8 82 Q44 20 122 12" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/><path d="M18 86 Q58 36 134 30" stroke="#BAE6FD" stroke-width="1.4" opacity="0.55"/><path d="M32 88 Q74 54 138 48" stroke="#F472B6" stroke-width="1" opacity="0.35"/><path d="M52 88 Q90 68 136 66" stroke="#FFFFFF" stroke-width="0.8" opacity="0.3"/></g><circle cx="112" cy="18" r="5" fill="#FFFFFF" opacity="0.35"/><circle cx="124" cy="26" r="2.5" fill="#FFFFFF" opacity="0.5"/></svg>',
+      '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-glass-pane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#D7ECFF" stop-opacity="0.15"/></linearGradient></defs><path d="M6 6 H90 V34 Q60 40 40 60 Q34 78 6 90 Z" fill="url(#dv-ornament-glass-pane)" stroke="#FFFFFF" stroke-opacity="0.6"/><g fill="none" stroke-width="1.5"><path d="M14 24 C36 18 52 28 68 18" stroke="#FFFFFF" opacity="0.7"/><path d="M18 40 C40 34 54 48 74 36" stroke="#A7F3FF" opacity="0.8"/><path d="M22 58 C44 50 58 66 80 54" stroke="#F9A8D4" opacity="0.7"/><path d="M10 72 C30 64 46 76 64 68" stroke="#FFFFFF" opacity="0.45"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="glass-caustic"] { bottom: 0; right: 0; width: 140px; height: 90px; }\n.dv-ornament[data-ornament="glass-caustic"] svg { width: 140px; height: 90px; }',
+      '.dv-ornament[data-ornament="glass-caustic"] { top: 8px; left: 8px; width: 96px; height: 96px; }\n.dv-ornament[data-ornament="glass-caustic"] svg { width: 96px; height: 96px; }',
   },
   {
     id: 'washi-fiber',

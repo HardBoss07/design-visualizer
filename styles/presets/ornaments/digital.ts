@@ -5,10 +5,9 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     id: 'traffic-lights',
     name: 'Mac OS X Aqua Title Bar',
     placement: 'window-bar',
-    description:
-      'A full-width glossy Aqua window titlebar with red, amber and green traffic-light controls pinned on the left and a centred Lucida Grande window title.',
+    description: 'Mac OS X Tiger Aqua traffic-light controls on a brushed-metal title bar strip.',
     svgMarkup:
-      '<svg viewBox="0 0 54 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(0,0,0,0.32)" stroke-width="1"><circle cx="8" cy="8" r="6" fill="#FF5F57"/><circle cx="25" cy="8" r="6" fill="#FEBC2E"/><circle cx="42" cy="8" r="6" fill="#28C840"/></g><g fill="#FFFFFF" opacity="0.72"><ellipse cx="6.5" cy="5.5" rx="2.2" ry="1.3"/><ellipse cx="23.5" cy="5.5" rx="2.2" ry="1.3"/><ellipse cx="40.5" cy="5.5" rx="2.2" ry="1.3"/></g></svg>',
+      '<svg viewBox="0 0 54 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-aqua-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#D83A2F"/></linearGradient><linearGradient id="dv-ornament-aqua-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD57A"/><stop offset="1" stop-color="#D89A1A"/></linearGradient><linearGradient id="dv-ornament-aqua-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AF28A"/><stop offset="1" stop-color="#1FA834"/></linearGradient></defs><g stroke="rgba(0,0,0,0.34)" stroke-width="0.9"><circle cx="8" cy="8" r="6" fill="url(#dv-ornament-aqua-red)"/><circle cx="25" cy="8" r="6" fill="url(#dv-ornament-aqua-yellow)"/><circle cx="42" cy="8" r="6" fill="url(#dv-ornament-aqua-green)"/></g><g fill="#FFFFFF" opacity="0.78"><ellipse cx="8" cy="5.3" rx="3" ry="1.6"/><ellipse cx="25" cy="5.3" rx="3" ry="1.6"/><ellipse cx="42" cy="5.3" rx="3" ry="1.6"/></g><g fill="#FFFFFF" opacity="0.28"><ellipse cx="8" cy="11.3" rx="2.6" ry="1.1"/><ellipse cx="25" cy="11.3" rx="2.6" ry="1.1"/><ellipse cx="42" cy="11.3" rx="2.6" ry="1.1"/></g></svg>',
     cssRules:
       '.dv-ornament[data-ornament="traffic-lights"] { height: 28px; padding: 0 14px; background: linear-gradient(180deg, #F5F7FA 0%, #D8E1EC 100%); border-bottom: 1px solid #9DB6CC; box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 3px rgba(27,42,58,0.14); color: #1B2A3A; font-family: "Lucida Grande", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }\n.dv-ornament[data-ornament="traffic-lights"]::before { content: "Design Visualizer"; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }\n.dv-ornament[data-ornament="traffic-lights"] svg { width: 54px; height: 16px; flex-shrink: 0; }',
   },
@@ -16,56 +15,54 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     id: 'win95-titlebar',
     name: 'Windows 95 Title Bar',
     placement: 'window-bar',
-    description:
-      'A full-width sticky Win32 navy-to-blue gradient titlebar with crisp 3D-bevelled minimize, maximize and close buttons pinned to the right.',
+    description: 'Classic Win95 title bar strip with navy gradient and 3D beveled window controls.',
     svgMarkup:
-      '<svg viewBox="0 0 52 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="#C0C0C0" stroke="#000000" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M2 14 V2 H15 M19 14 V2 H32 M37 14 V2 H50" fill="none" stroke="#FFFFFF" stroke-width="1"/><path d="M5 11 H11 M22 4 H29 V11 H22 Z M22 5.5 H29 M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#000000" stroke-width="1.4"/></svg>',
+      '<svg viewBox="0 0 52 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="#C0C0C0" stroke="#000000" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M2 14 V2 H15 M19 14 V2 H32 M37 14 V2 H50" fill="none" stroke="#FFFFFF" stroke-width="1"/><path d="M15 2 V14 H2 M32 2 V14 H19 M50 2 V14 H37" fill="none" stroke="#808080" stroke-width="1"/><path d="M5 11 H11 M22 4 H29 V11 H22 Z M22 5.5 H29 M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#000000" stroke-width="1.4"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="win95-titlebar"] { height: 26px; padding: 0 6px 0 10px; background: linear-gradient(90deg, #000080 0%, #1084D0 100%); border-bottom: 2px solid #000000; box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 #808080; color: #FFFFFF; font-family: "Tahoma", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; }\n.dv-ornament[data-ornament="win95-titlebar"]::before { content: "Design Visualizer - Windows 95"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.dv-ornament[data-ornament="win95-titlebar"] svg { width: 52px; height: 16px; flex-shrink: 0; }',
   },
   {
     id: 'next-dock',
     name: 'NeXTSTEP Dock',
-    placement: 'hero-badge',
+    placement: 'stage-margin',
     description:
-      'A vertical NeXT dock of beveled grey tiles with a single blue selected tile. It is the 1990 workstation shelf, squared off and monochrome.',
+      'A vertical NeXTSTEP dock column with chiseled tiles and pixel app motifs, placed at the stage margin.',
     svgMarkup:
-      '<svg viewBox="0 0 30 116" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="28" height="114" rx="2" fill="#B8B8B8" stroke="#4A4A4A"/><g stroke="#4A4A4A"><rect x="5" y="6" width="20" height="20" fill="#E6E6E6"/><rect x="5" y="30" width="20" height="20" fill="#2A5DB0"/><rect x="5" y="54" width="20" height="20" fill="#E6E6E6"/><rect x="5" y="78" width="20" height="20" fill="#E6E6E6"/></g><path d="M9 16 H21 M9 40 H21 M9 64 H21 M9 88 H21" stroke="#666" stroke-width="2"/></svg>',
+      '<svg viewBox="0 0 44 160" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="160" fill="#9A9A9A"/><g fill="#D8D8D8" stroke="#5A5A5A" stroke-width="1"><rect x="4" y="6" width="36" height="32"/><rect x="4" y="44" width="36" height="32"/><rect x="4" y="82" width="36" height="32" fill="#5577AA"/><rect x="4" y="120" width="36" height="32"/></g><g fill="none" stroke="#2E2E2E" stroke-width="1.2"><rect x="12" y="14" width="20" height="14" rx="1"/><path d="M16 20 H28 M16 24 H24"/><rect x="14" y="52" width="16" height="16"/><path d="M18 56 L26 64 M26 56 L18 64"/><rect x="12" y="92" width="20" height="12" rx="1"/><path d="M12 96 L22 101 L32 96"/><path d="M18 130 L22 126 L26 130 L22 134 Z"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="next-dock"] { top: 14px; right: 14px; width: 30px; height: 116px; }\n.dv-ornament[data-ornament="next-dock"] svg { width: 30px; height: 116px; }',
+      '.dv-ornament[data-ornament="next-dock"] { top: 24px; left: 12px; width: 44px; height: 160px; }\n.dv-ornament[data-ornament="next-dock"] svg { width: 44px; height: 160px; }',
   },
   {
     id: 'c64-cursor',
     name: 'Commodore 64 Cursor',
     placement: 'hero-badge',
     description:
-      'A chunky pixel arrow and blinking block cursor in C64 border blue. Everything is snapped to an 8px grid with no anti-aliasing.',
+      'A Commodore 64 READY prompt badge with pixel pointer and blinking block cursor, crisp-edged.',
     svgMarkup:
-      '<svg viewBox="0 0 48 40" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="M4 2 H8 V6 H12 V10 H16 V14 H20 V18 H16 V18 H16 V22 H12 V18 H8 V24 H4Z" fill="#7C70DA"/><rect x="30" y="22" width="12" height="12" fill="#7C70DA"/><rect x="2" y="30" width="44" height="4" fill="#7C70DA"/></svg>',
+      '<svg viewBox="0 0 72 36" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="72" height="36" fill="#352879"/><rect x="2" y="2" width="68" height="32" fill="#6C5EB5"/><g fill="#A8A0E8"><rect x="8" y="10" width="4" height="2"/><rect x="8" y="12" width="2" height="6"/><rect x="10" y="14" width="2" height="2"/><rect x="12" y="12" width="2" height="6"/><rect x="14" y="10" width="2" height="2"/><rect x="16" y="10" width="2" height="8"/><rect x="20" y="10" width="6" height="2"/><rect x="20" y="14" width=\"4\" height=\"2\"/><rect x=\"20\" y=\"18\" width=\"6\" height=\"2\"/><rect x=\"20\" y=\"10\" width=\"2\" height=\"8\"/><rect x=\"28\" y=\"10\" width=\"2\" height=\"8\"/><rect x=\"30\" y=\"10\" width=\"4\" height=\"2\"/><rect x=\"34\" y=\"10\" width=\"2\" height=\"8\"/><rect x=\"30\" y=\"14\" width=\"4\" height=\"2\"/><rect x=\"38\" y=\"10\" width=\"2\" height=\"8\"/><rect x=\"40\" y=\"10\" width=\"4\" height=\"2\"/><rect x=\"40\" y=\"18\" width=\"4\" height=\"2\"/><rect x=\"44\" y=\"10\" width=\"2\" height=\"8\"/><rect x=\"48\" y=\"10\" width=\"2\" height=\"4\"/><rect x=\"50\" y=\"14\" width=\"2\" height=\"2\"/><rect x=\"52\" y=\"16\" width=\"2\" height=\"2\"/><rect x=\"54\" y=\"10\" width=\"2\" height=\"4\"/></g><rect x="8" y="22" width="8" height="8" fill="#A8A0E8"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="c64-cursor"] { top: 12px; right: 14px; width: 48px; height: 40px; }\n.dv-ornament[data-ornament="c64-cursor"] svg { width: 48px; height: 40px; }',
+      '.dv-ornament[data-ornament="c64-cursor"] { top: 10px; right: 10px; width: 72px; height: 36px; }\n.dv-ornament[data-ornament="c64-cursor"] svg { width: 72px; height: 36px; }',
   },
   {
     id: 'spectrum-ribbon',
     name: 'Spectrum Colour Ribbon',
     placement: 'hero-top-bar',
-    description:
-      'The ZX Spectrum rainbow stripe: red, yellow, green and cyan bars spanning the full width over a black keyline.',
+    description: 'ZX Spectrum rainbow ribbon in classic bright 1-bit RGB primaries on black.',
     svgMarkup:
-      '<svg viewBox="0 0 200 14" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="14" fill="#000000"/><path d="M110 14 L124 0 H142 L128 14 Z" fill="#D62828"/><path d="M128 14 L142 0 H160 L146 14 Z" fill="#F2C14E"/><path d="M146 14 L160 0 H178 L164 14 Z" fill="#3DDC84"/><path d="M164 14 L178 0 H196 L182 14 Z" fill="#2AA198"/></svg>',
+      '<svg viewBox="0 0 240 8" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="8" fill="#000000"/><g transform="skewX(-45)"><rect x="20" y="0" width="20" height="8" fill="#FF0000"/><rect x="40" y="0" width="20" height="8" fill="#FFFF00"/><rect x="60" y="0" width="20" height="8" fill="#00FF00"/><rect x="80" y="0" width="20" height="8" fill="#00FFFF"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="spectrum-ribbon"] { top: 0; left: 0; right: 0; width: 100%; height: 14px; }\n.dv-ornament[data-ornament="spectrum-ribbon"] svg { width: 100%; height: 14px; }',
+      '.dv-ornament[data-ornament="spectrum-ribbon"] { top: 0; left: 0; right: 0; width: 100%; height: 8px; }\n.dv-ornament[data-ornament="spectrum-ribbon"] svg { width: 100%; height: 8px; display: block; }',
   },
   {
     id: 'breach-hex',
     name: 'Breach Protocol Hex',
     placement: 'hero-badge',
     description:
-      'A hexagonal intrusion glyph with a scanning chevron and node ticks. The cyan linework reads as a hacking minigame overlay.',
+      'Neon breach-protocol hex reticle with scanning chevron and micro hex-code matrix for netrunner HUD flavor.',
     svgMarkup:
-      '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L90 27 V73 L50 96 L10 73 V27Z" fill="none" stroke="#00F0FF" stroke-width="2"/><path d="M50 18 L78 34 V66 L50 82 L22 66 V34Z" fill="none" stroke="#FF2A6D" stroke-width="1.6"/><circle cx="50" cy="50" r="10" fill="none" stroke="#00F0FF" stroke-width="2"/><g fill="#00F0FF"><rect x="48" y="6" width="4" height="8"/><rect x="48" y="86" width="4" height="8"/><rect x="6" y="48" width="8" height="4"/><rect x="86" y="48" width="8" height="4"/></g></svg>',
+      '<svg viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#00F0FF" stroke-width="1.5"><path d="M42 6 L72 24 V60 L42 78 L12 60 V24 Z"/><path d="M42 18 L60 29 V51 L42 62 L24 51 V29 Z" stroke="#FF2A6D"/></g><path d="M42 10 V18 M42 66 V74 M16 42 H24 M60 42 H68" stroke="#00F0FF" stroke-width="1.5"/><path d="M36 36 L42 30 L48 36" fill="none" stroke="#FF2A6D" stroke-width="1.5"/><circle cx="42" cy="42" r="2.5" fill="#00F0FF"/><g fill="#00F0FF" font-family="ui-monospace, monospace" font-size="5"><text x="18" y="74">1C</text><text x="38" y="74">55</text><text x="58" y="74">BD</text></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="breach-hex"] { top: 10px; right: 12px; width: 100px; height: 100px; opacity: 0.8; }\n.dv-ornament[data-ornament="breach-hex"] svg { width: 100px; height: 100px; }',
+      '.dv-ornament[data-ornament="breach-hex"] { top: 10px; right: 10px; width: 84px; height: 84px; }\n.dv-ornament[data-ornament="breach-hex"] svg { width: 84px; height: 84px; }',
   },
   {
     id: 'metro-flourish',
@@ -83,66 +80,64 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'CDE Front Panel Pager',
     placement: 'hero-badge',
     description:
-      'A Motif/CDE front-panel pager with a beveled trough and four square page buttons. The grey 3D chassis is deliberately unfashionable.',
+      'A Motif CDE workspace pager with 3D chisel bevels and a simplified 4-workspace switcher icon.',
     svgMarkup:
-      '<svg viewBox="0 0 64 28" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="62" height="26" fill="#AEB2B8" stroke="#3E4147" stroke-width="1.5"/><path d="M2 26 V2 H62" fill="none" stroke="#E5E7EB" stroke-width="1.5"/><g stroke="#3E4147" stroke-width="1"><rect x="5" y="5" width="12" height="8" fill="#6A89A7"/><rect x="19" y="5" width="12" height="8" fill="#C4C7CC"/><rect x="5" y="15" width="12" height="8" fill="#C4C7CC"/><rect x="19" y="15" width="12" height="8" fill="#C4C7CC"/></g><rect x="35" y="5" width="24" height="18" fill="#8C9096" stroke="#3E4147"/><path d="M39 10 H55 M39 14 H51 M39 18 H53" stroke="#1F2937" stroke-width="1.5"/></svg>',
+      '<svg viewBox="0 0 96 52" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="52" fill="#7F8C9A"/><rect x="4" y="6" width="88" height="40" fill="#94A3B1" stroke="#4E5963" stroke-width="1"/><g><rect x="8" y="10" width="38" height="14" fill="#6F8292" stroke="#E6EBEF" stroke-width="1"/><rect x="50" y="10" width="38" height="14" fill="#A8B6C2" stroke="#4E5963" stroke-width="1"/><rect x="8" y="28" width="38" height="14" fill="#A8B6C2" stroke="#4E5963" stroke-width="1"/><rect x="50" y="28" width="38" height="14" fill="#A8B6C2" stroke="#4E5963" stroke-width="1"/></g><g stroke="#2F3A42" stroke-width="0.8" fill="none"><path d="M12 14 H20 M12 18 H18 M54 14 H60 M54 18 H58 M12 32 H16 M12 36 H18 M54 32 H60 M54 36 H58"/></g><path d="M4 6 H92 M4 6 V46" stroke="#E6EBEF" stroke-width="1"/><path d="M92 46 H4 M92 46 V6" stroke="#4E5963" stroke-width="1"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="cde-pager"] { top: 12px; right: 14px; width: 64px; height: 28px; }\n.dv-ornament[data-ornament="cde-pager"] svg { width: 64px; height: 28px; }',
+      '.dv-ornament[data-ornament="cde-pager"] { top: 12px; right: 12px; width: 96px; height: 52px; }\n.dv-ornament[data-ornament="cde-pager"] svg { width: 96px; height: 52px; }',
   },
   {
     id: 'nokia-bars',
     name: 'Nokia Signal Bars',
     placement: 'hero-badge',
     description:
-      'The monochrome LCD signal ladder and battery pill from a Nokia 3310. Chunky pixels and a segmented outline sell the 84×48 display.',
+      'Nokia 3310 monochrome LCD signal and battery HUD with crisp pixel bars and antenna icon.',
     svgMarkup:
-      '<svg viewBox="0 0 64 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="40" height="22" fill="#C7D3B8" stroke="#2F3A2A"/><g fill="#2F3A2A"><rect x="5" y="15" width="5" height="5"/><rect x="12" y="12" width="5" height="8"/><rect x="19" y="9" width="5" height="11"/><rect x="26" y="6" width="5" height="14"/><rect x="33" y="4" width="4" height="16"/></g><rect x="44" y="4" width="18" height="16" fill="none" stroke="#2F3A2A" stroke-width="2"/><rect x="46" y="6" width="11" height="12" fill="#2F3A2A"/></svg>',
+      '<svg viewBox="0 0 96 28" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="28" rx="2" fill="#C7D3B8" stroke="#8A9A7B" stroke-width="1"/><g fill="#2C3326"><rect x="6" y="18" width="2" height="2"/><rect x="8" y="16" width="2" height="4"/><rect x="10" y="14" width="2" height=\"6\"/><rect x=\"12\" y=\"12\" width=\"2\" height=\"8\"/><rect x=\"14\" y=\"10\" width=\"2\" height=\"10\"/><rect x=\"18\" y=\"18\" width=\"4\" height=\"4\"/><rect x=\"24\" y=\"15\" width=\"4\" height=\"7\"/><rect x=\"30\" y=\"12\" width=\"4\" height=\"10\"/><rect x=\"36\" y=\"9\" width=\"4\" height=\"13\"/><rect x=\"42\" y=\"6\" width=\"4\" height=\"16\" fill=\"none\" stroke=\"#2C3326\" stroke-width=\"1\"/></g><g transform=\"translate(58,6)\" fill=\"#2C3326\"><rect x=\"0\" y=\"2\" width=\"24\" height=\"12\" fill=\"none\" stroke=\"#2C3326\" stroke-width=\"1\"/><rect x=\"24\" y=\"5\" width=\"2\" height=\"6\"/><rect x=\"2\" y=\"4\" width=\"4\" height=\"8\"/><rect x=\"8\" y=\"4\" width=\"4\" height=\"8\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"8\"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="nokia-bars"] { top: 12px; right: 14px; width: 64px; height: 24px; }\n.dv-ornament[data-ornament="nokia-bars"] svg { width: 64px; height: 24px; }',
+      '.dv-ornament[data-ornament="nokia-bars"] { top: 10px; right: 10px; width: 96px; height: 28px; }\n.dv-ornament[data-ornament="nokia-bars"] svg { width: 96px; height: 28px; }',
   },
   {
     id: 'kbd-shortcut',
     name: 'Command Palette Field',
     placement: 'hero-badge',
-    description:
-      'A Linear-style command palette: focused violet search field with a magnifier, placeholder bar and a return keycap.',
+    description: 'A compact command-palette keycap hint showing ?K in a dark recessed badge.',
     svgMarkup:
-      '<svg viewBox="0 0 112 30" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="3" width="110" height="24" rx="8" fill="#141419" stroke="#8B7CF6" stroke-width="1.5"/><circle cx="20" cy="15" r="5" fill="none" stroke="#8B7CF6" stroke-width="2"/><path d="M24 19 L29 24" stroke="#8B7CF6" stroke-width="2" stroke-linecap="round"/><rect x="38" y="13" width="38" height="4" rx="2" fill="#5A5A6E"/><rect x="83" y="8" width="18" height="14" rx="4" fill="#1D1D24" stroke="#2A2A33"/><path d="M88 15 H96 M93 12 L96 15 L93 18" fill="none" stroke="#B9B0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      '<svg viewBox="0 0 96 36" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="94" height="34" rx="10" fill="#1C1C22" stroke="#3A3A44" stroke-width="1.5"/><circle cx="18" cy="18" r="7" fill="none" stroke="#A78BFA" stroke-width="1.5"/><path d="M23 23 L27 27" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/><g fill="#2A2A33" stroke="#52525B" stroke-width="1"><rect x="44" y="8" width="20" height="20" rx="5"/><rect x="68" y="8" width="20" height="20" rx="5"/></g><g fill="#E4E4E7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle"><text x="54" y="22">?</text><text x="78" y="22">K</text></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="kbd-shortcut"] { top: 14px; right: 16px; width: 112px; height: 30px; }\n.dv-ornament[data-ornament="kbd-shortcut"] svg { width: 112px; height: 30px; }',
+      '.dv-ornament[data-ornament="kbd-shortcut"] { top: 12px; right: 12px; width: 96px; height: 36px; }\n.dv-ornament[data-ornament="kbd-shortcut"] svg { width: 96px; height: 36px; }',
   },
   {
     id: 'm3-pill-cluster',
     name: 'Material 3 Pill Cluster',
     placement: 'hero-badge',
-    description:
-      'A cluster of tonal Material 3 pills with a primary filled pill and two outlined companions. Generous radii and soft tonal surfaces are the whole point.',
+    description: 'Material 3 expressive cluster with tonal pills and a scalloped accent shape.',
     svgMarkup:
-      '<svg viewBox="0 0 132 28" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4" width="54" height="20" rx="10" fill="#6750A4"/><rect x="61" y="4" width="34" height="20" rx="10" fill="#EADDFF" stroke="#79747E"/><rect x="101" y="4" width="30" height="20" rx="10" fill="none" stroke="#79747E"/><g fill="#FFFFFF"><rect x="12" y="12" width="32" height="4" rx="2"/></g><rect x="70" y="12" width="16" height="4" rx="2" fill="#6750A4"/></svg>',
+      '<svg viewBox="0 0 132 52" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="58" height="22" rx="11" fill="#6750A4"/><rect x="68" y="6" width="36" height="22" rx="11" fill="#EADDFF"/><rect x="26" y="30" width="54" height="18" rx="9" fill="#79747E"/><path d="M104 24 l6 2 4-5 4 5 6-2 2 6 5 4-5 4-2 6-6-2-4 5-4-5-6 2-2-6-5-4 5-4z" fill="#D0BCFF" stroke="#6750A4" stroke-width="1"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="m3-pill-cluster"] { top: 12px; right: 14px; width: 132px; height: 28px; }\n.dv-ornament[data-ornament="m3-pill-cluster"] svg { width: 132px; height: 28px; }',
+      '.dv-ornament[data-ornament="m3-pill-cluster"] { top: 12px; right: 12px; width: 132px; height: 52px; }\n.dv-ornament[data-ornament="m3-pill-cluster"] svg { width: 132px; height: 52px; }',
   },
   {
     id: 'mica-accent-pill',
     name: 'Fluent Mica Accent Pill',
     placement: 'hero-badge',
     description:
-      'A Windows 11 Mica accent pill with a soft inner highlight and hairline stroke. It reads as a control that floats on a translucent material.',
+      'A Windows 11 Fluent Mica pill with translucent neutral surface, top-lit border and subtle accent bleed.',
     svgMarkup:
-      '<svg viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mica-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/></linearGradient></defs><rect x="1" y="4" width="118" height="22" rx="11" fill="#0067C0" stroke="#8AB4D9"/><rect x="3" y="6" width="114" height="9" rx="5" fill="url(#mica-g)"/><rect x="14" y="13" width="46" height="4" rx="2" fill="#FFFFFF"/><rect x="70" y="13" width="34" height="4" rx="2" fill="#BFD9F2"/></svg>',
+      '<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-mica-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FAFD" stop-opacity="0.95"/><stop offset="1" stop-color="#DCEAF7" stop-opacity="0.75"/></linearGradient><linearGradient id="dv-ornament-mica-stroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FB3D9"/></linearGradient></defs><rect x="4" y="6" width="112" height="28" rx="14" fill="url(#dv-ornament-mica-fill)" stroke="url(#dv-ornament-mica-stroke)" stroke-width="1.5"/><rect x="10" y="10" width="44" height="6" rx="3" fill="#0067C0" opacity="0.18"/><circle cx="96" cy="20" r="6" fill="#0067C0"/><path d="M93 20 L96 17 L99 20 L96 23 Z" fill="#FFFFFF"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="mica-accent-pill"] { top: 12px; right: 14px; width: 120px; height: 30px; }\n.dv-ornament[data-ornament="mica-accent-pill"] svg { width: 120px; height: 30px; }',
+      '.dv-ornament[data-ornament="mica-accent-pill"] { top: 12px; right: 12px; width: 120px; height: 40px; }\n.dv-ornament[data-ornament="mica-accent-pill"] svg { width: 120px; height: 40px; }',
   },
   {
     id: 'teletext-header',
     name: 'Ceefax Mosaic Header',
     placement: 'hero-top-bar',
     description:
-      'Eight-color SAA5050 teletext mosaic blocks spanning the top channel bar in primary red, yellow, cyan, green, and magenta.',
+      'A BBC Ceefax teletext header with 8-color mosaic blocks and blocky page/index marks.',
     svgMarkup:
-      '<svg viewBox="0 0 240 10" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="10" fill="#000000"/><g><rect x="0" y="0" width="12" height="5" fill="#FF0000"/><rect x="12" y="5" width="12" height="5" fill="#FF0000"/><rect x="24" y="0" width="24" height="10" fill="#FFFF00"/><rect x="48" y="0" width="12" height="5" fill="#00FF00"/><rect x="60" y="5" width="12" height="5" fill="#00FF00"/><rect x="72" y="0" width="24" height="10" fill="#00FFFF"/><rect x="96" y="0" width="12" height="5" fill="#FF00FF"/><rect x="108" y="5" width="12" height="5" fill="#FF00FF"/><rect x="120" y="0" width="24" height="10" fill="#FFFFFF"/></g><text x="194" y="8.5" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#00FF00" text-anchor="middle">P100 CEEFAX</text></svg>',
+      '<svg viewBox="0 0 240 12" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="12" fill="#000000"/><g><rect x="0" y="0" width="12" height="12" fill="#0000FF"/><rect x="12" y="0" width="12" height="12" fill="#FF0000"/><rect x="24" y="0" width="12" height="12" fill="#FFFF00"/><rect x="36" y="0" width="12" height="12" fill="#00FF00"/><rect x="48" y="0" width="12" height="12" fill="#00FFFF"/><rect x="60" y="0" width="12" height="12" fill="#FF00FF"/><rect x="72" y="0" width="12" height="12" fill="#FFFFFF"/></g><g fill="#00FF00"><rect x="96" y="2" width="4" height="2"/><rect x="96" y="4" width="2" height="6"/><rect x="96" y="8" width="4" height="2"/><rect x="102" y="2" width="4" height="8"/><rect x="104" y="2" width="2" height="2"/><rect x="108" y="2" width="4" height="8"/><rect x="110" y="2" width="2" height="2"/><rect x="114" y="2" width="4" height="2"/><rect x="114" y="5" width="4" height=\"2\"/><rect x=\"114\" y=\"8\" width=\"4\" height=\"2\"/><rect x=\"114\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"120\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"122\" y=\"2\" width=\"4\" height=\"2\"/><rect x=\"124\" y=\"4\" width=\"2\" height=\"2\"/><rect x=\"122\" y=\"6\" width=\"4\" height=\"2\"/><rect x=\"126\" y=\"8\" width=\"2\" height=\"2\"/><rect x=\"130\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"132\" y=\"2\" width=\"2\" height=\"2\"/><rect x=\"134\" y=\"4\" width=\"2\" height=\"2\"/><rect x=\"136\" y=\"2\" width=\"2\" height=\"8\"/></g><g fill=\"#FFFF00\"><rect x=\"160\" y=\"2\" width=\"4\" height=\"2\"/><rect x=\"160\" y=\"5\" width=\"4\" height=\"2\"/><rect x=\"160\" y=\"8\" width=\"4\" height=\"2\"/><rect x=\"162\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"166\" y=\"2\" width=\"4\" height=\"8\"/><rect x=\"166\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"172\" y=\"2\" width=\"4\" height=\"8\"/><rect x=\"172\" y=\"2\" width=\"2\" height=\"8\"/><rect x=\"174\" y=\"2\" width=\"2\" height=\"8\"/></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="teletext-header"] { top: 0; left: 0; right: 0; width: 100%; height: 10px; }\n.dv-ornament[data-ornament="teletext-header"] svg { width: 100%; height: 10px; }',
+      '.dv-ornament[data-ornament="teletext-header"] { top: 0; left: 0; right: 0; width: 100%; height: 12px; }\n.dv-ornament[data-ornament="teletext-header"] svg { width: 100%; height: 12px; display: block; }',
   },
   {
     id: 'vhs-osd-play',
@@ -160,9 +155,9 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'MS-DOS Edit Menu Bar',
     placement: 'window-bar',
     description:
-      'Full-width MS-DOS 5.0 silver menu bar over cobalt screen chrome with highlighted accelerator key ticks.',
+      'Full-width MS-DOS 5.0 menu bar with silver strip, F1 help and ESC status keys on cobalt/CRT accents.',
     svgMarkup:
-      '<svg viewBox="0 0 60 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="58" height="14" fill="#AAAAAA" stroke="#000000" stroke-width="1"/><rect x="4" y="3" width="18" height="10" fill="#0000AA"/><text x="13" y="11" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="#FFFF55" text-anchor="middle">F1</text><text x="39" y="11" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="#AA0000" text-anchor="middle">ESC</text></svg>',
+      '<svg viewBox="0 0 60 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="58" height="14" fill="#AAAAAA" stroke="#000000" stroke-width="1"/><rect x="3" y="3" width="22" height="10" fill="#0000AA"/><path d="M7 11 V5 H12 M7 8 H11 M16 6.5 L18 5 V11 M16 11 H20" fill="none" stroke="#FFFF55" stroke-width="1.3"/><rect x="28" y="3" width="29" height="10" fill="#AA0000"/><path d="M36 5 H32 V11 H36 M32 8 H35 M43 5 H39 V8 H43 V11 H39 M50 5 H46 V11 H50" fill="none" stroke="#FFFFFF" stroke-width="1.3"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="msdos-menubar"] { height: 24px; padding: 0 12px; background: #AAAAAA; border-bottom: 2px solid #000000; color: #000000; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; }\n.dv-ornament[data-ornament="msdos-menubar"]::before { content: "File   Edit   Search   View   Options   Help"; white-space: nowrap; }\n.dv-ornament[data-ornament="msdos-menubar"] svg { width: 60px; height: 16px; flex-shrink: 0; }',
   },
@@ -171,9 +166,9 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Amiga Workbench 1.3 Bar',
     placement: 'window-bar',
     description:
-      'Top Workbench strip in cobalt blue and cream with iconic depth-arrangement gadgets.',
+      'A full-width Amiga Workbench 1.3 title bar with cobalt/white pinstripe and orange depth gadgets.',
     svgMarkup:
-      '<svg viewBox="0 0 54 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="22" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><rect x="5" y="4" width="8" height="6" fill="#FF8800"/><rect x="10" y="7" width="9" height="6" fill="#0055AA"/><rect x="29" y="1" width="24" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><rect x="34" y="4" width="14" height="8" fill="#0055AA"/></svg>',
+      '<svg viewBox="0 0 54 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="22" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><rect x="5" y="4" width="8" height="6" fill="#FF8800"/><rect x="10" y="7" width="9" height="6" fill="#0055AA"/><rect x="29" y="1" width="24" height="14" fill="#FFFFFF" stroke="#0055AA" stroke-width="2"/><path d="M34 5 H43 V11 H34 Z M38 5 V3 H48 V9 H43" fill="none" stroke="#0055AA" stroke-width="1.4"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="amiga-titlebar"] { height: 26px; padding: 0 10px; background: #FFFFFF; border-bottom: 2px solid #0055AA; color: #0055AA; font-family: "Silkscreen", monospace; font-size: 11px; font-weight: 700; }\n.dv-ornament[data-ornament="amiga-titlebar"]::before { content: "Workbench 1.3  -  68000 RAM"; white-space: nowrap; }\n.dv-ornament[data-ornament="amiga-titlebar"] svg { width: 54px; height: 16px; flex-shrink: 0; }',
   },
@@ -193,41 +188,42 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Winamp Spectrum Analyzer',
     placement: 'hero-badge',
     description:
-      'Nine-band classic green, amber, and red peak spectrum analyzer housed in brushed slate.',
+      'Winamp-style spectrum analyzer with green/yellow/red segments, peak caps and a beveled dark bezel.',
     svgMarkup:
-      '<svg viewBox="0 0 108 32" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="106" height="30" fill="#11131A" stroke="#475569" stroke-width="1.5"/><g fill="#22C55E"><rect x="8" y="16" width="8" height="11"/><rect x="19" y="12" width="8" height="15"/><rect x="30" y="18" width="8" height="9"/><rect x="41" y="10" width="8" height="17"/><rect x="52" y="14" width="8" height="13"/><rect x="63" y="20" width="8" height="7"/><rect x="74" y="13" width="8" height="14"/><rect x="85" y="17" width="8" height="10"/></g><g fill="#FACC15"><rect x="19" y="8" width="8" height="3"/><rect x="41" y="6" width="8" height="3"/><rect x="74" y="9" width="8" height="3"/></g><rect x="41" y="3" width="8" height="2" fill="#EF4444"/></svg>',
+      '<svg viewBox="0 0 120 44" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-winamp-seg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="0.6" stop-color="#A3E635"/><stop offset="0.8" stop-color="#FACC15"/><stop offset="1" stop-color="#EF4444"/></linearGradient></defs><rect width="120" height="44" rx="2" fill="#2B3442" stroke="#6B7280" stroke-width="1.5"/><rect x="3" y="3" width="114" height="38" rx="1" fill="#111827"/><g fill="url(#dv-ornament-winamp-seg)"><rect x="10" y="16" width="6" height="20" rx="0.5"/><rect x="20" y="10" width="6" height="26" rx="0.5"/><rect x="30" y="20" width="6" height="16" rx="0.5"/><rect x="40" y="8" width="6" height="28" rx="0.5"/><rect x="50" y="14" width="6" height="22" rx="0.5"/><rect x="60" y="18" width="6" height="18" rx="0.5"/><rect x="70" y="12" width="6" height="24" rx="0.5"/><rect x="80" y="22" width="6" height="14" rx="0.5"/><rect x="90" y="10" width="6" height="26" rx="0.5"/><rect x="100" y="16" width="6" height="20" rx="0.5"/></g><g fill="#E5E7EB"><rect x="10" y="13" width="6" height="1.5"/><rect x="20" y="7" width="6" height="1.5"/><rect x="30" y="17" width="6" height="1.5"/><rect x="40" y="5" width="6" height="1.5"/><rect x="50" y="11" width="6" height="1.5"/><rect x="60" y="15" width="6" height="1.5"/><rect x="70" y="9" width="6" height="1.5"/><rect x="80" y="19" width="6" height="1.5"/><rect x="90" y="7" width="6" height="1.5"/><rect x="100" y="13" width="6" height="1.5"/></g><g fill="#67E8F9" font-family="ui-monospace, monospace" font-size="4"><text x="8" y="40">KBPS</text><text x="88" y="40">KHZ</text></g></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="winamp-eq-bar"] { top: 12px; right: 14px; width: 108px; height: 32px; }\n.dv-ornament[data-ornament="winamp-eq-bar"] svg { width: 108px; height: 32px; }',
+      '.dv-ornament[data-ornament="winamp-eq-bar"] { top: 10px; right: 10px; width: 120px; height: 44px; }\n.dv-ornament[data-ornament="winamp-eq-bar"] svg { width: 120px; height: 44px; }',
   },
   {
     id: 'templeos-sprite-bar',
     name: 'VGA 16-Color Frame Bar',
     placement: 'hero-top-bar',
-    description: 'Classic 640x480 16-color VGA palette strip echoing TempleOS window chrome.',
+    description:
+      'Classic 640x480 VGA 16-color palette strip with a crisp white cross sprite, echoing TempleOS chrome.',
     svgMarkup:
-      '<svg viewBox="0 0 160 10" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="10" fill="#0000AA"/><rect x="2" y="2" width="156" height="6" fill="none" stroke="#55FFFF" stroke-width="1"/><g fill="#FFFF55"><rect x="12" y="4" width="16" height="2"/><rect x="44" y="4" width="16" height="2"/><rect x="100" y="4" width="16" height="2"/><rect x="132" y="4" width="16" height="2"/></g><path d="M80 1 V9 M76 4 H84" stroke="#FFFFFF" stroke-width="1.6"/></svg>',
+      '<svg viewBox="0 0 160 12" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="12" fill="#0000AA"/><g><rect x="0" y="0" width="10" height="3" fill="#000000"/><rect x="10" y="0" width="10" height="3" fill="#0000AA"/><rect x="20" y="0" width="10" height="3" fill="#00AA00"/><rect x="30" y="0" width="10" height="3" fill="#00AAAA"/><rect x="40" y="0" width="10" height="3" fill="#AA0000"/><rect x="50" y="0" width="10" height="3" fill="#AA00AA"/><rect x="60" y="0" width="10" height="3" fill="#AA5500"/><rect x="70" y="0" width="10" height="3" fill="#AAAAAA"/><rect x="80" y="0" width="10" height="3" fill="#555555"/><rect x="90" y="0" width="10" height="3" fill="#5555FF"/><rect x="100" y="0" width="10" height="3" fill="#55FF55"/><rect x="110" y="0" width="10" height="3" fill="#55FFFF"/><rect x="120" y="0" width="10" height="3" fill="#FF5555"/><rect x="130" y="0" width="10" height="3" fill="#FF55FF"/><rect x="140" y="0" width="10" height="3" fill="#FFFF55"/><rect x="150" y="0" width="10" height="3" fill="#FFFFFF"/></g><path d="M80 2 V11 M75 7 H85" stroke="#FFFFFF" stroke-width="1.5"/><rect x="2" y="4" width="156" height="6" fill="none" stroke="#55FFFF" stroke-width="1"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="templeos-sprite-bar"] { top: 0; left: 0; right: 0; width: 100%; height: 10px; }\n.dv-ornament[data-ornament="templeos-sprite-bar"] svg { width: 100%; height: 10px; }',
+      '.dv-ornament[data-ornament="templeos-sprite-bar"] { top: 0; left: 0; right: 0; width: 100%; height: 12px; }\n.dv-ornament[data-ornament="templeos-sprite-bar"] svg { width: 100%; height: 12px; }',
   },
   {
     id: 'aero-glass-orb',
     name: 'Aero Specular Glass Orb',
     placement: 'hero-badge',
     description:
-      'Glossy translucent sapphire dome with curved specular reflection crescent inspired by Windows Vista/7 Aero.',
+      'A Frutiger Aero glass orb with aqua caustic glow, specular crescent and bottom rim light.',
     svgMarkup:
-      '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="aero-g" cx="0.5" cy="0.35" r="0.65"><stop offset="0" stop-color="#E0F7FF"/><stop offset="0.45" stop-color="#22A7E8"/><stop offset="1" stop-color="#0B4F8A"/></radialGradient></defs><circle cx="24" cy="24" r="21" fill="url(#aero-g)" stroke="#FFFFFF" stroke-width="2"/><path d="M10 18 Q24 8 38 18 Q24 14 10 18Z" fill="#FFFFFF" opacity="0.72"/><rect x="15" y="15" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.88"/><rect x="25" y="15" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.72"/><rect x="15" y="25" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.72"/><rect x="25" y="25" width="8" height="8" rx="1" fill="#FFFFFF" opacity="0.88"/></svg>',
+      '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dv-ornament-aero-orb" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#D7F3FF"/><stop offset="0.45" stop-color="#4CB7F5"/><stop offset="1" stop-color="#0A4FA8"/></radialGradient><radialGradient id="dv-ornament-aero-caustic" cx="50%" cy="80%" r="50%"><stop offset="0" stop-color="#A7F3D0" stop-opacity="0.9"/><stop offset="1" stop-color="#A7F3D0" stop-opacity="0"/></radialGradient></defs><circle cx="36" cy="36" r="30" fill="url(#dv-ornament-aero-orb)" stroke="#7DD3FC" stroke-width="1.5"/><ellipse cx="36" cy="52" rx="16" ry="8" fill="url(#dv-ornament-aero-caustic)"/><path d="M18 28 C20 16 30 10 42 12 C34 14 26 22 24 32 C22 30 20 29 18 28 Z" fill="#FFFFFF" opacity="0.7"/><path d="M16 46 C20 56 30 60 42 58" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.45" stroke-linecap="round"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="aero-glass-orb"] { top: 12px; right: 14px; width: 48px; height: 48px; }\n.dv-ornament[data-ornament="aero-glass-orb"] svg { width: 48px; height: 48px; }',
+      '.dv-ornament[data-ornament="aero-glass-orb"] { top: 10px; right: 10px; width: 72px; height: 72px; }\n.dv-ornament[data-ornament="aero-glass-orb"] svg { width: 72px; height: 72px; }',
   },
   {
     id: 'xerox-star-window',
     name: 'Xerox 8010 Star Titlebar',
     placement: 'window-bar',
     description:
-      '1981 Xerox Star solid black window header bar with inverted white document icon and crisp corner control boxes.',
+      '1981 Xerox Star solid black window header bar with inverted white document/property icons and crisp corner control boxes.',
     svgMarkup:
-      '<svg viewBox="0 0 36 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="14" height="12" fill="#FFFFFF"/><rect x="19" y="2" width="14" height="12" fill="#FFFFFF"/><path d="M5 6 H11 M5 9 H11 M23 5 L29 11 M29 5 L23 11" stroke="#000000" stroke-width="1.5"/></svg>',
+      '<svg viewBox="0 0 36 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="14" height="12" fill="#FFFFFF"/><rect x="19" y="2" width="14" height="12" fill="#FFFFFF"/><path d="M4 5 H12 M4 8 H12 M4 11 H10" stroke="#000000" stroke-width="1.2"/><path d="M23 5 L29 11 M29 5 L23 11" stroke="#000000" stroke-width="1.5"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="xerox-star-window"] { height: 24px; padding: 0 8px; background: #111111; border-bottom: 1px solid #000000; color: #FFFFFF; font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 700; }\n.dv-ornament[data-ornament="xerox-star-window"]::before { content: "Star 8010 Desktop  -  Folder"; white-space: nowrap; }\n.dv-ornament[data-ornament="xerox-star-window"] svg { width: 36px; height: 16px; flex-shrink: 0; }',
   },
@@ -236,9 +232,9 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Tmux Session Status Bar',
     placement: 'window-bar',
     description:
-      'Monochrome green phosphor tmux status strip pinning session index and active shell window.',
+      'Monochrome green phosphor tmux status strip with sharp character-cell blocks and powerline segment edges.',
     svgMarkup:
-      '<svg viewBox="0 0 40 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="38" height="12" rx="1.5" fill="#14532D" stroke="#22C55E" stroke-width="1"/><path d="M7 5 L12 8 L7 11" fill="none" stroke="#4ADE80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="10" width="7" height="1.8" fill="#4ADE80"/><rect x="28" y="4" width="8" height="8" rx="1" fill="#22C55E"/></svg>',
+      '<svg viewBox="0 0 40 16" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="38" height="12" fill="#14532D" stroke="#22C55E" stroke-width="1"/><path d="M1 2 H14 L19 8 L14 14 H1 Z" fill="#22C55E"/><path d="M6 5 L10 8 L6 11" fill="none" stroke="#052E16" stroke-width="1.6"/><rect x="23" y="6" width="4" height="4" fill="#4ADE80"/><rect x="30" y="6" width="4" height="4" fill="#4ADE80"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="terminal-prompt-bar"] { height: 24px; padding: 0 12px; background: #0B140E; border-bottom: 1px solid #1E3A2A; color: #4ADE80; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; }\n.dv-ornament[data-ornament="terminal-prompt-bar"]::before { content: "[0] 1:zsh*  |  pts/0  |  utf-8"; white-space: nowrap; }\n.dv-ornament[data-ornament="terminal-prompt-bar"] svg { width: 40px; height: 16px; flex-shrink: 0; }',
   },
@@ -258,22 +254,22 @@ export const DIGITAL_ORNAMENTS: readonly PresetOrnament[] = [
     name: 'Macintosh Pixel Cursor',
     placement: 'hero-badge',
     description:
-      'The original 1-bit Macintosh arrow pointer with its hard black outline and white fill.',
+      'Classic Susan Kare 1-bit Macintosh arrow cursor with crisp pixel staircase edges.',
     svgMarkup:
-      '<svg viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg"><path d="M2 2 V24 L8 18 L12 28 L16 26 L12 16 H20 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="miter"/></svg>',
+      '<svg viewBox="0 0 24 36" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="M2 2 H4 V4 H6 V6 H8 V8 H10 V10 H12 V12 H14 V14 H16 V16 H18 V18 H12 V20 H14 V22 H16 V24 H18 V26 H16 V28 H14 V28 H12 V26 H10 V24 H8 V22 H6 V26 H4 V28 H2 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/><path d="M3 4 H4 V6 H6 V8 H8 V10 H10 V12 H12 V14 H14 V16 H10 V20 H12 V22 H14 V24 H15 V25 H14 V26 H13 V25 H11 V23 H9 V21 H7 V20 H5 V24 H4 V4 Z" fill="#000000"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="mac-pixel-cursor"] { top: 14px; right: 16px; width: 24px; height: 30px; }\n.dv-ornament[data-ornament="mac-pixel-cursor"] svg { width: 24px; height: 30px; }',
+      '.dv-ornament[data-ornament="mac-pixel-cursor"] { top: 10px; right: 14px; width: 24px; height: 36px; }\n.dv-ornament[data-ornament="mac-pixel-cursor"] svg { width: 24px; height: 36px; }',
   },
   {
     id: 'metro-tile-grid',
     name: 'Metro Live Tile Grid',
     placement: 'hero-badge',
     description:
-      'A 2x2 cluster of flat Windows Metro live tiles in cyan, magenta, lime and amber, set flush without gaps.',
+      'Windows Metro live tile grid in primary tile palette with a split-tile counter cue.',
     svgMarkup:
-      '<svg viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="46" height="34" fill="#00A4EF"/><rect x="52" y="2" width="22" height="34" fill="#F65314"/><rect x="2" y="40" width="22" height="34" fill="#7CBB00"/><rect x="28" y="40" width="46" height="34" fill="#FFB900"/><g fill="#FFFFFF" opacity="0.92"><rect x="8" y="26" width="18" height="3"/><rect x="57" y="26" width="10" height="3"/><rect x="7" y="64" width="10" height="3"/><rect x="34" y="64" width="20" height="3"/></g><circle cx="15" cy="14" r="4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><path d="M60 12 L66 16 L60 20 Z" fill="#FFFFFF"/></svg>',
+      '<svg viewBox="0 0 88 60" xmlns="http://www.w3.org/2000/svg"><rect width="88" height="60" fill="#1F1F1F"/><rect x="4" y="4" width="38" height="24" fill="#00A4EF"/><rect x="46" y="4" width="16" height="24" fill="#7CBB00"/><rect x="66" y="4" width="18" height="10" fill="#FFB900"/><rect x="66" y="18" width="18" height="10" fill="#F65314"/><rect x="4" y="32" width="18" height="24" fill="#F65314"/><rect x="26" y="32" width="36" height="24" fill="#00A4EF"/><rect x="66" y="32" width="18" height="24" fill="#7CBB00"/><rect x="50" y="36" width="8" height="8" fill="#FFFFFF" opacity="0.9"/><text x="55" y="52" font-family="Segoe UI, ui-sans-serif, sans-serif" font-size="8" fill="#FFFFFF" text-anchor="end">12</text></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="metro-tile-grid"] { top: 12px; right: 14px; width: 76px; height: 76px; }\n.dv-ornament[data-ornament="metro-tile-grid"] svg { width: 76px; height: 76px; }',
+      '.dv-ornament[data-ornament="metro-tile-grid"] { top: 10px; right: 10px; width: 88px; height: 60px; }\n.dv-ornament[data-ornament="metro-tile-grid"] svg { width: 88px; height: 60px; }',
   },
   {
     id: 'command-palette',
