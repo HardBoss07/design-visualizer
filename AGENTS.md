@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design system workbench. Users browse 100 visual aesthetics, customize tokens at granular levels (including interactive states, per-corner radii and corner shapes, border widths/styles, RGB/HEX/alpha colors, light/dark polarity inversion, color shifts, and image overlays), inspect any stage element with `Shift + Click` or the sticky `Inspect` toggle, preview effects on Creative Commons imagery, and export `style.css`, Tailwind v4 `theme.css`, an AI-oriented `DESIGN.md`, and a standalone `specimen.html`.
+A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design system workbench. Users browse 144 visual aesthetics (`PRESET_COUNT`) across 8 categories, customize tokens at granular levels (including interactive states, per-corner radii and corner shapes, border widths/styles, RGB/HEX/alpha colors, light/dark polarity inversion, color shifts, and image overlays), inspect any stage element with `Shift + Click` or the sticky `Inspect` toggle, preview effects on Creative Commons imagery, and export `style.css`, Tailwind v4 `theme.css`, an AI-oriented `DESIGN.md`, and a standalone `specimen.html`.
 
 ## Source of Truth & Extraction Reference
 
@@ -38,9 +38,9 @@ A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design syst
    - Expose separate token groups for `card`, `buttonPrimary`, `buttonSecondary`, `badge`, and `input`.
 
 3. **Immune Workbench UI vs. Dynamic Preview Stage:**
-   - The inspector sidebar/toolbar (`components/workbench/`) must remain readable and fixed-style regardless of the active theme (use isolated Tailwind classes, never theme CSS variables).
-   - The preview canvas (`components/preview/`) receives inline CSS custom properties from `lib/compilers/to-css-vars.ts` and renders purely via `styles/primitives.css` variables.
-   - Stage interactions use `components/preview/use-inspectable.ts`; plain clicks stay live unless Inspect mode is on or `Shift` is held.
+   - The inspector sidebar/toolbar (`components/features/workbench/`) must remain readable and fixed-style regardless of the active theme (use isolated Tailwind classes, never theme CSS variables).
+   - The preview canvas (`components/features/preview/`) receives inline CSS custom properties from `lib/compilers/to-css-vars.ts` and renders purely via `styles/primitives.css` variables.
+   - Stage interactions use `hooks/useInspectable.ts`; plain clicks stay live unless Inspect mode is on or `Shift` is held.
 
 4. **Deterministic Export Compilers (`lib/compilers/`):**
    - `to-stylesheet.ts`: Outputs standalone `style.css` with one compacted `:root`, 4-corner radius shorthands, image filter rules, utilities, and optional dual-polarity blocks.
@@ -49,7 +49,7 @@ A 100% client-side Next.js (App Router, TypeScript, Tailwind CSS v4) design syst
    - `to-design-md.ts`: Outputs a structured `DESIGN.md` for AI coding agents, combining the preset's `aiDirectives` with the resolved token table and explicit callouts for user overrides.
    - `compact-tokens.ts` and `compactor/`: Shared lossless compaction used by every exporter.
 
-5. **Creative Commons Image Filter Studio (`components/media/`):**
+5. **Creative Commons Image Filter Studio (`components/features/media/`):**
    - Include 3-4 built-in public-domain/CC0 SVG or local sample images in `public/samples/` plus a client-side `FileReader` / `URL.createObjectURL` dropzone.
    - Apply the active theme's `imageTreatment` (`cssFilter`, `mixBlendMode`, and SVG/CSS pattern overlay such as CRT scanlines, halftone dots, 1-bit dithering, or paper grain) live over the image.
 
