@@ -10,6 +10,8 @@ import {
   encodeBase64Url,
   extractDiffPayloadFromHash,
   hasTokenDiff,
+  isShareUrlCompressionAvailable,
+  shouldWarnAboutShareUrlLength,
 } from '@/lib/url-codec';
 import { getPresetById, PRESETS } from '@/styles/registry';
 
@@ -59,6 +61,10 @@ describe('hybrid URL diff and deflate codec', () => {
     const hash = await compressDiffToHash(diff);
     expect(hash.startsWith('#d=')).toBe(true);
     expect(hash.slice(3)).toMatch(/^[A-Za-z0-9_-]+$/);
+
+    const bytes = decodeBase64Url(hash.slice(3));
+    expect(bytes?.[0]).toBe(0x02);
+    expect([0x00, 0x01]).toContain(bytes?.[1]);
 
     const decoded = await decompressDiffFromHash(hash);
     expect(decoded).toEqual(diff);
@@ -134,6 +140,26 @@ describe('hybrid URL diff and deflate codec', () => {
 
     const badJsonBytes = new Uint8Array([0x00, ...new TextEncoder().encode('[1,2,3]')]);
     expect(await decompressDiffFromHash(`#d=${encodeBase64Url(badJsonBytes)}`)).toBeNull();
+  });
+
+  it('decodes legacy unversioned hashes and reports long uncompressed URLs', async () => {
+    const legacyPayload = '{"colors":{"page":"#ffffff"}}';
+    const legacyBytes = new Uint8Array([0x00, ...new TextEncoder().encode(legacyPayload)]);
+    expect(await decompressDiffFromHash(`#d=${encodeBase64Url(legacyBytes)}`)).toEqual({
+      colors: { page: '#ffffff' },
+    });
+
+    vi.stubGlobal('CompressionStream', undefined);
+    expect(isShareUrlCompressionAvailable()).toBe(false);
+    expect(shouldWarnAboutShareUrlLength('https://design.local/?style=brief')).toBe(false);
+    expect(shouldWarnAboutShareUrlLength(`https://design.local/?d=${'a'.repeat(2000)}`)).toBe(true);
+
+    const diff = { colors: { page: '#fafafa' } };
+    const hash = await compressDiffToHash(diff);
+    const bytes = decodeBase64Url(hash.slice(3));
+    expect(bytes?.[0]).toBe(0x02);
+    expect(bytes?.[1]).toBe(0x00);
+    expect(await decompressDiffFromHash(hash)).toEqual(diff);
   });
 
   it('strips prototype-pollution keys during decompression', async () => {

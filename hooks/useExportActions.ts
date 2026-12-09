@@ -5,6 +5,7 @@ import { buildExportArchive, designSystemArchiveName } from '@/lib/compilers/com
 import type { AgentPromptFormat } from '@/lib/compilers/to-agent-prompt';
 import type { HtmlExportScope } from '@/lib/compilers/to-html';
 import { buildExportOptions, type ExportOption, triggerBlobDownload } from '@/lib/export-options';
+import { shouldWarnAboutShareUrlLength } from '@/lib/url-codec';
 import { useWorkbench } from '@/store/workbench-context';
 
 export type { ExportOption } from '@/lib/export-options';
@@ -41,6 +42,10 @@ export interface ExportActionsController {
   copiedId: string | null;
   /** Whether the shareable link was recently copied. */
   linkCopied: boolean;
+  /** Non-blocking warning shown when an uncompressed share URL is very long. */
+  shareWarning: string | null;
+  /** Dismisses the share URL warning. */
+  dismissShareWarning: () => void;
   /** Transient status message shown below the export list. */
   status: string;
   /** Toggles exporting both light and dark polarities vs. active polarity only. */
@@ -66,6 +71,7 @@ export function useExportActions(): ExportActionsController {
   const [status, setStatus] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [shareWarning, setShareWarning] = useState<string | null>(null);
   const [includeBothPolarities, setIncludeBothPolarities] = useState(true);
   const [htmlScope, setHtmlScope] = useState<HtmlExportScope>('current');
   const [agentPromptFormat, setAgentPromptFormat] = useState<AgentPromptFormat>('css');
@@ -174,6 +180,11 @@ export function useExportActions(): ExportActionsController {
     try {
       await navigator.clipboard.writeText(shareUrl);
       setLinkCopied(true);
+      setShareWarning(
+        shouldWarnAboutShareUrlLength(shareUrl)
+          ? 'Compression is unavailable in this browser, so the copied URL is over 2,000 characters. Some apps may truncate it.'
+          : null,
+      );
       announce('Copied shareable link');
       if (linkTimer.current !== null) window.clearTimeout(linkTimer.current);
       linkTimer.current = window.setTimeout(() => setLinkCopied(false), 1800);
@@ -181,6 +192,8 @@ export function useExportActions(): ExportActionsController {
       announce('Clipboard blocked by browser');
     }
   }, [announce, getShareableUrl]);
+
+  const dismissShareWarning = useCallback(() => setShareWarning(null), []);
 
   const toggleIncludeBothPolarities = useCallback(() => {
     setIncludeBothPolarities((value) => !value);
@@ -201,6 +214,8 @@ export function useExportActions(): ExportActionsController {
     options,
     copiedId,
     linkCopied,
+    shareWarning,
+    dismissShareWarning,
     status,
     toggleIncludeBothPolarities,
     toggleOrnaments,

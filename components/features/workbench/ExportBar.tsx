@@ -71,6 +71,8 @@ export function ExportBar() {
     copyOption,
     downloadAllArchive,
     copyShareableLink,
+    shareWarning,
+    dismissShareWarning,
   } = useExportActions();
 
   return (
@@ -145,6 +147,23 @@ export function ExportBar() {
           );
         })}
       </div>
+
+      {shareWarning ? (
+        <div
+          role="status"
+          className="flex items-start justify-between gap-2 rounded border border-amber-400/40 bg-amber-950/40 px-2 py-1.5 text-[10px] leading-snug text-amber-200"
+        >
+          <span>{shareWarning}</span>
+          <button
+            type="button"
+            onClick={dismissShareWarning}
+            className="shrink-0 rounded px-1 font-mono text-[9px] font-bold text-amber-200 hover:bg-amber-400/20"
+            aria-label="Dismiss share URL warning"
+          >
+            Dismiss
+          </button>
+        </div>
+      ) : null}
 
       <p className="mt-2 min-h-3 font-mono text-[9px] text-sky-300">{status}</p>
     </PanelSection>

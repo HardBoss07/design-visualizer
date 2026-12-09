@@ -9,6 +9,8 @@ import type { DeepPartial, ThemeTokens } from '@/types/theme';
 const HASH_KEY = 'd';
 const FLAG_UNCOMPRESSED = 0x00;
 const FLAG_DEFLATE_RAW = 0x01;
+const FORMAT_VERSION = 0x02;
+const SHARE_URL_SAFE_LENGTH = 2000;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function valuesEqual(a: unknown, b: unknown): boolean {
@@ -144,11 +146,28 @@ async function inflateRaw(input: Uint8Array): Promise<Uint8Array | null> {
   }
 }
 
-function withFlag(flag: number, payload: Uint8Array): Uint8Array {
-  const result = new Uint8Array(payload.length + 1);
-  result[0] = flag;
-  result.set(payload, 1);
+function withVersion(flag: number, payload: Uint8Array): Uint8Array {
+  const result = new Uint8Array(payload.length + 2);
+  result[0] = FORMAT_VERSION;
+  result[1] = flag;
+  result.set(payload, 2);
   return result;
+}
+
+/** Whether the current environment exposes native deflate compression. */
+export function isShareUrlCompressionAvailable(): boolean {
+  return typeof CompressionStream !== 'undefined';
+}
+
+/**
+ * Check whether a share URL needs a fallback warning.
+ * True only when compression is unavailable and the URL exceeds the safe length.
+ *
+ * @param url Fully built shareable URL.
+ * @returns True when the URL is likely to be truncated by chat apps or browsers.
+ */
+export function shouldWarnAboutShareUrlLength(url: string): boolean {
+  return !isShareUrlCompressionAvailable() && url.length > SHARE_URL_SAFE_LENGTH;
 }
 
 function sanitizeParsedDiff(node: unknown): unknown {
@@ -171,7 +190,9 @@ export async function compressDiffToHash(diff: DeepPartial<ThemeTokens>): Promis
   const json = JSON.stringify(diff);
   const utf8 = new TextEncoder().encode(json);
   const deflated = await deflateRaw(utf8);
-  const bytes = deflated ? withFlag(FLAG_DEFLATE_RAW, deflated) : withFlag(FLAG_UNCOMPRESSED, utf8);
+  const bytes = deflated
+    ? withVersion(FLAG_DEFLATE_RAW, deflated)
+    : withVersion(FLAG_UNCOMPRESSED, utf8);
   return `#${HASH_KEY}=${encodeBase64Url(bytes)}`;
 }
 
@@ -206,14 +227,18 @@ export async function decompressDiffFromHash(
   const bytes = decodeBase64Url(payload);
   if (!bytes || bytes.length < 2) return null;
 
+  const versioned = bytes[0] === FORMAT_VERSION;
+  if (versioned && bytes.length < 3) return null;
+  const flag = versioned ? bytes[1] : bytes[0];
+  const body = bytes.subarray(versioned ? 2 : 1);
+
   try {
     let rawJsonBytes: Uint8Array | null = null;
-    const flag = bytes[0];
     if (flag === FLAG_DEFLATE_RAW) {
-      rawJsonBytes = await inflateRaw(bytes.subarray(1));
+      rawJsonBytes = await inflateRaw(body);
     } else if (flag === FLAG_UNCOMPRESSED) {
-      rawJsonBytes = bytes.subarray(1);
-    } else {
+      rawJsonBytes = body;
+    } else if (!versioned) {
       rawJsonBytes = (await inflateRaw(bytes)) ?? bytes;
     }
 
