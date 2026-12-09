@@ -82,6 +82,12 @@ export type InspectableElementTarget =
   | 'typographyHeading'
   | 'mediaFrame';
 
+/** Runtime-registered arbitrary preview element selected outside the curated targets. */
+export type ArbitraryInspectTarget = `inspect-${string}`;
+
+/** Any element currently selectable in inspect mode. */
+export type InspectedElementTarget = InspectableElementTarget | ArbitraryInspectTarget;
+
 /** Forced preview interaction state selectable from the element inspector. */
 export type PreviewState = 'default' | 'hover' | 'active' | 'on' | 'off';
 

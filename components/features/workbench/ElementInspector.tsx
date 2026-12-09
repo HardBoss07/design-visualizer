@@ -46,7 +46,11 @@ function ElementInspectorBody({ definition }: { definition: InspectableDefinitio
             onClick={resetElementOverrides}
             label={`Reset ${definition.label}`}
           />
-          <TinyButton onClick={closeInspector} title="Close inspector">
+          <TinyButton
+            onClick={closeInspector}
+            title="Close inspector"
+            ariaLabel="Close element inspector"
+          >
             ✕
           </TinyButton>
         </div>
@@ -114,6 +118,64 @@ function ElementInspectorBody({ definition }: { definition: InspectableDefinitio
   );
 }
 
+function ArbitraryInspectorBody({ definition }: { definition: InspectableDefinition }) {
+  const { inspectElement, setForcedPreviewState } = useWorkbench();
+  const info = definition.arbitrary;
+  if (!info) return null;
+
+  const close = () => {
+    setForcedPreviewState('default');
+    inspectElement(null);
+  };
+
+  return (
+    <PanelSection
+      title="Element Inspector"
+      hint={definition.description}
+      action={
+        <TinyButton onClick={close} title="Close inspector" ariaLabel="Close element inspector">
+          ✕
+        </TinyButton>
+      }
+    >
+      <div className="mb-2 rounded-md border border-sky-400/30 bg-sky-400/10 px-2 py-1">
+        <span className="truncate text-[10px] font-bold text-sky-200">{info.label}</span>
+      </div>
+
+      <dl className="space-y-1 font-mono text-[9px] text-slate-400">
+        <div className="flex gap-2">
+          <dt className="shrink-0 text-slate-500">tag</dt>
+          <dd className="truncate">{info.tag}</dd>
+        </div>
+        {info.className ? (
+          <div className="flex gap-2">
+            <dt className="shrink-0 text-slate-500">class</dt>
+            <dd className="break-all">{info.className}</dd>
+          </div>
+        ) : null}
+      </dl>
+
+      {info.tokenVars.length ? (
+        <ul className="mt-2 space-y-1">
+          {info.tokenVars.map((tokenVar) => (
+            <li
+              key={tokenVar.name}
+              className="flex items-start justify-between gap-2 rounded border border-white/10 bg-white/[0.02] px-2 py-1 font-mono text-[9px]"
+            >
+              <span className="shrink-0 text-sky-300">{tokenVar.name}</span>
+              <span className="truncate text-slate-300">{tokenVar.value}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 rounded-md border border-dashed border-white/10 bg-white/[0.02] px-2 py-2 text-center font-mono text-[9px] text-slate-500">
+          NO COMPUTED --ds-* TOKEN BINDINGS ON THIS ELEMENT
+        </p>
+      )}
+    </PanelSection>
+  );
+}
+
 /**
  * Interactive stage element inspector displaying state color fields and shape/border controls.
  * @returns Empty prompt when no target is selected, or the active target's token editor.
@@ -133,6 +195,10 @@ export function ElementInspector() {
         </p>
       </PanelSection>
     );
+  }
+
+  if (definition.arbitrary) {
+    return <ArbitraryInspectorBody key={definition.target} definition={definition} />;
   }
 
   return <ElementInspectorBody key={definition.target} definition={definition} />;
