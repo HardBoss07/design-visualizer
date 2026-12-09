@@ -3,6 +3,12 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { adjustTokens, invertPolarity } from '@/lib/color-math';
 import { deepMerge, hasLeafPath } from '@/lib/merge-tokens';
+import {
+  constrainRandomTheme,
+  filterPresetsByFacets,
+  hasActiveQuickFilters,
+  pickConstrainedPreset,
+} from '@/lib/preset-filters';
 import { generateRandomTheme, parseRandomSeed } from '@/lib/random-theme';
 import { parseThemeUrlState, readWindowSearch } from '@/lib/theme-url';
 import {
@@ -15,6 +21,7 @@ import {
   readWindowHash,
   safeReplaceThemeUrlWithHash,
 } from '@/lib/url-codec';
+import { useQuickFilters } from '@/store/quick-filter-context';
 import type { SavedCustomTheme } from '@/store/saved-themes';
 import { INITIAL_WORKBENCH_STATE, workbenchReducer } from '@/store/workbench-reducer';
 import type { PreviewPageId, WorkbenchContextValue } from '@/store/workbench-types';
@@ -49,6 +56,8 @@ function readBaseLocationHref(): string {
  */
 export function useThemeState(): WorkbenchContextValue {
   const [state, dispatch] = useReducer(workbenchReducer, INITIAL_WORKBENCH_STATE);
+  const { filters, resetFilters } = useQuickFilters();
+  const quickFiltersActive = hasActiveQuickFilters(filters);
   const preset = state.customPreset ?? getPresetById(state.activePresetId);
   const activePresetIdRef = useRef(state.activePresetId);
   activePresetIdRef.current = state.activePresetId;
@@ -61,12 +70,16 @@ export function useThemeState(): WorkbenchContextValue {
     const search = readWindowSearch();
     const hash = readWindowHash();
     const hasHashDiff = Boolean(extractDiffPayloadFromHash(hash));
+    const parsed = parseThemeUrlState(search);
 
     dispatch({
       type: 'hydrateFromUrl',
-      parsed: parseThemeUrlState(search),
+      parsed,
       hasHashDiff,
     });
+
+    // Saved share codes must render their exact original tokens, so bypass active filters.
+    if (parsed.presetId || parsed.randomSeed) resetFilters();
 
     if (!hasHashDiff) return;
 
@@ -79,7 +92,7 @@ export function useThemeState(): WorkbenchContextValue {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [resetFilters]);
 
   const baseTokens = useMemo(
     () => deepMerge(preset.tokens, state.overrides),
@@ -207,7 +220,14 @@ export function useThemeState(): WorkbenchContextValue {
     (direction: -1 | 1) => dispatch({ type: 'stepPreset', direction }),
     [],
   );
-  const shuffle = useCallback(() => dispatch({ type: 'shuffle' }), []);
+  const shuffle = useCallback(() => {
+    if (!quickFiltersActive) {
+      dispatch({ type: 'shuffle' });
+      return;
+    }
+    const picked = pickConstrainedPreset(PRESETS, filters, activePresetIdRef.current);
+    if (picked) dispatch({ type: 'selectPreset', id: picked.id });
+  }, [filters, quickFiltersActive]);
   const resetAll = useCallback(() => dispatch({ type: 'resetAll' }), []);
   const setPolarity = useCallback(
     (polarity: Polarity) => dispatch({ type: 'setPolarity', polarity }),
@@ -227,16 +247,24 @@ export function useThemeState(): WorkbenchContextValue {
   const toggleTexture = useCallback(() => dispatch({ type: 'toggleTexture' }), []);
   const toggleOrnaments = useCallback(() => dispatch({ type: 'toggleOrnaments' }), []);
   const generateRandomAesthetic = useCallback(() => {
-    const nextPreset = generateRandomTheme(PRESETS, activePresetIdRef.current);
+    const sources = quickFiltersActive ? filterPresetsByFacets(PRESETS, filters) : PRESETS;
+    if (sources.length === 0) return;
+    const generated = generateRandomTheme(sources, activePresetIdRef.current);
+    const nextPreset = quickFiltersActive
+      ? constrainRandomTheme(generated, filters, sources)
+      : generated;
     dispatch({
       type: 'generateRandom',
       preset: nextPreset,
       seed: parseRandomSeed(nextPreset.id),
     });
-  }, []);
+  }, [filters, quickFiltersActive]);
   const loadSavedTheme = useCallback(
-    (saved: SavedCustomTheme) => dispatch({ type: 'loadSavedTheme', saved }),
-    [],
+    (saved: SavedCustomTheme) => {
+      resetFilters();
+      dispatch({ type: 'loadSavedTheme', saved });
+    },
+    [resetFilters],
   );
   const undo = useCallback(() => dispatch({ type: 'undo' }), []);
   const redo = useCallback(() => dispatch({ type: 'redo' }), []);

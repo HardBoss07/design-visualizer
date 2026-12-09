@@ -1,5 +1,6 @@
 import { PreviewStage } from '@/components/features/preview/PreviewStage';
 import { WorkbenchShell } from '@/components/features/workbench/WorkbenchShell';
+import { QuickFilterProvider } from '@/store/quick-filter-context';
 import { WorkbenchProvider } from '@/store/workbench-context';
 
 /**
@@ -8,10 +9,12 @@ import { WorkbenchProvider } from '@/store/workbench-context';
  */
 export default function Home() {
   return (
-    <WorkbenchProvider>
-      <WorkbenchShell>
-        <PreviewStage />
-      </WorkbenchShell>
-    </WorkbenchProvider>
+    <QuickFilterProvider>
+      <WorkbenchProvider>
+        <WorkbenchShell>
+          <PreviewStage />
+        </WorkbenchShell>
+      </WorkbenchProvider>
+    </QuickFilterProvider>
   );
 }
