@@ -45,7 +45,7 @@ export const blueNoteJazz = defineKitPreset({
   transform: 'uppercase',
   texture: { kind: 'halftone', opacity: 0.1, color: '#39434D', scale: '6px' },
   image: {
-    cssFilter: 'grayscale(1) contrast(1.25)',
+    cssFilter: 'grayscale(1) contrast(1.28) sepia(1) hue-rotate(170deg) saturate(4)',
     mixBlendMode: 'luminosity',
     overlay: 'halftone',
     overlayOpacity: 0.14,

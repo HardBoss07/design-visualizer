@@ -51,6 +51,7 @@ export const artDeco1925 = defineKitPreset({
     overlayOpacity: 0.12,
     overlays: true,
   },
+  extraDo: ['Rule cards with a stepped gold hairline rather than a continuous border.'],
   ornament: ornamentById('deco-sunburst'),
   vibe: 'Art Deco Gatsby 1925: black lacquer, champagne gold rules, stepped chevrons and a geometric sunburst marquee.',
 });

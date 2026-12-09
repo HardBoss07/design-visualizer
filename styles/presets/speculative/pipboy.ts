@@ -70,7 +70,7 @@ export const pipboy = definePreset({
     geometry: {
       card: {
         radius: corners('6px', '6px', '6px', '6px'),
-        shadow: '0 0 18px rgba(24, 255, 109, 0.2)',
+        shadow: '0 0 18px rgba(24, 255, 109, 0.2), inset 0 0 80px rgba(0, 0, 0, 0.55)',
         borderWidth: '2px',
         borderStyle: 'solid',
       },

@@ -50,6 +50,7 @@ export const artNouveau = defineKitPreset({
     overlayOpacity: 0.16,
     overlays: true,
   },
+  extraDo: ['Let an organic whiplash curve, not a straight rule, divide sections.'],
   ornament: ornamentById('nouveau-arch'),
   vibe: 'Art Nouveau / Alphonse Mucha poster: sage and ochre lithograph ink, whiplash botanical lines and pointed arches.',
 });

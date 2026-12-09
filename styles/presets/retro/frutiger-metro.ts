@@ -4,23 +4,23 @@ import { ornamentById } from '@/styles/presets/ornaments';
 export const frutigerMetro = defineKitPreset({
   id: 'frutiger-metro',
   number: '81',
-  name: '81. Frutiger Metro 2008',
+  name: '81. Frutiger Light 2008',
   era: '2006-2010',
-  kicker: 'METRO // VECTOR BLOOM',
-  headline: 'Frutiger Metro',
+  kicker: 'SKY BREEZE // CLEAN CYAN',
+  headline: 'Frutiger Light',
   subline:
-    'Glossy white space, sweeping vector ribbons, translucent gradient nodes and optimistic humanist sans. The last bright decade.',
-  motifs: ['Metro Cyan', 'Vector Ribbon', 'Gloss White', 'Humanist Sans'],
+    'Crisp white space, gentle cyan gradients, subtle vector flourishes and optimistic humanist sans. Clean and airy.',
+  motifs: ['Sky Cyan', 'Vector Ribbon', 'Crisp White', 'Humanist Sans'],
   editorial: {
-    kicker: 'WINDOWS VISTA AERO ERA',
-    title: 'Optimism in Vectors',
+    kicker: 'CLEAN WEB 2.0 ERA',
+    title: 'Airy Optimism in Cyan',
     excerpt:
-      'Frutiger Metro wrapped technology in swooshes and friendly gradients. It wanted the future to feel clean, bright and slightly playful.',
+      'Frutiger Light strips back heavy gloss for calm white surfaces, soft sky tints, and understated vector curves.',
   },
   fontsLabel: 'Frutiger + Segoe UI',
-  rulesLabel: '1px gloss edge // 14px card radius // cyan vector flourish',
-  display: "'Frutiger', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
-  body: "'Frutiger', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+  rulesLabel: '1px sky edge // 14px card radius // cyan vector flourish',
+  display: "'Plus Jakarta Sans', 'Frutiger', 'Segoe UI', sans-serif",
+  body: "'Plus Jakarta Sans', 'Frutiger', 'Segoe UI', sans-serif",
   mono: "'Consolas', monospace",
   polarity: 'light',
   colors: {
@@ -55,5 +55,5 @@ export const frutigerMetro = defineKitPreset({
     overlays: true,
   },
   ornament: ornamentById('metro-flourish'),
-  vibe: 'Frutiger Metro 2008: glossy white space, cyan vector ribbons, translucent nodes and optimistic humanist sans.',
+  vibe: 'Frutiger Light 2008: crisp white space, soft cyan gradients, subtle vector ribbons and optimistic humanist sans.',
 });

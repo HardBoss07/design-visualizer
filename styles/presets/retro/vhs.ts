@@ -123,8 +123,8 @@ export const vhs = definePreset({
   imageTreatment: {
     cssFilter: 'saturate(1.2) contrast(1.1)',
     mixBlendMode: 'hard-light',
-    overlay: 'halftone',
-    overlayOpacity: 0.26,
+    overlay: 'scanlines',
+    overlayOpacity: 0.22,
     overlays: true,
   },
   aiDirectives: ai,

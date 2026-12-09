@@ -19,7 +19,7 @@ export const deconstructivistRayGun = defineKitPreset({
   },
   fontsLabel: 'Rubik Glitch + Times New Roman + IBM Plex Mono',
   rulesLabel: '2px fractured rule // 0px radius // overprint panels',
-  display: "'Rubik Glitch', 'Arial Black', Impact, sans-serif",
+  display: "'Anton', 'Rubik Glitch', 'Arial Black', Impact, sans-serif",
   body: "'Times New Roman', Georgia, serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'light',
@@ -65,6 +65,7 @@ export const deconstructivistRayGun = defineKitPreset({
   extraDo: [
     'Use blunt blocks, hard offsets, and high-contrast type scales to suggest fractured composition.',
     'Keep body copy legible even when headlines feel abrasive and oversized.',
+    'Print crop marks at the outer corners of every layout sheet.',
   ],
   extraDont: [
     'Do not use pristine Swiss grids, gentle gradients, or polished SaaS card styling.',

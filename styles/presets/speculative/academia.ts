@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Deep Forest Green #18221D and Aged Parchment #EFE6D5 as the full palette logic.',
     'Repeat Classical Roman Numerals as a recognizable wayfinding signature.',
+    'Tear parchment section edges with a soft deckle, never a clean crop.',
     'Keep borders and radii exactly as authored: 1px solid #B89652 // Double inset brass frame // Deep library shadow.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Sunlight Cream #FAF5E6 and Botanical Green #1E4D3B as the full palette logic.',
     'Repeat Art Nouveau Arch Frame as a recognizable wayfinding signature.',
+    'Bind every solar panel with stained-glass lead lines between cells.',
     'Keep borders and radii exactly as authored: 2px solid #1E4D3B // Arched top radius (28px) // Golden solar tint.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

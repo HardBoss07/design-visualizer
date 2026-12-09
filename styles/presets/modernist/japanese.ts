@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -12,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Gallery White #FAFAFA and Vertical Katakana Strip as the full palette logic.',
     'Repeat Vermilion Hanko Red as a recognizable wayfinding signature.',
+    'Set supporting labels in vertical tategaki runs along the right margin.',
     'Keep borders and radii exactly as authored: 1px solid #141414 // Vertical writing-mode badge // Crisp grid.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -125,5 +127,6 @@ export const japanese = definePreset({
     overlayOpacity: 0,
     overlays: false,
   },
+  ornament: ornamentById('tategaki-rule'),
   aiDirectives: ai,
 });

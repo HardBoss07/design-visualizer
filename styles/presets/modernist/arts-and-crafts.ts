@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const artsAndCrafts = defineKitPreset({
   id: 'arts-and-crafts',
@@ -60,7 +60,7 @@ export const artsAndCrafts = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('morris-foliate'),
   vibe: 'Arts and Crafts workshop: warm linen paper, moss and brick botanical palette, woodblock honesty, and anti-industrial handcrafted dignity.',
   extraDo: [
     'Use framed panels and warm natural colors that feel printed, woven, or carved by hand.',

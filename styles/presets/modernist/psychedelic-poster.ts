@@ -58,6 +58,7 @@ export const psychedelicPoster = defineKitPreset({
   extraDo: [
     'Use saturated complementary accents and rounded, flowing shapes to suggest warped optical movement.',
     'Keep body text readable against dark purple surfaces even when headlines go wild.',
+    'Warp baselines into gentle arcs; never set every line on a straight axis.',
   ],
   extraDont: [
     'Do not use neutral corporate gray, Swiss grid austerity, or thin minimalist hairlines.',

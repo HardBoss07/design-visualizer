@@ -65,6 +65,7 @@ export const dadaismPhotomontage = defineKitPreset({
   extraDo: [
     'Use hard-edged panels, stark black rules, and typewriter/mono textures to evoke cut-and-paste assembly.',
     'Let contrast feel abrupt; red should puncture the grayscale like a propaganda slash.',
+    'Mix ransom-note type scales: clipped headlines against quiet typewriter body copy.',
   ],
   extraDont: [
     'Do not use polished gradients, harmonious pastel systems, or smooth corporate symmetry.',

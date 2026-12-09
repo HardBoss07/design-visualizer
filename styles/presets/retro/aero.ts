@@ -3,7 +3,7 @@ import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
-  vibe: 'Frutiger Aero Glass - Luminous sky-to-meadow gradients, translucent frosted glass panes, specular gel Aqua buttons, and optimistic humanist eco-technology. Treat Sky & Meadow Gradient as the governing material and Translucent Aero Glass as the energy source.',
+  vibe: 'Frutiger Aero - Luminous sky-to-meadow gradients, translucent frosted glass panes, specular gel Aqua buttons, and optimistic humanist eco-technology. Treat Sky & Meadow Gradient as the governing material and Translucent Aero Glass as the energy source.',
   layoutRules: [
     'Anchor the composition with 1px solid rgba(255,255,255,0.85) // Radius: 16px // Glossy Aqua gel.',
     'Use Translucent Aero Glass only where the interface changes state.',
@@ -32,7 +32,7 @@ export const aero = definePreset({
   name: '30. Frutiger Aero / Glossy Aqua (2006)',
   era: '2005-2012',
   kicker: 'AERO GLASS // ECO-FUTURE 2007',
-  headline: 'Frutiger Aero Glass',
+  headline: 'Frutiger Aero',
   subline:
     'Luminous sky-to-meadow gradients, translucent frosted glass panes, specular gel Aqua buttons, and optimistic humanist eco-technology.',
   motifs: [
@@ -122,7 +122,8 @@ export const aero = definePreset({
     },
     surfaceMaterial: {
       backdropBlur: 'blur(16px) saturate(1.4)',
-      stageGradient: 'linear-gradient(160deg, #38BDF8 0%, #BAE6FD 52%, #A7F3D0 100%)',
+      stageGradient:
+        'linear-gradient(160deg, #0EA5E9 0%, #7DD3FC 38%, #BAE6FD 55%, #A7F3D0 78%, #4ADE80 100%)',
       surfaceGradient:
         'linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 246, 255, 0.78) 100%)',
     },

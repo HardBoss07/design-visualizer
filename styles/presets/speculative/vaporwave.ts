@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Sunset Pastel Gradient and Win95 Beveled Chrome as the full palette logic.',
     'Repeat VHS Scanline Tracking as a recognizable wayfinding signature.',
+    'Lay a pastel perspective grid along the lower third as a vanishing plane.',
     'Keep borders and radii exactly as authored: 3px outset Win95 bevels // Pastel sunset gradient // Scanlines.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

@@ -19,8 +19,8 @@ export const nextstepCube = defineKitPreset({
   },
   fontsLabel: 'Helvetica + IBM Plex Mono',
   rulesLabel: '2px bevel // 2px card radius // vertical dock',
-  display: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
-  body: "'Helvetica Neue', 'Inter', Helvetica, sans-serif",
+  display: "'Inter', 'Helvetica Neue', Helvetica, sans-serif",
+  body: "'Inter', 'Helvetica Neue', Helvetica, sans-serif",
   mono: "'IBM Plex Mono', monospace",
   polarity: 'dark',
   colors: {

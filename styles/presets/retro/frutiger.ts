@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -99,8 +100,8 @@ export const frutiger = definePreset({
       },
     },
     typography: {
-      display: "'Inter', sans-serif",
-      body: "'Inter', sans-serif",
+      display: "'Plus Jakarta Sans', 'Frutiger', 'Inter', sans-serif",
+      body: "'Plus Jakarta Sans', 'Frutiger', 'Inter', sans-serif",
       mono: "'IBM Plex Mono', monospace",
       headlineTransform: 'none',
       headlineTracking: '-0.03em',
@@ -115,7 +116,8 @@ export const frutiger = definePreset({
     },
     surfaceMaterial: {
       stageGradient: 'linear-gradient(145deg, #E8F6FF 0%, #C8ECFF 55%, #E4FBE8 100%)',
-      surfaceGradient: 'linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%)',
+      surfaceGradient:
+        'linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 42%, #DDF2FF 50%, #FFFFFF 58%, #F0F9FF 100%)',
     },
   },
   imageTreatment: {
@@ -125,5 +127,6 @@ export const frutiger = definePreset({
     overlayOpacity: 0.14,
     overlays: true,
   },
+  ornament: ornamentById('metro-flourish'),
   aiDirectives: ai,
 });

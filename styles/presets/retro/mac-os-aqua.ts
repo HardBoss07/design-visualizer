@@ -19,8 +19,8 @@ export const macOsAqua = defineKitPreset({
   },
   fontsLabel: 'Lucida Grande + Menlo',
   rulesLabel: '1px gloss edge // 16px card radius // gel highlight',
-  display: "'Lucida Grande', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
-  body: "'Lucida Grande', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+  display: "'Plus Jakarta Sans', 'Lucida Grande', 'Segoe UI', sans-serif",
+  body: "'Plus Jakarta Sans', 'Lucida Grande', 'Segoe UI', sans-serif",
   mono: "'Menlo', monospace",
   polarity: 'light',
   colors: {

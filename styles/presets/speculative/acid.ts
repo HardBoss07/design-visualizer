@@ -75,7 +75,7 @@ export const acid = definePreset({
     geometry: {
       card: {
         radius: corners('14px', '14px', '14px', '14px'),
-        shadow: '0 0 24px rgba(255, 0, 170, 0.22)',
+        shadow: '-2px 0 0 #FF00FF, 2px 0 0 #00FFFF',
         borderWidth: '1px',
         borderStyle: 'solid',
       },

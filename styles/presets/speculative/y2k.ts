@@ -121,7 +121,8 @@ export const y2k = definePreset({
     },
     surfaceMaterial: {
       stageGradient: 'linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 48%, #E0E7FF 100%)',
-      surfaceGradient: 'linear-gradient(180deg, #FFFFFF 0%, #E6F4FF 100%)',
+      surfaceGradient:
+        'radial-gradient(circle at 30% 24%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.32) 24%, transparent 48%), linear-gradient(180deg, #FFFFFF 0%, #E6F4FF 100%)',
     },
   },
   imageTreatment: {

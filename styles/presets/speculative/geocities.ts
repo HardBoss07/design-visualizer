@@ -113,10 +113,10 @@ export const geocities = definePreset({
       transitionSpeed: '0ms',
     },
     texture: {
-      kind: 'dots',
-      opacity: 0.24,
-      color: '#FFFF00',
-      scale: '60px',
+      kind: 'starfield',
+      opacity: 0.35,
+      color: '#FFF4A3',
+      scale: '48px',
     },
   },
   imageTreatment: {

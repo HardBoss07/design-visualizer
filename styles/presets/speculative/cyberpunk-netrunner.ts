@@ -37,6 +37,7 @@ export const cyberpunkNetrunner = defineKitPreset({
     border: '#1E4A5A',
   },
   cardRadius: 4,
+  cornerShape: 'chamfer',
   controlRadius: 2,
   borderWidth: 1,
   shadow: '0 0 16px rgba(0,240,255,0.15)',
