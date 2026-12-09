@@ -189,13 +189,7 @@ export function mediaLabSection(input: HtmlCompileInput): string {
       </section>`;
 }
 
-const SURFACE_SCOPED = new Set([
-  'hazard-stripe',
-  'rack-screws',
-  'torn-receipt',
-  'tilted-stamp',
-  'subway-tracks',
-]);
+const SURFACE_SCOPED = new Set(['hazard-stripe', 'rack-screws', 'torn-receipt', 'tilted-stamp']);
 
 function ornamentSection(input: HtmlCompileInput): string {
   const { ornament } = input.preset;

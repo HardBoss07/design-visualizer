@@ -24,6 +24,36 @@
   display: block;
 }
 
+/* Hero badges mount inside the hero as a right-hand colophon, never behind the
+   floating navbar. Keeping them in flow is what guarantees no overlap. */
+.dv-hero-badge-anchor {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.dv-hero-badge-anchor:empty {
+  display: none;
+}
+
+.dv-hero-badge-anchor .dv-ornament[data-placement='hero-badge'] {
+  position: relative;
+  inset: auto;
+  max-width: 100%;
+}
+
+/* Stamps, callouts and legends render once in the calm bottom-right corner.
+   Only hardware fasteners and registration marks keep four-corner placement. */
+.dv-ornament[data-placement='card-corners']:not([data-quad='true']) {
+  top: auto;
+  left: auto;
+  right: 14px;
+  bottom: 14px;
+}
+
 .dv-ornament,
 .dv-ornament * {
   pointer-events: none;

@@ -1,5 +1,6 @@
 'use client';
 
+import type { OrnamentPlacement } from '@/types/theme';
 import { useWorkbench } from '@/store/workbench-context';
 
 /**
@@ -12,21 +13,44 @@ const SURFACE_SCOPED = new Set<string>([
   'rack-screws',
   'torn-receipt',
   'tilted-stamp',
-  'subway-tracks',
 ]);
+
+/**
+ * Physical fasteners and registration marks may repeat on all four corners.
+ * Every other `card-corners` ornament stays a single bottom-right stamp.
+ */
+const QUAD_CORNER = new Set<string>([
+  'rack-screws',
+  'form-tie',
+  'siemens-hmi-bezel',
+  'riso-reg-marks',
+  'kintsugi-vein',
+]);
+
+interface PresetOrnamentLayerProps {
+  /** Mount only this placement. Omit to render every stage-level placement. */
+  placement?: OrnamentPlacement;
+}
 
 /**
  * Renders the active preset's authored ornament, and nothing else. The layer is
  * opt-in: it only mounts when ornaments are enabled and the preset defines an
  * ornament other than "none".
  */
-export function PresetOrnamentLayer() {
+export function PresetOrnamentLayer({ placement }: PresetOrnamentLayerProps = {}) {
   const { preset, state } = useWorkbench();
   const ornament = preset.ornament;
 
   if (!state.ornamentsEnabled || ornament.id === 'none' || !ornament.svgMarkup) {
     return null;
   }
+
+  // Hero badges mount inside the hero, clear of the floating navbar.
+  if (placement ? ornament.placement !== placement : ornament.placement === 'hero-badge') {
+    return null;
+  }
+
+  const quadCorner = ornament.placement === 'card-corners' && QUAD_CORNER.has(ornament.id);
 
   return (
     <>
@@ -36,6 +60,7 @@ export function PresetOrnamentLayer() {
           className="dv-ornament"
           data-ornament={ornament.id}
           data-placement={ornament.placement}
+          data-quad={quadCorner ? 'true' : undefined}
           aria-hidden="true"
           dangerouslySetInnerHTML={{ __html: ornament.svgMarkup }}
         />

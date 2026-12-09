@@ -1,6 +1,7 @@
 'use client';
 
 import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
+import { PresetOrnamentLayer } from './PresetOrnamentLayer';
 import { useInspectable } from './use-inspectable';
 
 interface HeroHeaderProps {
@@ -33,7 +34,10 @@ export function HeroHeader({ preset }: HeroHeaderProps) {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-start gap-3">
+          <div className="flex shrink-0 flex-col items-end gap-3">
+            <div className="dv-hero-badge-anchor">
+              <PresetOrnamentLayer placement="hero-badge" />
+            </div>
             <div className="ds-inset ds-hero-stamp">
               <div className="ds-eyebrow">Active profile</div>
               <div className="mt-1 text-lg font-bold tabular-nums">AESTHETIC #{preset.number}</div>

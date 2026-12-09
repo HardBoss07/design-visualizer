@@ -2,6 +2,7 @@
 
 import { useInspectable } from '@/hooks/useInspectable';
 import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
+import { PresetOrnamentLayer } from '../PresetOrnamentLayer';
 import { EditorialCard } from '../EditorialCard';
 import { NavigationCard } from '../NavigationCard';
 import { SiteFooterPreview } from '../SiteFooterPreview';
@@ -49,6 +50,9 @@ export function EditorialPage({ preset }: PreviewPageProps) {
             </div>
 
             <div className="flex shrink-0 flex-col items-end gap-2">
+              <div className="dv-hero-badge-anchor">
+                <PresetOrnamentLayer placement="hero-badge" />
+              </div>
               <div className="ds-inset ds-hero-stamp">
                 <div className="ds-eyebrow">Edition</div>
                 <div className="mt-1 text-lg font-bold tabular-nums">VOL. {preset.number}</div>
