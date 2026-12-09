@@ -50,6 +50,7 @@ export const cdjMixer = defineKitPreset({
     overlayOpacity: 0.12,
     overlays: true,
   },
+  extraDo: ['Etch a jog-wheel ring cue around the transport dial.'],
   ornament: ornamentById('vu-meter'),
   vibe: 'Pioneer club CDJ / DJ mixer: black anodised panel, chrome jog wheel, green-to-red VU ladders and backlit rubber controls.',
 });

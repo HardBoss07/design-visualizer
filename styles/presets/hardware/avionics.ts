@@ -12,6 +12,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Pitch Black #030806 and 1px Phosphor Green as the full palette logic.',
     'Repeat Tabular Numerics as a recognizable wayfinding signature.',
+    'Run cyan airspeed tapes left and magenta altitude tapes right of the horizon.',
     'Keep borders and radii exactly as authored: 1px solid #00FF66 // Radius: 0px // Crosshair corner reticles.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -117,6 +118,9 @@ export const avionics = definePreset({
       opacity: 0.18,
       color: '#00FF66',
       scale: '48px',
+    },
+    surfaceMaterial: {
+      stageGradient: 'linear-gradient(180deg, #0B2A4A 0%, #1D5C8A 46%, #6B4A2A 54%, #2A1B0E 100%)',
     },
   },
   imageTreatment: {

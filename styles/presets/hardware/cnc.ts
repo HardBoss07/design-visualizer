@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Gunmetal Steel #1E2022 and Industrial Safety Yellow as the full palette logic.',
     'Repeat Hazard Chevron Strip as a recognizable wayfinding signature.',
+    'Add a hazard-stripe edge cue along the pendant header.',
     'Keep borders and radii exactly as authored: 2px solid #FACC15 // Radius: 4px // Diagonal hazard stripe.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -68,7 +69,7 @@ export const cnc = definePreset({
       textSecondary: '#FACC15',
       textInverse: '#09090B',
       accentPrimary: '#FACC15',
-      accentSecondary: '#EA580C',
+      accentSecondary: '#D92B2B',
       accentHighlight: '#22C55E',
       border: '#52525B',
     },

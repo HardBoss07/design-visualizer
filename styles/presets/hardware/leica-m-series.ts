@@ -31,7 +31,7 @@ export const leicaMSeries = defineKitPreset({
     textPrimary: '#EDEAE2',
     textSecondary: '#A39E91',
     textInverse: '#0E0E0D',
-    accentPrimary: '#D62828',
+    accentPrimary: '#E30613',
     accentSecondary: '#B8B3A7',
     accentHighlight: '#F4F1E8',
     border: '#4A4A45',
@@ -50,6 +50,7 @@ export const leicaMSeries = defineKitPreset({
     overlayOpacity: 0.1,
     overlays: true,
   },
+  extraDo: ['Engrave a depth-of-field scale beneath the focus ring.'],
   ornament: ornamentById('shutter-dial'),
   vibe: 'Leica M-series rangefinder: black chrome body, engraved white legend, knurled shutter dial and a restrained red dot.',
 });

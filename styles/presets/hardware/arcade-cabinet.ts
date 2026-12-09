@@ -39,7 +39,7 @@ export const arcadeCabinet = defineKitPreset({
   cardRadius: 4,
   controlRadius: 3,
   borderWidth: 3,
-  shadow: '0 0 18px rgba(255,42,109,0.28)',
+  shadow: '0 0 28px rgba(255,42,109,0.45), 0 0 8px rgba(249,248,113,0.25)',
   weight: '400',
   tracking: '0.04em',
   transform: 'uppercase',

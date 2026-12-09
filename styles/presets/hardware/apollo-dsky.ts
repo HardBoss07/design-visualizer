@@ -51,6 +51,7 @@ export const apolloDsky = defineKitPreset({
     overlayOpacity: 0.24,
     overlays: true,
   },
+  extraDo: ['Split verbs and nouns into separate glow tiers so commands read at a glance.'],
   ornament: ornamentById('dsky-annunciator'),
   vibe: 'Apollo AGC DSKY guidance computer: black panel, green segmented readouts, amber caution lamp and deliberate switch travel.',
 });

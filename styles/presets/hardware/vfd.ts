@@ -76,7 +76,7 @@ export const vfd = definePreset({
     geometry: {
       card: {
         radius: corners('6px', '6px', '6px', '6px'),
-        shadow: '0 0 16px rgba(0, 240, 255, 0.16)',
+        shadow: '0 0 16px rgba(0, 240, 255, 0.16), 0 0 22px rgba(255, 60, 60, 0.1)',
         borderWidth: '1px',
         borderStyle: 'solid',
       },

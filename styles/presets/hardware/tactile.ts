@@ -69,6 +69,8 @@ export const tactile = definePreset({
       accentSecondary: '#2B2D33',
       accentHighlight: '#FF5500',
       border: '#9FA2AA',
+      success: '#2E7D32',
+      danger: '#C62828',
     },
     geometry: {
       card: {

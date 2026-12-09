@@ -76,7 +76,7 @@ export const oscilloscope = definePreset({
     geometry: {
       card: {
         radius: corners('8px', '8px', '8px', '8px'),
-        shadow: '0 0 18px rgba(57, 255, 20, 0.2)',
+        shadow: '0 0 18px rgba(57, 255, 20, 0.2), 0 0 36px rgba(57, 255, 20, 0.12)',
         borderWidth: '1px',
         borderStyle: 'solid',
       },

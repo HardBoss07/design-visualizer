@@ -42,7 +42,7 @@ export const nixieBakelite = defineKitPreset({
   shadow: 'inset 0 0 30px rgba(255,138,30,0.12)',
   weight: '600',
   tracking: '0.04em',
-  texture: { kind: 'radial', opacity: 0.22, color: '#FF8A1E', scale: '220px' },
+  texture: { kind: 'radial', opacity: 0.28, color: '#FF8A1E', scale: '220px' },
   image: {
     cssFilter: 'sepia(0.35) saturate(1.2) contrast(1.1)',
     mixBlendMode: 'screen',
@@ -50,6 +50,6 @@ export const nixieBakelite = defineKitPreset({
     overlayOpacity: 0.2,
     overlays: true,
   },
-  ornament: ornamentById('nixie-mesh'),
+  ornament: ornamentById('nixie-cathode-glow'),
   vibe: 'Nixie tube and bakelite clock: dark phenolic housing, brass bezel, amber discharged numerals and a faint anode grid.',
 });

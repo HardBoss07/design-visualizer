@@ -12,6 +12,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Abyssal Trench Navy and Concentric Range Rings as the full palette logic.',
     'Repeat Bathymetric Telemetry as a recognizable wayfinding signature.',
+    'Grade range rings at fixed intervals to read distance at a glance.',
     'Keep borders and radii exactly as authored: 1px solid #22D3EE // Radius: 8px // Concentric radar rings.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

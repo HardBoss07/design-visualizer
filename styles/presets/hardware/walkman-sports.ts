@@ -51,6 +51,7 @@ export const walkmanSports = defineKitPreset({
     overlayOpacity: 0.18,
     overlays: true,
   },
+  extraDo: ['Wrap the chassis in a raised rubber gasket border before any control.'],
   ornament: ornamentById('sport-stripe'),
   vibe: 'Sony Walkman Sports WM-F5: authentic safety-yellow shell, charcoal rubberised bumpers, hard transport keys and a diagonal MEGA BASS decal. Cards stay at 10px so the shell reads as a rounded brick, never a pill.',
 });

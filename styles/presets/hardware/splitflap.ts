@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Matte Charcoal Flap Tiles and Horizontal Split Crease as the full palette logic.',
     'Repeat Solari Mechanical Rhythm as a recognizable wayfinding signature.',
+    'Cut a center hinge shadow line through every split-flap character cell.',
     'Keep borders and radii exactly as authored: 2px solid #3F3F46 // Radius: 4px // Horizontal split-flap seam.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

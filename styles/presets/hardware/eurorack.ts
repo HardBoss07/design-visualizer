@@ -12,6 +12,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Brushed 3U Aluminum and Rack Screw Corners as the full palette logic.',
     'Repeat Voltage Patch Rings as a recognizable wayfinding signature.',
+    'Space patch jacks on a strict 8HP grid with consistent gutters.',
     'Keep borders and radii exactly as authored: 2px solid #18181B // Radius: 2px // Corner rack-screw glyphs.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

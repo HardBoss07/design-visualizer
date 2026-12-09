@@ -120,7 +120,8 @@ export const hifi = definePreset({
     },
     surfaceMaterial: {
       stageGradient: 'linear-gradient(180deg, #A9B0B9 0%, #8C939D 100%)',
-      surfaceGradient: 'linear-gradient(180deg, #D9DDE2 0%, #C6CCD3 100%)',
+      surfaceGradient:
+        'repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 3px), linear-gradient(180deg, #D9DDE2 0%, #C6CCD3 100%)',
     },
   },
   imageTreatment: {

@@ -69,7 +69,7 @@ export const cassette = definePreset({
     geometry: {
       card: {
         radius: corners('8px', '8px', '8px', '8px'),
-        shadow: '0 5px 0 #3B362E',
+        shadow: '0 5px 0 #3B362E, 0 0 28px rgba(255,138,30,0.28)',
         borderWidth: '2px',
         borderStyle: 'solid',
       },
