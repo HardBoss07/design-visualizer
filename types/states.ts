@@ -5,29 +5,14 @@
 
 /** Named corner silhouette presets applied to component geometry. */
 export type CornerShape =
-  | 'sharp'
-  | 'subtle'
-  | 'rounded'
-  | 'pill'
-  | 'circle'
-  | 'squircle'
-  | 'chamfer'
-  | 'notched';
+  'sharp' | 'subtle' | 'rounded' | 'pill' | 'circle' | 'squircle' | 'chamfer' | 'notched';
 
 /** Corner shape selection where `"custom"` keeps the authored four-corner radii. */
 export type CornerShapeOption = CornerShape | 'custom';
 
 /** CSS border-style values supported by component controls. */
 export type BorderStyle =
-  | 'solid'
-  | 'dashed'
-  | 'dotted'
-  | 'double'
-  | 'groove'
-  | 'ridge'
-  | 'inset'
-  | 'outset'
-  | 'none';
+  'solid' | 'dashed' | 'dotted' | 'double' | 'groove' | 'ridge' | 'inset' | 'outset' | 'none';
 
 /** Named border width preset key. */
 export type BorderWidthKey = 'none' | 'hairline' | 'medium' | 'thick' | 'heavy';

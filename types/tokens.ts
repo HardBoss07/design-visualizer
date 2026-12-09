@@ -16,14 +16,7 @@ export const CORNER_KEYS: readonly CornerKey[] = ['tl', 'tr', 'br', 'bl'];
 
 /** Supported UI primitive keys exposed in theme geometry tokens. */
 export type ComponentKey =
-  | 'card'
-  | 'buttonPrimary'
-  | 'buttonSecondary'
-  | 'badge'
-  | 'input'
-  | 'toggle'
-  | 'tab'
-  | 'alert';
+  'card' | 'buttonPrimary' | 'buttonSecondary' | 'badge' | 'input' | 'toggle' | 'tab' | 'alert';
 
 /** Ordered list of all component token groups. */
 export const COMPONENT_KEYS: readonly ComponentKey[] = [

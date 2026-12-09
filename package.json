@@ -9,8 +9,8 @@
     "test": "vitest run && npm run verify:ornaments",
     "verify:ornaments": "npx --yes tsx scripts/verify-ornaments.mts",
     "export": "npx --yes tsx scripts/export.mts",
-    "format": "prettier --write \".\" && biome format --write .",
-    "format:check": "prettier --check \".\" && biome format .",
+    "format": "prettier --write \".\"",
+    "format:check": "prettier --check \".\"",
     "lint": "biome check .",
     "lint:fix": "biome check --write ."
   },

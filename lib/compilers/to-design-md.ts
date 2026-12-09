@@ -148,11 +148,9 @@ state with \`[data-state="on"]\` / \`[data-state="off"]\` on toggle, tab and ale
 - Pattern scale: \`${tokens.texture.scale ?? '12px'}\`
 ${
   tokens.surfaceMaterial &&
-  (
-    tokens.surfaceMaterial.backdropBlur !== 'none' ||
-      tokens.surfaceMaterial.stageGradient !== 'none' ||
-      tokens.surfaceMaterial.surfaceGradient !== 'none'
-  )
+  (tokens.surfaceMaterial.backdropBlur !== 'none' ||
+    tokens.surfaceMaterial.stageGradient !== 'none' ||
+    tokens.surfaceMaterial.surfaceGradient !== 'none')
     ? `- Backdrop filter: \`${tokens.surfaceMaterial.backdropBlur}\`
 - Stage gradient: \`${tokens.surfaceMaterial.stageGradient}\`
 - Surface gradient: \`${tokens.surfaceMaterial.surfaceGradient}\`\n`
