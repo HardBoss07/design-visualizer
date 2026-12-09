@@ -41,7 +41,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Scattered squiggles, triangles and dots in Sottsass pink, teal and yellow. Each piece is deliberately misplaced, refusing any grid alignment.',
     svgMarkup:
-      '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M10 20 Q20 8 30 20 T50 20" fill="none" stroke="#E85D9E" stroke-width="4"/><circle cx="90" cy="18" r="8" fill="#2AA198"/><path d="M20 70 L36 58 L36 82Z" fill="#F2C14E"/><path d="M70 90 Q84 78 98 90 T118 90" fill="none" stroke="#2AA198" stroke-width="4"/><rect x="8" y="96" width="14" height="14" fill="#E85D9E" transform="rotate(18 8 96)"/><circle cx="108" cy="62" r="6" fill="#F2C14E"/></svg>',
+      '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M10 22 L18 14 L26 22 L34 14 L42 22 L50 14" fill="none" stroke="#E85D9E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="20" r="8" fill="#2AA198"/><path d="M18 72 L38 56 L36 82 Z" fill="#F2C14E" stroke="#18181B" stroke-width="1.5"/><path d="M68 92 Q80 80 92 92 T116 92" fill="none" stroke="#2AA198" stroke-width="3.5" stroke-linecap="round"/><rect x="12" y="94" width="14" height="14" fill="#E85D9E" transform="rotate(22 19 101)"/><circle cx="104" cy="60" r="5" fill="#18181B"/><circle cx="62" cy="44" r="4" fill="#F2C14E"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="memphis-confetti"] { right: 16px; bottom: 16px; width: 120px; height: 120px; opacity: 0.6; }\n.dv-ornament[data-ornament="memphis-confetti"] svg { width: 120px; height: 120px; }',
   },
@@ -74,7 +74,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'The Penguin paperback horizontal band system: a full-width orange field split by two white rules and a left spine colophon notch.',
     svgMarkup:
-      '<svg viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="0" width="8" height="7" fill="#F6F0E4"/><rect x="12" y="17" width="8" height="7" fill="#F6F0E4"/></svg>',
+      '<svg viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="0" width="8" height="7" fill="#F6F0E4"/><rect x="12" y="17" width="8" height="7" fill="#F6F0E4"/><ellipse cx="16" cy="12" rx="2.4" ry="3.2" fill="#18181B"/><circle cx="16" cy="12" r="1" fill="#F6F0E4"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="triband-rule"] { top: 0; left: 0; right: 0; width: 100%; height: 24px; background: linear-gradient(180deg, #E8622C 0 7px, #F6F0E4 7px 9.5px, #E8622C 9.5px 14.5px, #F6F0E4 14.5px 17px, #E8622C 17px 24px); }\n.dv-ornament[data-ornament="triband-rule"] svg { width: 32px; height: 24px; }',
   },
@@ -107,7 +107,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'A quiet accession label with a hairline rule and catalogue number block. It is the white-cube wall text, reduced to a single plate.',
     svgMarkup:
-      '<svg viewBox="0 0 140 46" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="139" height="45" fill="#FAFAF7" stroke="#C9C6BE"/><path d="M12 14 H84 M12 21 H118 M12 28 H104" stroke="#1C1C1A" stroke-width="1.5"/><path d="M12 36 H44" stroke="#8A877E"/><rect x="108" y="10" width="20" height="20" fill="none" stroke="#8A877E"/></svg>',
+      '<svg viewBox="0 0 140 46" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="139" height="45" fill="#FAFAF7" stroke="#C9C6BE"/><text x="10" y="14" font-family="ui-monospace, monospace" font-size="7" font-weight="700" fill="#1C1C1A">INV. 1968.042</text><path d="M10 19 H96 M10 25 H88" stroke="#1C1C1A" stroke-width="1.3"/><text x="10" y="37" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.5" letter-spacing="0.8" fill="#6E6B63">GALLERY IV</text><rect x="108" y="9" width="22" height="28" fill="none" stroke="#8A877E" stroke-width="1"/><path d="M113 15 H125 M113 21 H125 M113 27 H121" stroke="#8A877E" stroke-width="1"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="catalog-plate"] { right: 18px; bottom: 18px; width: 140px; height: 46px; }\n.dv-ornament[data-ornament="catalog-plate"] svg { width: 140px; height: 46px; }',
   },
@@ -140,7 +140,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Kandinsky form-color correspondence: yellow triangle, vermilion square, and ultramarine circle.',
     svgMarkup:
-      '<svg viewBox="0 0 96 36" xmlns="http://www.w3.org/2000/svg"><path d="M18 4 L32 32 H4 Z" fill="#F2B705"/><rect x="38" y="4" width="26" height="28" fill="#D92B2B"/><circle cx="80" cy="18" r="14" fill="#1B4D9B"/></svg>',
+      '<svg viewBox="0 0 96 36" xmlns="http://www.w3.org/2000/svg"><path d="M18 4 L32 32 H4 Z" fill="#F2B705"/><rect x="38" y="4" width="26" height="28" fill="#D92B2B"/><circle cx="80" cy="18" r="14" fill="#1B4D9B"/><path d="M2 34 H94" stroke="#141414" stroke-width="2"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="bauhaus-triad"] { top: 14px; right: 16px; width: 96px; height: 36px; }\n.dv-ornament[data-ornament="bauhaus-triad"] svg { width: 96px; height: 36px; }',
   },
@@ -151,7 +151,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Organic late-1960s Fillmore concert poster contour waves in magenta, tangerine, and indigo.',
     svgMarkup:
-      '<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg"><path d="M10 90 Q40 20 80 40 T106 16" fill="none" stroke="#FF2E93" stroke-width="10" stroke-linecap="round"/><path d="M20 100 Q50 38 86 58 T108 38" fill="none" stroke="#FF8C00" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="36" r="10" fill="#7C3AED"/></svg>',
+      '<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg"><path d="M8 96 C26 42 54 68 74 28 C84 8 100 12 104 26 C108 42 84 54 96 76 C104 90 88 104 68 96 C46 86 30 108 8 96 Z" fill="#FF2E93" opacity="0.88"/><path d="M22 92 C36 52 58 72 74 42 C82 26 94 30 96 40 C98 52 80 62 88 78 C94 88 82 98 66 92 C48 84 36 100 22 92 Z" fill="#FF8C00"/><circle cx="74" cy="38" r="11" fill="#7C3AED"/><circle cx="74" cy="38" r="4.5" fill="#FDE047"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="liquid-bloom"] { right: 14px; bottom: 14px; width: 110px; height: 110px; opacity: 0.72; }\n.dv-ornament[data-ornament="liquid-bloom"] svg { width: 110px; height: 110px; }',
   },
@@ -173,7 +173,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Off-axis 1990s deconstructivist registration ticks, crossed ink slashes, and raw baseline blocks.',
     svgMarkup:
-      '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><g stroke="#111111" stroke-width="2.5"><path d="M12 24 H78 M45 6 V54"/><path d="M18 68 L74 36" stroke="#E11D48" stroke-width="4"/></g><rect x="52" y="58" width="28" height="14" fill="#FACC15" transform="rotate(8 52 58)"/></svg>',
+      '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><g stroke="#111111" stroke-width="2"><path d="M8 22 H74 M42 6 V52"/><path d="M14 66 L76 30" stroke="#E11D48" stroke-width="4.5"/><path d="M22 76 L80 44" stroke="#111111" stroke-width="1.5"/></g><rect x="46" y="54" width="34" height="16" fill="#FACC15" transform="rotate(9 63 62)"/><text x="63" y="65" font-family="ui-monospace, monospace" font-size="9" font-weight="900" fill="#111111" text-anchor="middle" transform="rotate(9 63 62)">NO.42</text></svg>',
     cssRules:
       '.dv-ornament[data-ornament="raygun-smudge"] { top: 14px; right: 16px; width: 90px; height: 90px; opacity: 0.85; }\n.dv-ornament[data-ornament="raygun-smudge"] svg { width: 90px; height: 90px; }',
   },
@@ -195,7 +195,7 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Skewed broadside newsprint clipping with inverted letterpress bars and manicule accent.',
     svgMarkup:
-      '<svg viewBox="0 0 96 42" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="84" height="22" fill="#1C1917" transform="rotate(4 46 19)"/><rect x="10" y="12" width="32" height="14" fill="#EFE7D6"/><rect x="48" y="12" width="32" height="14" fill="#DC2626"/><circle cx="80" cy="19" r="5" fill="#FACC15"/></svg>',
+      '<svg viewBox="0 0 96 42" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="44" height="24" fill="#EFE7D6" stroke="#1C1917" stroke-width="1.2" transform="rotate(-5 28 20)"/><rect x="34" y="6" width="54" height="26" fill="#1C1917" transform="rotate(4 61 19)"/><rect x="42" y="12" width="38" height="14" fill="#DC2626" transform="rotate(4 61 19)"/><text x="23" y="24" font-family="ui-serif, Georgia, serif" font-size="13" font-weight="900" fill="#1C1917" transform="rotate(-5 28 20)">DA</text><text x="61" y="23" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FACC15" text-anchor="middle" transform="rotate(4 61 19)">1916</text></svg>',
     cssRules:
       '.dv-ornament[data-ornament="dada-cutout"] { top: 12px; right: 14px; width: 96px; height: 42px; }\n.dv-ornament[data-ornament="dada-cutout"] svg { width: 96px; height: 42px; }',
   },
@@ -209,5 +209,49 @@ export const POP_ORNAMENTS: readonly PresetOrnament[] = [
       '<svg viewBox="0 0 110 70" xmlns="http://www.w3.org/2000/svg"><path d="M8 62 L58 8 H74 L24 62 Z" fill="#D92B2B"/><path d="M40 62 L84 14 H94 L50 62 Z" fill="#141414"/><path d="M68 62 L102 24 H108 L74 62 Z" fill="#D92B2B"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="futurist-vectors"] { top: 12px; right: 14px; width: 110px; height: 70px; opacity: 0.85; }\n.dv-ornament[data-ornament="futurist-vectors"] svg { width: 110px; height: 70px; }',
+  },
+  {
+    id: 'rocaille-scroll',
+    name: 'Rocaille C-Scroll',
+    placement: 'hero-edges',
+    description:
+      'An asymmetric rococo C-scroll and shell flourish in tarnished gilt, curling out of the lower corner.',
+    svgMarkup:
+      '<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#B08D3F" stroke-width="3" stroke-linecap="round"><path d="M18 138 Q10 96 44 76 Q78 56 72 30 Q68 8 44 14 Q24 20 34 40 Q44 58 72 50 Q102 40 112 66 Q122 92 98 104 Q78 114 70 96"/><path d="M98 104 Q130 100 138 122"/><path d="M44 76 Q30 62 20 68"/><path d="M112 66 Q132 58 140 70"/></g><circle cx="18" cy="138" r="3" fill="#B08D3F"/><circle cx="138" cy="122" r="3" fill="#B08D3F"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="rocaille-scroll"] { bottom: 10px; left: 10px; width: 150px; height: 150px; opacity: 0.6; }\n.dv-ornament[data-ornament="rocaille-scroll"] svg { width: 150px; height: 150px; }',
+  },
+  {
+    id: 'printer-colophon',
+    name: 'Printer Colophon Fleuron',
+    placement: 'hero-badge',
+    description:
+      'A letterpress fleuron with a diamond heart, two curled leaves and an ornamental rule, signed like a printer colophon.',
+    svgMarkup:
+      '<svg viewBox="0 0 140 30" xmlns="http://www.w3.org/2000/svg"><path d="M4 15 H44 M96 15 H136" stroke="#2B2722" stroke-width="1"/><path d="M70 4 L80 15 L70 26 L60 15Z" fill="#2B2722"/><path d="M60 15 Q44 4 44 15 Q44 26 60 15Z M80 15 Q96 4 96 15 Q96 26 80 15Z" fill="none" stroke="#2B2722" stroke-width="1.4"/><circle cx="52" cy="15" r="1.5" fill="#2B2722"/><circle cx="88" cy="15" r="1.5" fill="#2B2722"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="printer-colophon"] { top: 10px; right: 14px; width: 140px; height: 30px; }\n.dv-ornament[data-ornament="printer-colophon"] svg { width: 140px; height: 30px; }',
+  },
+  {
+    id: 'morris-foliate',
+    name: 'Morris Foliate Band',
+    placement: 'hero-top-bar',
+    description:
+      'A repeating William Morris vine and leaf band with symmetric stylized foliage in muted ink green.',
+    svgMarkup:
+      '<svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="24" fill="#F2ECDD"/><g fill="none" stroke="#4C5E3A" stroke-width="1.2"><path d="M0 12 Q15 2 30 12 Q45 22 60 12 Q75 2 90 12 Q105 22 120 12 Q135 2 150 12 Q165 22 180 12 Q195 2 210 12 Q225 22 240 12"/><path d="M15 8 Q10 2 18 2 Q24 6 15 8Z" fill="#4C5E3A"/><path d="M45 16 Q40 22 48 22 Q54 18 45 16Z" fill="#4C5E3A"/><path d="M75 8 Q70 2 78 2 Q84 6 75 8Z" fill="#4C5E3A"/><path d="M105 16 Q100 22 108 22 Q114 18 105 16Z" fill="#4C5E3A"/><path d="M135 8 Q130 2 138 2 Q144 6 135 8Z" fill="#4C5E3A"/><path d="M165 16 Q160 22 168 22 Q174 18 165 16Z" fill="#4C5E3A"/><path d="M195 8 Q190 2 198 2 Q204 6 195 8Z" fill="#4C5E3A"/><path d="M225 16 Q220 22 228 22 Q234 18 225 16Z" fill="#4C5E3A"/></g></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="morris-foliate"] { top: 0; left: 0; right: 0; width: 100%; height: 24px; opacity: 0.9; }\n.dv-ornament[data-ornament="morris-foliate"] svg { width: 100%; height: 24px; }',
+  },
+  {
+    id: 'tategaki-rule',
+    name: 'Tategaki Column Rule',
+    placement: 'hero-edges',
+    description:
+      'A vertical Japanese setting rule with column marks and a small vermilion seal, framing right-to-left typography.',
+    svgMarkup:
+      '<svg viewBox="0 0 30 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 0 V220" stroke="#2A2A26" stroke-width="1"/><g stroke="#2A2A26" stroke-width="1"><path d="M10 18 H22 M10 54 H20 M10 90 H22 M10 126 H20 M10 162 H22 M10 198 H20"/></g><rect x="14" y="188" width="12" height="12" fill="#B3261E"/><path d="M17 192 H23 M17 195 H23 M17 198 H22" stroke="#F6EEE2" stroke-width="1"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="tategaki-rule"] { top: 30px; right: 8px; width: 30px; height: 220px; opacity: 0.8; }\n.dv-ornament[data-ornament="tategaki-rule"] svg { width: 30px; height: 220px; }',
   },
 ];

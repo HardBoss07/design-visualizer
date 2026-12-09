@@ -3,14 +3,14 @@ import type { PresetOrnament } from '@/types/theme';
 export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
   {
     id: 'brutal-sticker',
-    name: 'Neo-Brutalist Sticker',
+    name: 'Acid Neo-Brutalist Tag',
     placement: 'hero-badge',
     description:
-      'A rotated sticker with a thick black outline and a hard offset shadow. The lime fill and slanted label are the Gumroad/Figma brutalism signature.',
+      'A rotated acid-lime luggage tag pinned by a punched eyelet: heavy black outline, hard offset shadow and a pink accent block. The lime is the preset accent exactly (#C6FF4A), never a tint.',
     svgMarkup:
-      '<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="104" height="26" rx="3" fill="#111111"/><rect x="4" y="4" width="104" height="26" rx="3" fill="#C6FF4A" stroke="#111111" stroke-width="3"/><path d="M16 17 H60 M16 23 H48" stroke="#111111" stroke-width="4"/><path d="M78 10 L92 30 M92 10 L78 30" stroke="#111111" stroke-width="4"/></svg>',
+      '<svg viewBox="0 0 120 48" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="16" width="104" height="28" rx="4" fill="#111111"/><path d="M16 6 H106 A4 4 0 0 1 110 10 V36 A4 4 0 0 1 106 40 H16 L4 23 Z" fill="#C6FF4A" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="23" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><rect x="34" y="13" width="46" height="6" rx="3" fill="#111111"/><rect x="34" y="26" width="30" height="6" rx="3" fill="#111111"/><rect x="86" y="12" width="16" height="16" rx="2" fill="#FF90E8" stroke="#111111" stroke-width="2" transform="rotate(8 94 20)"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="brutal-sticker"] { top: 10px; right: 12px; width: 120px; height: 40px; transform: rotate(-4deg); }\n.dv-ornament[data-ornament="brutal-sticker"] svg { width: 120px; height: 40px; }',
+      '.dv-ornament[data-ornament="brutal-sticker"] { top: 10px; right: 12px; width: 120px; height: 48px; transform: rotate(-4deg); }\n.dv-ornament[data-ornament="brutal-sticker"] svg { width: 120px; height: 48px; }',
   },
   {
     id: 'arch-tile',
@@ -52,7 +52,7 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'A circular foil seal split into iridescent wedges. The angular bands shift from violet to cyan to warm gold, like dichroic glass.',
     svgMarkup:
-      '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="prism-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B28DFF"/><stop offset="0.4" stop-color="#5EE7DF"/><stop offset="0.7" stop-color="#FFB86B"/><stop offset="1" stop-color="#FF6FB5"/></linearGradient></defs><circle cx="36" cy="36" r="32" fill="url(#prism-g)"/><g stroke="#FFFFFF" stroke-width="2" opacity="0.75"><path d="M36 4 V68 M4 36 H68"/></g><circle cx="36" cy="36" r="14" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M24 48 L48 24" stroke="#FFFFFF" stroke-width="2"/></svg>',
+      '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dv-ornament-prism" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B28DFF"/><stop offset="0.38" stop-color="#5EE7DF"/><stop offset="0.72" stop-color="#FFB86B"/><stop offset="1" stop-color="#FF6FB5"/></linearGradient></defs><circle cx="36" cy="36" r="32" fill="url(#dv-ornament-prism)" stroke="#FFFFFF" stroke-width="1.5"/><path d="M36 10 L58 48 H14 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/><path d="M36 10 L46 48 M36 10 L26 48" stroke="#FFFFFF" stroke-width="1.1" opacity="0.65"/><circle cx="36" cy="35" r="4" fill="#FFFFFF" opacity="0.9"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="prism-seal"] { top: 12px; right: 14px; width: 72px; height: 72px; }\n.dv-ornament[data-ornament="prism-seal"] svg { width: 72px; height: 72px; }',
   },
@@ -140,7 +140,7 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Inflated matte silicone pill with specular top highlight and deep cushioned outer shadow.',
     svgMarkup:
-      '<svg viewBox="0 0 96 40" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="88" height="28" rx="14" fill="#A5B4FC"/><rect x="10" y="9" width="76" height="10" rx="5" fill="#E0E7FF" opacity="0.72"/><circle cx="24" cy="20" r="6" fill="#F472B6"/><rect x="38" y="17" width="38" height="6" rx="3" fill="#4338CA"/></svg>',
+      '<svg viewBox="0 0 96 40" xmlns="http://www.w3.org/2000/svg"><defs><filter id="dv-ornament-clay" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#312E81" flood-opacity="0.32"/></filter></defs><g filter="url(#dv-ornament-clay)"><rect x="6" y="6" width="84" height="26" rx="13" fill="#A5B4FC"/></g><rect x="12" y="9" width="72" height="8" rx="4" fill="#EEF2FF" opacity="0.78"/><circle cx="24" cy="19" r="6" fill="#F472B6"/><circle cx="22.5" cy="17.5" r="2" fill="#FCE7F3" opacity="0.85"/><rect x="38" y="16" width="38" height="6" rx="3" fill="#4338CA"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="clay-pill-puff"] { top: 12px; right: 14px; width: 96px; height: 40px; }\n.dv-ornament[data-ornament="clay-pill-puff"] svg { width: 96px; height: 40px; }',
   },
@@ -151,7 +151,7 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Circular extruded matte hardware dial matching the stage surface with recessed indicator dot.',
     svgMarkup:
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#E4E9F0" stroke="#FFFFFF" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="#DCE2EC" stroke="#B8C2D1" stroke-width="1.5"/><circle cx="40" cy="24" r="3.5" fill="#4F46E5"/></svg>',
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><filter id="dv-ornament-neu" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="3" stdDeviation="2.5" flood-color="#94A3B8" flood-opacity="0.55"/><feDropShadow dx="-2" dy="-2" stdDeviation="2" flood-color="#FFFFFF" flood-opacity="0.9"/></filter></defs><g filter="url(#dv-ornament-neu)"><circle cx="32" cy="32" r="26" fill="#E4E9F0"/></g><circle cx="32" cy="32" r="17" fill="#DCE2EC" stroke="#CBD5E1" stroke-width="1.2"/><circle cx="40" cy="24" r="3.5" fill="#4F46E5"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="neumorphic-dial"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="neumorphic-dial"] svg { width: 64px; height: 64px; }',
   },
@@ -182,18 +182,18 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     description:
       'Win95 window bar tinted in sunset magenta-to-cyan gradient with crisp pixel window gadgets.',
     svgMarkup:
-      '<svg viewBox="0 0 52 16" xmlns="http://www.w3.org/2000/svg"><g fill="#E2D9EC" stroke="#2D1B4E" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M5 11 H11 M22 4 H29 V11 H22 Z M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#2D1B4E" stroke-width="1.4"/></svg>',
+      '<svg viewBox="0 0 52 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><g fill="#E2D9EC" stroke="#2D1B4E" stroke-width="1"><rect x="1" y="1" width="15" height="14"/><rect x="18" y="1" width="15" height="14"/><rect x="36" y="1" width="15" height="14"/></g><path d="M5 11 H11 M22 4 H29 V11 H22 Z M22 5.5 H29 M40 4 L47 11 M47 4 L40 11" fill="none" stroke="#2D1B4E" stroke-width="1.4"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="vaporwave-bust-win"] { height: 26px; padding: 0 8px 0 12px; background: linear-gradient(90deg, #FF71CE 0%, #B967FF 52%, #01CDFE 100%); border-bottom: 2px solid #2D1B4E; color: #FFFFFF; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }\n.dv-ornament[data-ornament="vaporwave-bust-win"]::before { content: "A E S T H E T I C . E X E"; white-space: nowrap; }\n.dv-ornament[data-ornament="vaporwave-bust-win"] svg { width: 52px; height: 16px; flex-shrink: 0; }',
   },
   {
     id: 'solarpunk-leaf-panel',
-    name: 'Solarpunk Leaf Cell',
+    name: 'Solar Leaf Array',
     placement: 'hero-badge',
     description:
-      'Organic Art Nouveau solar-cell leaf vein medallion combining terracotta brass and botanical green.',
+      'A sun-and-seedling medallion: terracotta rays behind a brass sun, with two deep-green leaves rising from a gold stem. A solar array grown rather than built.',
     svgMarkup:
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#ECFDF5" stroke="#166534" stroke-width="2"/><path d="M18 44 Q18 18 46 18 Q46 46 18 44 Z" fill="#15803D"/><path d="M18 44 L44 20 M28 34 L28 24 M34 28 L42 28" stroke="#FDE047" stroke-width="2" fill="none"/></svg>',
+      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#FFFDF7" stroke="#1E4D3B" stroke-width="2"/><g stroke="#C85A32" stroke-width="2" stroke-linecap="round"><path d="M32 4 V10"/><path d="M32 54 V60"/><path d="M4 32 H10"/><path d="M54 32 H60"/><path d="M12 12 L16.5 16.5"/><path d="M47.5 47.5 L52 52"/><path d="M52 12 L47.5 16.5"/><path d="M16.5 47.5 L12 52"/></g><circle cx="32" cy="24" r="10" fill="#E6A82E" stroke="#1E4D3B" stroke-width="1.5"/><path d="M32 54 V36" stroke="#1E4D3B" stroke-width="2" stroke-linecap="round"/><path d="M32 45 Q20 44 18 33 Q29 33 32 41 Z" fill="#1E4D3B"/><path d="M32 41 Q44 40 46 29 Q35 29 32 37 Z" fill="#1E4D3B"/><path d="M32 44 Q24 42 21 37 M32 40 Q40 38 43 33" stroke="#E6A82E" stroke-width="1.2" fill="none"/></svg>',
     cssRules:
       '.dv-ornament[data-ornament="solarpunk-leaf-panel"] { top: 12px; right: 14px; width: 64px; height: 64px; }\n.dv-ornament[data-ornament="solarpunk-leaf-panel"] svg { width: 64px; height: 64px; }',
   },
@@ -209,14 +209,14 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
   },
   {
     id: 'geocities-counter',
-    name: '1998 LCD Hit Counter',
+    name: 'GeoCities Pixel Marquee',
     placement: 'hero-badge',
     description:
-      'Retro beveled web counter displaying glowing green visitor digits inside a slate frame.',
+      'A 1998 under-construction marquee: beveled silver frame, midnight starfield, a tiny blue globe and a magenta pixel burst. Pure home-page optimism, no text required.',
     svgMarkup:
-      '<svg viewBox="0 0 112 28" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="110" height="26" fill="#090D0B" stroke="#9CA3AF" stroke-width="2"/><g fill="#22C55E"><rect x="8" y="6" width="10" height="16"/><rect x="23" y="6" width="10" height="16"/><rect x="38" y="6" width="10" height="16"/><rect x="53" y="6" width="10" height="16"/><rect x="68" y="6" width="10" height="16"/></g><circle cx="94" cy="14" r="5" fill="#FACC15"/></svg>',
+      '<svg viewBox="0 0 112 30" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="110" height="28" fill="#C0C0C0" stroke="#808080"/><path d="M2 2 H110 M2 2 V28" stroke="#FFFFFF" opacity="0.9"/><path d="M110 2 V28 M2 28 H110" stroke="#404040" opacity="0.7"/><rect x="7" y="6" width="98" height="18" fill="#000033"/><g fill="#FFFF00"><rect x="12" y="9" width="2" height="2"/><rect x="40" y="7" width="2" height="2"/><rect x="68" y="10" width="2" height="2"/><rect x="96" y="8" width="2" height="2"/><rect x="26" y="20" width="2" height="2"/><rect x="82" y="20" width="2" height="2"/></g><circle cx="26" cy="15" r="7" fill="#0000EE"/><ellipse cx="26" cy="15" rx="3" ry="7" fill="none" stroke="#00FF00" stroke-width="1"/><path d="M19 15 H33" stroke="#00FF00" stroke-width="1"/><path d="M41 15 H86" stroke="#FF00FF" stroke-width="2" stroke-dasharray="3 3"/><path d="M96 8 L99 14 L105 15 L99 16 L96 22 L93 16 L87 15 L93 14 Z" fill="#FF00FF"/><rect x="97" y="12" width="6" height="6" fill="#FFFF00"/></svg>',
     cssRules:
-      '.dv-ornament[data-ornament="geocities-counter"] { top: 12px; right: 14px; width: 112px; height: 28px; }\n.dv-ornament[data-ornament="geocities-counter"] svg { width: 112px; height: 28px; }',
+      '.dv-ornament[data-ornament="geocities-counter"] { top: 12px; right: 14px; width: 112px; height: 30px; }\n.dv-ornament[data-ornament="geocities-counter"] svg { width: 112px; height: 30px; }',
   },
   {
     id: 'y2k-chrome-pill',
@@ -235,8 +235,30 @@ export const MATERIAL_ORNAMENTS: readonly PresetOrnament[] = [
     placement: 'stage-margin',
     description: 'Hairline page folio corner bracket inspired by E Ink Carta book-reader margins.',
     svgMarkup:
-      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 H38 V6" fill="none" stroke="#3B3A36" stroke-width="1.5"/><rect x="14" y="24" width="16" height="6" fill="#3B3A36"/></svg>',
+      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 H38 V6" fill="none" stroke="#292824" stroke-width="1.5"/><path d="M31 6 H38 V13" fill="none" stroke="#292824" stroke-width="1"/><text x="22" y="31" font-family="ui-serif, Georgia, serif" font-size="10" font-weight="600" fill="#292824" text-anchor="middle">p. 42</text></svg>',
     cssRules:
       '.dv-ornament[data-ornament="eink-folio-mark"] { right: 16px; bottom: 16px; width: 44px; height: 44px; opacity: 0.7; }\n.dv-ornament[data-ornament="eink-folio-mark"] svg { width: 44px; height: 44px; }',
+  },
+  {
+    id: 'glass-caustic',
+    name: 'Glass Caustic Refraction',
+    placement: 'card-corners',
+    description:
+      'Soft caustic arcs and a prismatic bloom where light refracts through a frosted glass edge.',
+    svgMarkup:
+      '<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round"><path d="M8 82 Q44 20 122 12" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/><path d="M18 86 Q58 36 134 30" stroke="#BAE6FD" stroke-width="1.4" opacity="0.55"/><path d="M32 88 Q74 54 138 48" stroke="#F472B6" stroke-width="1" opacity="0.35"/><path d="M52 88 Q90 68 136 66" stroke="#FFFFFF" stroke-width="0.8" opacity="0.3"/></g><circle cx="112" cy="18" r="5" fill="#FFFFFF" opacity="0.35"/><circle cx="124" cy="26" r="2.5" fill="#FFFFFF" opacity="0.5"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="glass-caustic"] { bottom: 0; right: 0; width: 140px; height: 90px; }\n.dv-ornament[data-ornament="glass-caustic"] svg { width: 140px; height: 90px; }',
+  },
+  {
+    id: 'washi-fiber',
+    name: 'Washi Fiber Deckle',
+    placement: 'hero-edges',
+    description:
+      'A deckle edge of layered translucent warm-beige kozo paper fibers and smooth organic contours, with gold and earth thread strokes and no black voids.',
+    svgMarkup:
+      '<svg viewBox="0 0 240 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="washi-deckle-g" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.08" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#washi-deckle-g)"><path d="M0 0 H240 V21 C210 27 180 20 150 24 C120 28 90 20 60 25 C30 30 0 22 0 24 Z" fill="#EAE2D3" opacity="0.85"/><path d="M0 4 H240 V24 C205 30 175 23 145 27 C115 31 85 23 55 27 C25 31 0 25 0 26 Z" fill="#D8CCB8" opacity="0.45"/></g><g stroke="#B49A6A" stroke-width="0.7" opacity="0.5" fill="none"><path d="M0 9 Q30 5 60 11 T120 9 T180 12 T240 8"/><path d="M0 15 Q40 19 80 13 T160 17 T240 13"/><path d="M0 22 Q24 18 54 24 T110 21 T240 25"/><path d="M22 2 Q18 14 28 28"/><path d="M96 3 Q106 15 100 28"/><path d="M168 4 Q158 15 172 28"/></g><path d="M0 0 H240" stroke="#C9B98F" stroke-width="1"/></svg>',
+    cssRules:
+      '.dv-ornament[data-ornament="washi-fiber"] { top: 0; left: 0; right: 0; width: 100%; height: 30px; opacity: 0.6; }\n.dv-ornament[data-ornament="washi-fiber"] svg { width: 100%; height: 30px; }',
   },
 ];
