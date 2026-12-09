@@ -18,6 +18,13 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
   },
   { family: 'Archivo Black', id: 'Archivo_Black', slug: 'archivo-black', weights: ['400'] },
   {
+    family: 'Archivo Narrow',
+    id: 'Archivo_Narrow',
+    slug: 'archivo-narrow',
+    weights: ['400', '500', '600', '700'],
+  },
+  { family: 'Aref Ruqaa', id: 'Aref_Ruqaa', slug: 'aref-ruqaa', weights: ['400', '700'] },
+  {
     family: 'Atkinson Hyperlegible',
     id: 'Atkinson_Hyperlegible',
     slug: 'atkinson-hyperlegible',
@@ -42,6 +49,12 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
     family: 'Cascadia Mono',
     id: 'Cascadia_Mono',
     slug: 'cascadia-mono',
+    weights: ['400', '500', '600', '700'],
+  },
+  {
+    family: 'Chakra Petch',
+    id: 'Chakra_Petch',
+    slug: 'chakra-petch',
     weights: ['400', '500', '600', '700'],
   },
   {
@@ -78,6 +91,19 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
     weights: ['400', '500', '600', '700', '800'],
   },
   {
+    family: 'Fraunces',
+    id: 'Fraunces',
+    slug: 'fraunces',
+    weights: ['400', '500', '600', '700'],
+  },
+  { family: 'Geist', id: 'Geist', slug: 'geist', weights: ['400', '500', '600', '700'] },
+  {
+    family: 'Geist Mono',
+    id: 'Geist_Mono',
+    slug: 'geist-mono',
+    weights: ['400', '500', '600', '700'],
+  },
+  {
     family: 'IBM Plex Mono',
     id: 'IBM_Plex_Mono',
     slug: 'ibm-plex-mono',
@@ -96,6 +122,12 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
     weights: ['400', '500', '600', '700'],
   },
   { family: 'IM Fell English', id: 'IM_Fell_English', slug: 'im-fell-english', weights: ['400'] },
+  {
+    family: 'Instrument Sans',
+    id: 'Instrument_Sans',
+    slug: 'instrument-sans',
+    weights: ['400', '500', '600', '700'],
+  },
   {
     family: 'Inter',
     id: 'Inter',
@@ -122,6 +154,18 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
     weights: ['400', '500', '600', '700', '800', '900'],
   },
   { family: 'Modak', id: 'Modak', slug: 'modak', weights: ['400'] },
+  {
+    family: 'Newsreader',
+    id: 'Newsreader',
+    slug: 'newsreader',
+    weights: ['400', '500', '600', '700'],
+  },
+  {
+    family: 'Noto Kufi Arabic',
+    id: 'Noto_Kufi_Arabic',
+    slug: 'noto-kufi-arabic',
+    weights: ['400', '500', '600', '700'],
+  },
   {
     family: 'Noto Naskh Arabic',
     id: 'Noto_Naskh_Arabic',
@@ -159,6 +203,12 @@ export const GOOGLE_FONT_DEFS: readonly GoogleFontDef[] = [
     weights: ['400', '500', '600', '700', '800', '900'],
   },
   { family: 'Oswald', id: 'Oswald', slug: 'oswald', weights: ['400', '500', '600', '700'] },
+  {
+    family: 'Oxanium',
+    id: 'Oxanium',
+    slug: 'oxanium',
+    weights: ['400', '500', '600', '700'],
+  },
   {
     family: 'Permanent Marker',
     id: 'Permanent_Marker',
