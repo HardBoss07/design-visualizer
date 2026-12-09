@@ -19,7 +19,7 @@ import type { SavedCustomTheme } from '@/store/saved-themes';
 import { INITIAL_WORKBENCH_STATE, workbenchReducer } from '@/store/workbench-reducer';
 import type { PreviewPageId, WorkbenchContextValue } from '@/store/workbench-types';
 import { getPresetById, PRESETS } from '@/styles/registry';
-import type { ColorAdjust, InspectableElementTarget, Polarity, PreviewState } from '@/types/theme';
+import type { ColorAdjust, InspectedElementTarget, Polarity, PreviewState } from '@/types/theme';
 
 function countLeaves(value: unknown): number {
   if (typeof value !== 'object' || value === null) return 1;
@@ -181,7 +181,7 @@ export function useThemeState(): WorkbenchContextValue {
     [],
   );
   const inspectElement = useCallback(
-    (target: InspectableElementTarget | null) => dispatch({ type: 'inspectElement', target }),
+    (target: InspectedElementTarget | null) => dispatch({ type: 'inspectElement', target }),
     [],
   );
   const toggleInspectMode = useCallback(() => dispatch({ type: 'toggleInspectMode' }), []);
@@ -195,6 +195,11 @@ export function useThemeState(): WorkbenchContextValue {
   );
   const toggleHighlightTargets = useCallback(
     () => dispatch({ type: 'toggleHighlightTargets' }),
+    [],
+  );
+  const toggleComparison = useCallback(() => dispatch({ type: 'toggleComparison' }), []);
+  const setComparisonPreset = useCallback(
+    (id: string) => dispatch({ type: 'setComparisonPreset', id }),
     [],
   );
   const setPresetId = useCallback((id: string) => dispatch({ type: 'selectPreset', id }), []);
@@ -233,6 +238,29 @@ export function useThemeState(): WorkbenchContextValue {
     (saved: SavedCustomTheme) => dispatch({ type: 'loadSavedTheme', saved }),
     [],
   );
+  const undo = useCallback(() => dispatch({ type: 'undo' }), []);
+  const redo = useCallback(() => dispatch({ type: 'redo' }), []);
+
+  useEffect(() => {
+    const handleHistoryKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        dispatch({ type: 'undo' });
+      } else if ((key === 'z' && event.shiftKey) || (key === 'y' && !event.shiftKey)) {
+        event.preventDefault();
+        dispatch({ type: 'redo' });
+      }
+    };
+    window.addEventListener('keydown', handleHistoryKeyDown);
+    return () => window.removeEventListener('keydown', handleHistoryKeyDown);
+  }, []);
 
   const hasOverride = useCallback(
     (path: readonly string[]) => hasLeafPath(state.overrides, path),
@@ -293,8 +321,14 @@ export function useThemeState(): WorkbenchContextValue {
       inspectElement,
       setForcedPreviewState,
       toggleHighlightTargets,
+      toggleComparison,
+      setComparisonPreset,
       hasOverride,
       getShareableUrl,
+      undo,
+      redo,
+      canUndo: state.themeHistory.past.length > 0,
+      canRedo: state.themeHistory.future.length > 0,
     }),
     [
       state,
@@ -324,8 +358,12 @@ export function useThemeState(): WorkbenchContextValue {
       inspectElement,
       setForcedPreviewState,
       toggleHighlightTargets,
+      toggleComparison,
+      setComparisonPreset,
       hasOverride,
       getShareableUrl,
+      undo,
+      redo,
     ],
   );
 }

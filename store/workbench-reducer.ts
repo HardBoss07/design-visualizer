@@ -12,9 +12,26 @@ import {
 } from '@/styles/registry';
 import type { ThemePreset } from '@/types/theme';
 import { NEUTRAL_COLOR_ADJUST } from '@/types/theme';
-import type { WorkbenchAction, WorkbenchState } from './workbench-types';
+import type { WorkbenchAction, WorkbenchState, WorkbenchThemeSnapshot } from './workbench-types';
 
 const INITIAL_PRESET = PRESETS[0];
+
+/** Maximum number of snapshots retained on each undo/redo stack. */
+export const HISTORY_LIMIT = 50;
+
+/** Actions that mutate theme state and therefore create undo history. */
+const HISTORY_ACTIONS: ReadonlySet<WorkbenchAction['type']> = new Set([
+  'setOverride',
+  'resetLeaf',
+  'resetAll',
+  'setPolarity',
+  'togglePolarity',
+  'setColorAdjust',
+  'resetColorAdjust',
+  'toggleOrnaments',
+  'loadSavedTheme',
+  'generateRandom',
+]);
 
 /** Default initial state for the in-memory workbench store. */
 export const INITIAL_WORKBENCH_STATE: WorkbenchState = {
@@ -35,7 +52,65 @@ export const INITIAL_WORKBENCH_STATE: WorkbenchState = {
   inspectedElement: null,
   forcedPreviewState: 'default',
   highlightTargets: false,
+  comparisonEnabled: false,
+  comparisonPresetId: PRESETS[1]?.id ?? INITIAL_PRESET.id,
+  themeHistory: { past: [], future: [] },
 };
+
+function snapshotTheme(state: WorkbenchState): WorkbenchThemeSnapshot {
+  return {
+    activePresetId: state.activePresetId,
+    randomSeed: state.randomSeed,
+    customPreset: state.customPreset,
+    overrides: state.overrides,
+    polarity: state.polarity,
+    colorAdjust: state.colorAdjust,
+    ornamentsEnabled: state.ornamentsEnabled,
+  };
+}
+
+function restoreTheme(state: WorkbenchState, snapshot: WorkbenchThemeSnapshot): WorkbenchState {
+  return { ...state, ...snapshot, inspectedElement: null };
+}
+
+function applyUndo(state: WorkbenchState): WorkbenchState {
+  const previous = state.themeHistory.past.at(-1);
+  if (!previous) return state;
+  return {
+    ...restoreTheme(state, previous),
+    themeHistory: {
+      past: state.themeHistory.past.slice(0, -1),
+      future: [snapshotTheme(state), ...state.themeHistory.future].slice(0, HISTORY_LIMIT),
+    },
+  };
+}
+
+function applyRedo(state: WorkbenchState): WorkbenchState {
+  const next = state.themeHistory.future[0];
+  if (!next) return state;
+  return {
+    ...restoreTheme(state, next),
+    themeHistory: {
+      past: [...state.themeHistory.past, snapshotTheme(state)].slice(-HISTORY_LIMIT),
+      future: state.themeHistory.future.slice(1),
+    },
+  };
+}
+
+function recordHistory(
+  previous: WorkbenchState,
+  next: WorkbenchState,
+  action: WorkbenchAction,
+): WorkbenchState {
+  if (next === previous || !HISTORY_ACTIONS.has(action.type)) return next;
+  return {
+    ...next,
+    themeHistory: {
+      past: [...previous.themeHistory.past, snapshotTheme(previous)].slice(-HISTORY_LIMIT),
+      future: [],
+    },
+  };
+}
 
 function applyCatalogPreset(state: WorkbenchState, preset: ThemePreset): WorkbenchState {
   return {
@@ -213,6 +288,22 @@ function handleStageControls(state: WorkbenchState, action: WorkbenchAction): Wo
       return { ...state, forcedPreviewState: action.previewState };
     case 'toggleHighlightTargets':
       return { ...state, highlightTargets: !state.highlightTargets };
+    case 'toggleComparison': {
+      const enabled = !state.comparisonEnabled;
+      const comparisonPresetId =
+        enabled && state.comparisonPresetId === state.activePresetId
+          ? neighbouringPreset(state.activePresetId, 1).id
+          : state.comparisonPresetId;
+      return {
+        ...state,
+        comparisonEnabled: enabled,
+        comparisonPresetId,
+        inspectedElement: enabled ? null : state.inspectedElement,
+        inspectMode: enabled ? false : state.inspectMode,
+      };
+    }
+    case 'setComparisonPreset':
+      return { ...state, comparisonPresetId: action.id };
     default:
       return state;
   }
@@ -226,9 +317,13 @@ function handleStageControls(state: WorkbenchState, action: WorkbenchAction): Wo
  * @returns Next immutable workbench state.
  */
 export function workbenchReducer(state: WorkbenchState, action: WorkbenchAction): WorkbenchState {
-  return (
+  if (action.type === 'undo') return applyUndo(state);
+  if (action.type === 'redo') return applyRedo(state);
+
+  const nextState =
     handlePresetSelection(state, action) ??
     handleTokenEdits(state, action) ??
-    handleStageControls(state, action)
-  );
+    handleStageControls(state, action);
+
+  return recordHistory(state, nextState, action);
 }

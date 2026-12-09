@@ -78,6 +78,14 @@ export interface WorkbenchShellController {
   resetWorkbench: () => void;
   /** Synthesizes a new hybrid random aesthetic. */
   generateRandomAesthetic: () => void;
+  /** Restores the previous theme mutation. */
+  undo: () => void;
+  /** Reapplies the last undone theme mutation. */
+  redo: () => void;
+  /** Whether an undo snapshot is available. */
+  canUndo: boolean;
+  /** Whether a redo snapshot is available. */
+  canRedo: boolean;
 }
 
 /**
@@ -94,6 +102,10 @@ export function useWorkbenchShell(): WorkbenchShellController {
     toggleHighlightTargets,
     overrideCount,
     generateRandomAesthetic,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
   } = useWorkbench();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT_WIDTH);
@@ -195,5 +207,9 @@ export function useWorkbenchShell(): WorkbenchShellController {
     toggleTexture,
     resetWorkbench,
     generateRandomAesthetic,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
   };
 }

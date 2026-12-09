@@ -32,6 +32,86 @@ describe('useThemeState', () => {
     fallback.unmount();
   });
 
+  it('undoes and redoes token, polarity, ornament, and reset edits with a bounded stack', () => {
+    const { result } = renderHook(() => useThemeState());
+    const accentPath = ['colors', 'accentPrimary'] as const;
+
+    act(() => {
+      result.current.setOverride(accentPath, '#ff0000');
+    });
+    expect(result.current.hasOverride(accentPath)).toBe(true);
+    expect(result.current.canUndo).toBe(true);
+    expect(result.current.canRedo).toBe(false);
+
+    act(() => {
+      result.current.togglePolarity();
+      result.current.toggleOrnaments();
+    });
+    expect(result.current.state.polarity).toBe('dark');
+    expect(result.current.state.ornamentsEnabled).toBe(false);
+
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.state.ornamentsEnabled).toBe(true);
+    expect(result.current.state.polarity).toBe('dark');
+    expect(result.current.hasOverride(accentPath)).toBe(true);
+
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.state.polarity).toBe('light');
+
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.hasOverride(accentPath)).toBe(false);
+    expect(result.current.canUndo).toBe(false);
+
+    act(() => {
+      result.current.redo();
+    });
+    expect(result.current.hasOverride(accentPath)).toBe(true);
+
+    act(() => {
+      result.current.resetAll();
+    });
+    expect(result.current.hasOverride(accentPath)).toBe(false);
+
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.hasOverride(accentPath)).toBe(true);
+
+    act(() => {
+      for (let index = 0; index < 60; index += 1) {
+        result.current.setOverride(accentPath, `#ff000${index % 10}`);
+      }
+    });
+    expect(result.current.state.themeHistory.past.length).toBe(50);
+  });
+
+  it('toggles side-by-side comparison and keeps the baseline preset distinct', () => {
+    const { result } = renderHook(() => useThemeState());
+
+    act(() => {
+      result.current.toggleComparison();
+    });
+    expect(result.current.state.comparisonEnabled).toBe(true);
+    expect(result.current.state.comparisonPresetId).not.toBe(defaultPreset.id);
+    expect(result.current.state.inspectMode).toBe(false);
+
+    act(() => {
+      result.current.setComparisonPreset('bauhaus');
+    });
+    expect(result.current.state.comparisonPresetId).toBe('bauhaus');
+
+    act(() => {
+      result.current.toggleComparison();
+    });
+    expect(result.current.state.comparisonEnabled).toBe(false);
+  });
+
   it('continues switching presets and generating random themes when history.replaceState throws SecurityError', () => {
     const replaceSpy = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {
       throw new DOMException('SecurityError: sandboxed frame', 'SecurityError');

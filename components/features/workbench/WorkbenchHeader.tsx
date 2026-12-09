@@ -30,6 +30,14 @@ export interface WorkbenchHeaderProps {
   onToggleMobileDrawer: () => void;
   /** Toggles preview-only fullscreen mode. */
   onToggleFullscreen: () => void;
+  /** Restores the previous theme mutation. */
+  onUndo: () => void;
+  /** Reapplies the last undone theme mutation. */
+  onRedo: () => void;
+  /** Whether an undo snapshot is available. */
+  canUndo: boolean;
+  /** Whether a redo snapshot is available. */
+  canRedo: boolean;
 }
 
 /**
@@ -49,6 +57,10 @@ export function WorkbenchHeader({
   onResetAll,
   onToggleMobileDrawer,
   onToggleFullscreen,
+  onUndo,
+  onRedo,
+  canUndo,
+  canRedo,
 }: WorkbenchHeaderProps) {
   return (
     <header className="z-40 flex h-14 shrink-0 items-center gap-3 border-b border-white/10 bg-[#0a0e14] px-3 sm:px-4">
@@ -81,17 +93,31 @@ export function WorkbenchHeader({
       </div>
 
       <div className="flex items-center gap-1.5">
+        <TinyButton disabled={!canUndo} onClick={onUndo} title="Undo last theme edit (Ctrl+Z)">
+          Undo
+        </TinyButton>
+        <TinyButton
+          disabled={!canRedo}
+          onClick={onRedo}
+          title="Redo last theme edit (Ctrl+Y or Ctrl+Shift+Z)"
+        >
+          Redo
+        </TinyButton>
         <TinyButton
           active={highlightTargets}
+          pressed={highlightTargets}
           onClick={onToggleHighlightTargets}
           title="Highlight every inspectable stage target"
+          ariaLabel="Toggle inspectable target highlights"
         >
           Targets
         </TinyButton>
         <TinyButton
           active={textureVisible}
+          pressed={textureVisible}
           onClick={onToggleTexture}
           title="Toggle preview texture layer"
+          ariaLabel="Toggle preview texture layer"
         >
           Grain
         </TinyButton>

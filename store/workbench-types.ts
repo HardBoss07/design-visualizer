@@ -3,7 +3,7 @@ import type { SavedCustomTheme } from '@/store/saved-themes';
 import type {
   ColorAdjust,
   DeepPartial,
-  InspectableElementTarget,
+  InspectedElementTarget,
   Polarity,
   PreviewState,
   ThemePreset,
@@ -12,6 +12,23 @@ import type {
 
 /** Switchable preview stage page archetypes. */
 export type PreviewPageId = 'specimen' | 'dashboard' | 'editorial' | 'landing';
+
+/** Snapshot of the theme-editing fields captured for undo and redo. */
+export interface WorkbenchThemeSnapshot {
+  activePresetId: string;
+  randomSeed: string | null;
+  customPreset: ThemePreset | null;
+  overrides: DeepPartial<ThemeTokens>;
+  polarity: Polarity;
+  colorAdjust: ColorAdjust;
+  ornamentsEnabled: boolean;
+}
+
+/** Bounded undo and redo stacks for theme mutations. */
+export interface WorkbenchHistory {
+  past: WorkbenchThemeSnapshot[];
+  future: WorkbenchThemeSnapshot[];
+}
 
 /** In-memory workbench state driving the active aesthetic, inspector, and preview stage. */
 export interface WorkbenchState {
@@ -33,9 +50,14 @@ export interface WorkbenchState {
   inspectMode: boolean;
   /** Whether the Shift key is currently held, enabling transient inspection. */
   isShiftHeld: boolean;
-  inspectedElement: InspectableElementTarget | null;
+  inspectedElement: InspectedElementTarget | null;
   forcedPreviewState: PreviewState;
   highlightTargets: boolean;
+  /** Whether the stage renders a second baseline preset side by side. */
+  comparisonEnabled: boolean;
+  /** Catalog preset rendered in the comparison pane. */
+  comparisonPresetId: string;
+  themeHistory: WorkbenchHistory;
 }
 
 /** Discriminated union of all state transitions supported by the workbench reducer. */
@@ -61,9 +83,13 @@ export type WorkbenchAction =
   | { type: 'toggleInspectMode' }
   | { type: 'setInspectMode'; value: boolean }
   | { type: 'setShiftHeld'; held: boolean }
-  | { type: 'inspectElement'; target: InspectableElementTarget | null }
+  | { type: 'inspectElement'; target: InspectedElementTarget | null }
   | { type: 'setForcedState'; previewState: PreviewState }
-  | { type: 'toggleHighlightTargets' };
+  | { type: 'toggleHighlightTargets' }
+  | { type: 'toggleComparison' }
+  | { type: 'setComparisonPreset'; id: string }
+  | { type: 'undo' }
+  | { type: 'redo' };
 
 /** Public context and hook contract consumed by workbench controls and preview components. */
 export interface WorkbenchContextValue {
@@ -97,9 +123,15 @@ export interface WorkbenchContextValue {
   toggleOrnaments: () => void;
   toggleInspectMode: () => void;
   setInspectMode: (value: boolean) => void;
-  inspectElement: (target: InspectableElementTarget | null) => void;
+  inspectElement: (target: InspectedElementTarget | null) => void;
   setForcedPreviewState: (previewState: PreviewState) => void;
   toggleHighlightTargets: () => void;
+  toggleComparison: () => void;
+  setComparisonPreset: (id: string) => void;
   hasOverride: (path: readonly string[]) => boolean;
   getShareableUrl: (baseUrl?: string) => string;
+  undo: () => void;
+  redo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
 }
