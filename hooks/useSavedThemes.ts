@@ -11,10 +11,10 @@ import {
   parseSavedThemesBackup,
   renameSavedCustomTheme,
   type SavedCustomTheme,
+  type StorageWriteResult,
   saveSavedCustomThemes,
   saveStarredPresetIds,
   serializeSavedThemesBackup,
-  type StorageWriteResult,
   toggleStarredPresetId,
 } from '@/store/saved-themes';
 import {

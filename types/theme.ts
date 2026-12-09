@@ -12,16 +12,16 @@ export { CATEGORIES, CATEGORY_FULL_NAMES } from './categories';
 export type { OrnamentId, OrnamentPlacement, PresetOrnament } from './ornament';
 export { NO_ORNAMENT } from './ornament';
 export type {
+  ArbitraryInspectTarget,
   BorderStyle,
   BorderWidthKey,
   ColorAdjust,
   ComponentStates,
   CornerShape,
   CornerShapeOption,
-  ArbitraryInspectTarget,
   FocusRingStyle,
-  InspectedElementTarget,
   InspectableElementTarget,
+  InspectedElementTarget,
   PressedStateStyle,
   PreviewState,
   StateStyle,

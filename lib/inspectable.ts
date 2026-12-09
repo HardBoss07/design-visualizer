@@ -1,8 +1,8 @@
 import type {
   ArbitraryInspectTarget,
   ComponentKey,
-  InspectedElementTarget,
   InspectableElementTarget,
+  InspectedElementTarget,
   PreviewState,
 } from '@/types/theme';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  inspectableDefinition,
   INSPECTABLE_ELEMENTS,
+  inspectableDefinition,
   registerArbitraryInspect,
 } from '@/lib/inspectable';
 

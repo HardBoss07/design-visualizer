@@ -2,9 +2,9 @@
 
 import { useInspectable } from '@/hooks/useInspectable';
 import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
-import { PresetOrnamentLayer } from '../PresetOrnamentLayer';
 import { EditorialCard } from '../EditorialCard';
 import { NavigationCard } from '../NavigationCard';
+import { PresetOrnamentLayer } from '../PresetOrnamentLayer';
 import { SiteFooterPreview } from '../SiteFooterPreview';
 import { SiteNavbarPreview } from '../SiteNavbarPreview';
 import { SpecimenStrip } from '../SpecimenStrip';

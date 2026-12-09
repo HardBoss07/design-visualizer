@@ -14,7 +14,10 @@ describe('renderSvgMarkup', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const element = renderSvgMarkup(markup);
     expect(element).not.toBeNull();
-    const html = renderToStaticMarkup(element!);
+    if (!element) {
+      throw new Error('Expected SVG markup to render a React element');
+    }
+    const html = renderToStaticMarkup(element);
 
     expect(error).not.toHaveBeenCalled();
     expect(html).toContain('class="mark"');

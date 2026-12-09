@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getPresetById } from '@/styles/registry';
-import { compileStylesheet } from '../to-stylesheet';
 import { compileHtmlDocument } from '../to-html';
+import { compileStylesheet } from '../to-stylesheet';
 
 const DEFAULT_SAMPLE = '/samples/geometric-architecture.svg';
 

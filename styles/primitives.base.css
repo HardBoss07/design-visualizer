@@ -4,11 +4,6 @@
    lib/compilers/to-css-vars.ts. No preset-specific selectors live here.
    ========================================================================== */
 
-/* Fullscreen hides the StageStatusBar, so window bars stick flush to the top. */
-[data-fullscreen='true'] .ds-stage {
-  --dv-sticky-top: 0px;
-}
-
 .ds-stage {
   --dv-sticky-top: 2.25rem;
   position: relative;
@@ -19,6 +14,11 @@
   font-family: var(--ds-font-body);
   overflow-wrap: break-word;
   isolation: isolate;
+}
+
+/* Fullscreen hides the StageStatusBar, so window bars stick flush to the top. */
+[data-fullscreen='true'] .ds-stage {
+  --dv-sticky-top: 0px;
 }
 
 .ds-stage *,

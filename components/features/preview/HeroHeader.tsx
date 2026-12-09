@@ -1,7 +1,7 @@
 'use client';
 
-import { useInspectable } from '@/hooks/useInspectable';
 import { PresetOrnamentLayer } from '@/components/features/preview/PresetOrnamentLayer';
+import { useInspectable } from '@/hooks/useInspectable';
 import { CATEGORY_FULL_NAMES, type ThemePreset } from '@/types/theme';
 
 /**
