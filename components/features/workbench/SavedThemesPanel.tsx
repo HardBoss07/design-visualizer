@@ -3,6 +3,8 @@
 import { type ChangeEvent, useRef, useState } from 'react';
 import { triggerBlobDownload } from '@/lib/export-options';
 import type { SavedCustomTheme } from '@/store/saved-themes';
+import type { TokenGroupKey } from '@/store/token-groups';
+import { TokenGroupTransfer } from './TokenGroupTransfer';
 
 export interface SavedThemesPanelProps {
   themes: readonly SavedCustomTheme[];
@@ -11,6 +13,14 @@ export interface SavedThemesPanelProps {
   onDelete: (id: string) => void;
   onExportJson: () => string;
   onImportJson: (rawJson: string) => { ok: boolean; message: string };
+  /** Serializes one token group from the active theme. */
+  onExportTokenGroup?: (group: TokenGroupKey) => string;
+  /** Applies an imported token group onto the active theme. */
+  onImportTokenGroup?: (rawJson: string) => { ok: boolean; message: string };
+  /** Recoverable `localStorage` failure message. */
+  storageError?: string | null;
+  /** Dismisses the storage failure banner. */
+  onDismissStorageError?: () => void;
 }
 
 /**
@@ -24,6 +34,10 @@ export function SavedThemesPanel({
   onDelete,
   onExportJson,
   onImportJson,
+  onExportTokenGroup,
+  onImportTokenGroup,
+  storageError,
+  onDismissStorageError,
 }: SavedThemesPanelProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftName, setDraftName] = useState('');
@@ -67,6 +81,25 @@ export function SavedThemesPanel({
 
   return (
     <div className="space-y-2">
+      {storageError ? (
+        <div
+          role="alert"
+          className="flex items-start justify-between gap-2 rounded border border-rose-400/40 bg-rose-950/40 px-2 py-1.5 text-[10px] leading-snug text-rose-100"
+        >
+          <span>{storageError}</span>
+          {onDismissStorageError ? (
+            <button
+              type="button"
+              onClick={onDismissStorageError}
+              aria-label="Dismiss storage warning"
+              className="shrink-0 rounded px-1 font-mono text-[9px] font-bold text-rose-100 hover:bg-rose-400/20"
+            >
+              Dismiss
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[10px] text-slate-400">
           {themes.length} saved snapshot{themes.length === 1 ? '' : 's'}
@@ -96,6 +129,10 @@ export function SavedThemesPanel({
           />
         </div>
       </div>
+
+      {onExportTokenGroup && onImportTokenGroup ? (
+        <TokenGroupTransfer onExport={onExportTokenGroup} onImport={onImportTokenGroup} />
+      ) : null}
 
       {feedback ? (
         <p className="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-1 font-mono text-[10px] text-sky-200">

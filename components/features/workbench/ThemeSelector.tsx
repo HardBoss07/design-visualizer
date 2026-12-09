@@ -60,13 +60,13 @@ export function ThemeSelector() {
       hint={`${results.length} of ${CATEGORY_SUMMARIES[0].count} styles · ${presetIndexLabel}`}
       action={
         <div className="flex items-center gap-1">
-          <TinyButton onClick={() => stepBy(-1)} title="Previous style">
+          <TinyButton onClick={() => stepBy(-1)} title="Previous style" ariaLabel="Previous style">
             ←
           </TinyButton>
-          <TinyButton onClick={() => stepBy(1)} title="Next style">
+          <TinyButton onClick={() => stepBy(1)} title="Next style" ariaLabel="Next style">
             →
           </TinyButton>
-          <TinyButton onClick={shufflePreset} title="Random style">
+          <TinyButton onClick={shufflePreset} title="Random style" ariaLabel="Random style">
             ⤨
           </TinyButton>
         </div>
@@ -179,6 +179,10 @@ export function ThemeSelector() {
             onDelete={saved.deleteTheme}
             onExportJson={saved.exportBackupJson}
             onImportJson={saved.importBackupJson}
+            onExportTokenGroup={saved.exportTokenGroupJson}
+            onImportTokenGroup={saved.importTokenGroupJson}
+            storageError={saved.storageError}
+            onDismissStorageError={saved.dismissStorageError}
           />
         ) : (
           <>

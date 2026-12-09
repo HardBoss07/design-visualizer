@@ -28,6 +28,51 @@ function canUseStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
 }
 
+/** Outcome of a `localStorage` write attempt. */
+export interface StorageWriteResult {
+  ok: boolean;
+  error: 'quota' | 'security' | 'unknown' | null;
+  message: string;
+}
+
+const WRITE_OK: StorageWriteResult = { ok: true, error: null, message: '' };
+
+function describeStorageError(error: unknown): StorageWriteResult {
+  if (error instanceof DOMException) {
+    if (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED') {
+      return {
+        ok: false,
+        error: 'quota',
+        message:
+          'Browser storage is full. Export a JSON backup, then remove saved themes to free space.',
+      };
+    }
+    if (error.name === 'SecurityError') {
+      return {
+        ok: false,
+        error: 'security',
+        message:
+          'Browser storage is blocked in this context. Export a JSON backup to keep your themes.',
+      };
+    }
+  }
+  return {
+    ok: false,
+    error: 'unknown',
+    message: 'Could not save to browser storage. Export a JSON backup to keep your work.',
+  };
+}
+
+function writeStorage(key: string, value: string): StorageWriteResult {
+  if (!canUseStorage()) return WRITE_OK;
+  try {
+    window.localStorage.setItem(key, value);
+    return WRITE_OK;
+  } catch (error) {
+    return describeStorageError(error);
+  }
+}
+
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
@@ -75,14 +120,11 @@ export function loadStarredPresetIds(): string[] {
 
 /**
  * Persist starred preset IDs to `localStorage`.
+ *
+ * @returns Write outcome, including a user-facing message on quota or security failures.
  */
-export function saveStarredPresetIds(ids: readonly string[]): void {
-  if (!canUseStorage()) return;
-  try {
-    window.localStorage.setItem(STARRED_PRESETS_STORAGE_KEY, JSON.stringify([...new Set(ids)]));
-  } catch {
-    // Ignore storage quota or private-browsing errors.
-  }
+export function saveStarredPresetIds(ids: readonly string[]): StorageWriteResult {
+  return writeStorage(STARRED_PRESETS_STORAGE_KEY, JSON.stringify([...new Set(ids)]));
 }
 
 /**
@@ -110,14 +152,11 @@ export function loadSavedCustomThemes(): SavedCustomTheme[] {
 
 /**
  * Persist saved custom theme snapshots to `localStorage`.
+ *
+ * @returns Write outcome, including a user-facing message on quota or security failures.
  */
-export function saveSavedCustomThemes(themes: readonly SavedCustomTheme[]): void {
-  if (!canUseStorage()) return;
-  try {
-    window.localStorage.setItem(SAVED_THEMES_STORAGE_KEY, JSON.stringify(themes));
-  } catch {
-    // Ignore storage quota or private-browsing errors.
-  }
+export function saveSavedCustomThemes(themes: readonly SavedCustomTheme[]): StorageWriteResult {
+  return writeStorage(SAVED_THEMES_STORAGE_KEY, JSON.stringify(themes));
 }
 
 /**
