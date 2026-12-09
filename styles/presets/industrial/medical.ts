@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,9 +114,13 @@ export const medical = definePreset({
     },
     texture: {
       kind: 'grid',
-      opacity: 0.22,
+      opacity: 0.1,
       color: '#94A3B8',
       scale: '20px',
+    },
+    surfaceMaterial: {
+      surfaceGradient:
+        'repeating-linear-gradient(0deg, rgba(148,163,184,0.18) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(148,163,184,0.18) 0 1px, transparent 1px 4px)',
     },
   },
   imageTreatment: {
@@ -125,5 +130,6 @@ export const medical = definePreset({
     overlayOpacity: 0.12,
     overlays: true,
   },
+  ornament: ornamentById('ecg-waveform'),
   aiDirectives: ai,
 });

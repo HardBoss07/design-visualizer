@@ -50,6 +50,7 @@ export const punchCardIbm = defineKitPreset({
     overlayOpacity: 0.16,
     overlays: true,
   },
+  extraDo: ['Clip the top-left corner of every card as a punch-card notch.'],
   ornament: ornamentById('hollerith-holes'),
   vibe: 'IBM 80-column Hollerith punch card: manila stock, rectangular chads, printed column numbers and a corner cut.',
 });

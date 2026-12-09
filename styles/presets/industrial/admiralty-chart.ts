@@ -50,6 +50,7 @@ export const admiraltyChart = defineKitPreset({
     overlayOpacity: 0.08,
     overlays: true,
   },
+  extraDo: ['Hachure bathymetric contours with fine perpendicular ticks.'],
   ornament: ornamentById('compass-rose'),
   vibe: 'Admiralty nautical bathymetric chart: sea-green paper, contour soundings, compass rose and precise hydrographic symbols.',
 });

@@ -50,6 +50,7 @@ export const cyanotype1842 = defineKitPreset({
     overlayOpacity: 0.16,
     overlays: true,
   },
+  extraDo: ['Hold registration marks at full white contrast against the Prussian blue.'],
   ornament: ornamentById('plate-registration'),
   vibe: '1842 Herschel cyanotype blueprint: Prussian blue paper, white contact silhouettes, registration marks and sun-bleached edges.',
 });

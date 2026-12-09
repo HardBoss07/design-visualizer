@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -125,5 +126,6 @@ export const topographic = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('contour-legend'),
   aiDirectives: ai,
 });

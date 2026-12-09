@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Cotton Mounting Sheet and Sepia Iron-Gall Ink as the full palette logic.',
     'Repeat Pressed Sage Green as a recognizable wayfinding signature.',
+    'Hinge each specimen with two linen mounting-tape corners.',
     'Keep borders and radii exactly as authored: 1px solid #4A3F2F // Radius: 2px // Catalog specimen grid.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

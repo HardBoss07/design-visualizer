@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -73,7 +74,7 @@ export const braille = definePreset({
     geometry: {
       card: {
         radius: corners('14px', '14px', '14px', '14px'),
-        shadow: '4px 4px 10px rgba(0,0,0,0.08), -4px -4px 10px #FFFFFF',
+        shadow: '0 1px 0 rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.08)',
         borderWidth: '1px',
         borderStyle: 'solid',
       },
@@ -113,9 +114,9 @@ export const braille = definePreset({
     },
     texture: {
       kind: 'dots',
-      opacity: 0.55,
+      opacity: 0.22,
       color: '#1F2937',
-      scale: '10px',
+      scale: '6px',
     },
   },
   imageTreatment: {
@@ -125,5 +126,6 @@ export const braille = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('braille-cell'),
   aiDirectives: ai,
 });

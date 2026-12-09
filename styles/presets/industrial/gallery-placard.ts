@@ -50,6 +50,7 @@ export const galleryPlacard = defineKitPreset({
     overlayOpacity: 0.05,
     overlays: true,
   },
+  extraDo: ['Set accession numbers in a smaller, letter-spaced mono tier beneath the title.'],
   ornament: ornamentById('catalog-plate'),
   vibe: 'White-cube museum exhibition label: gallery white, graphite Helvetica, hairline accession rules and quiet institutional restraint.',
 });

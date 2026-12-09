@@ -50,6 +50,7 @@ export const vinylTestPress = defineKitPreset({
     overlayOpacity: 0.12,
     overlays: true,
   },
+  extraDo: ['Stamp the matrix code into the dead wax with visible press pressure.'],
   ornament: ornamentById('groove-rings'),
   vibe: 'White-label vinyl test pressing: fine concentric grooves, handwriting on a blank label, paper sleeve and no artwork.',
 });

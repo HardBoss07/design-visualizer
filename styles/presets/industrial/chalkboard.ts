@@ -113,10 +113,10 @@ export const chalkboard = definePreset({
       transitionSpeed: '180ms',
     },
     texture: {
-      kind: 'paper',
-      opacity: 0.18,
-      color: '#DCE3CE',
-      scale: '120px',
+      kind: 'stipple',
+      opacity: 0.14,
+      color: '#EAE6DF',
+      scale: '4px',
     },
   },
   imageTreatment: {

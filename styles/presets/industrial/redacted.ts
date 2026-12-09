@@ -12,6 +12,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Manila Folder #E6DCB8 and Courier Typewriter Ink as the full palette logic.',
     'Repeat Crimson Rubber Stamp as a recognizable wayfinding signature.',
+    'Mask sensitive strings with solid black censorship bars, not gray boxes.',
     'Keep borders and radii exactly as authored: 2px solid #18181B // Radius: 0px // Tilted crimson classification stamp.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

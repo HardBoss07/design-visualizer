@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const patentDrawings = defineKitPreset({
   id: 'patent-drawings',
@@ -60,7 +60,7 @@ export const patentDrawings = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('patent-callout'),
   vibe: 'Patent drawing plate: black ink on warm paper, stipple and crosshatch cutaways, numbered leaders, and precise mechanical disclosure.',
   extraDo: [
     'Use numbered labels, figure captions, and thin leader-like rules to reinforce technical clarity.',

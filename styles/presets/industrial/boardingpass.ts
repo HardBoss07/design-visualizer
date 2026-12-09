@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -13,6 +14,7 @@ const ai: AiDirectives = {
     'Commit to Perforated Tear Stubs and IATA Airport Codes as the full palette logic.',
     'Repeat Impact Printer Ink as a recognizable wayfinding signature.',
     'Keep borders and radii exactly as authored: 2px dashed #0C4A6E // Radius: 6px // Perforated ticket stub.',
+    'Etch a compact 2D PDF417 barcode cue beside every coupon code.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
   dontRules: [
@@ -125,5 +127,6 @@ export const boardingpass = definePreset({
     overlayOpacity: 0.28,
     overlays: true,
   },
+  ornament: ornamentById('boarding-stub'),
   aiDirectives: ai,
 });

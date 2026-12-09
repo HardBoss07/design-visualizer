@@ -21,7 +21,7 @@ export const biometricPassport = defineKitPreset({
   rulesLabel: '1px security rule // 4px card radius // guilloche linework',
   display: "'Frutiger', 'Cabin', 'Segoe UI', sans-serif",
   body: "'Frutiger', 'Cabin', 'Segoe UI', sans-serif",
-  mono: "'OCR B', 'IBM Plex Mono', 'Courier New', monospace",
+  mono: "'IBM Plex Mono', 'OCR B', 'Courier New', monospace",
   polarity: 'light',
   colors: {
     page: '#E9EEF2',

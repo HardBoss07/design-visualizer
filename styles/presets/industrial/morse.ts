@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,7 +114,7 @@ export const morse = definePreset({
     },
     texture: {
       kind: 'stipple',
-      opacity: 0.24,
+      opacity: 0.18,
       color: '#92400E',
       scale: '18px',
     },
@@ -125,5 +126,6 @@ export const morse = definePreset({
     overlayOpacity: 0.28,
     overlays: true,
   },
+  ornament: ornamentById('morse-tape'),
   aiDirectives: ai,
 });

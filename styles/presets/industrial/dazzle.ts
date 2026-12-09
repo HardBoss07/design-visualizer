@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -113,7 +114,7 @@ export const dazzle = definePreset({
     },
     texture: {
       kind: 'diagonal',
-      opacity: 0.26,
+      opacity: 0.3,
       color: '#111111',
       scale: '36px',
     },
@@ -125,5 +126,6 @@ export const dazzle = definePreset({
     overlayOpacity: 0.26,
     overlays: true,
   },
+  ornament: ornamentById('dazzle-chevron'),
   aiDirectives: ai,
 });

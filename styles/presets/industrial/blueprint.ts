@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Prussian Blue #0B3D66 and 1px White Hairlines as the full palette logic.',
     'Repeat CAD Dimension Grid as a recognizable wayfinding signature.',
+    'Stamp each sheet corner with a bordered engineering titleblock.',
     'Keep borders and radii exactly as authored: 1px solid #FFFFFF // Radius: 0px // Diagonal section hatch.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

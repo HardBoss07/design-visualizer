@@ -12,6 +12,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Thermal Roll White and Dashed Tear-Off Rules as the full palette logic.',
     'Repeat Itemized SKU Ledger as a recognizable wayfinding signature.',
+    'Separate line items with thermal dashed rules, never solid dividers.',
     'Keep borders and radii exactly as authored: 2px dashed #374151 // Radius: 0px // Thermal paper roll style.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],

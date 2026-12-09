@@ -65,6 +65,7 @@ export const securityGuilloche = defineKitPreset({
   extraDo: [
     'Use fine borders, serial-like mono labels, and layered panels to evoke certificates and banknotes.',
     'Keep accents restrained; trust comes from precision and repetition, not loud color.',
+    'Wrap the sheet in a microprint border no thicker than 1px.',
   ],
   extraDont: [
     'Do not use playful rounded consumer UI or glossy startup gradients.',

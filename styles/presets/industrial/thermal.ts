@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -114,11 +115,11 @@ export const thermal = definePreset({
     },
     surfaceMaterial: {
       stageGradient:
-        'radial-gradient(circle at 20% 20%, rgba(247,127,0,0.22), transparent 55%), radial-gradient(circle at 80% 80%, rgba(214,40,40,0.18), transparent 55%)',
+        'radial-gradient(circle at 18% 22%, rgba(247,127,0,0.24), transparent 52%), radial-gradient(circle at 82% 78%, rgba(214,40,40,0.20), transparent 52%), radial-gradient(circle at 52% 48%, rgba(252,191,73,0.12), transparent 42%), linear-gradient(140deg, #140329 0%, #3B096C 48%, #140329 100%)',
     },
     texture: {
       kind: 'radial',
-      opacity: 0.26,
+      opacity: 0.2,
       color: '#F77F00',
       scale: '60px',
     },
@@ -130,5 +131,6 @@ export const thermal = definePreset({
     overlayOpacity: 0.3,
     overlays: true,
   },
+  ornament: ornamentById('thermal-scale'),
   aiDirectives: ai,
 });

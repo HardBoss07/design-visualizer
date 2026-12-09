@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -12,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Salmon Newsprint #FFF1E5 and High-Contrast Editorial Serif as the full palette logic.',
     'Repeat Accounting Ledger Rows as a recognizable wayfinding signature.',
+    'Keep crisp 1px column hairlines between newspaper columns.',
     'Keep borders and radii exactly as authored: Top 4px rule / 1px hairlines // Radius: 0px // Zero drop shadow.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -125,5 +127,6 @@ export const broadsheet = definePreset({
     overlayOpacity: 0.28,
     overlays: true,
   },
+  ornament: ornamentById('broadsheet-masthead'),
   aiDirectives: ai,
 });
