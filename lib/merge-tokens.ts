@@ -10,6 +10,17 @@ export function isPlainObject(value: unknown): value is Record<string, unknown> 
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/**
+ * Count the number of leaf values in a nested token tree.
+ *
+ * @param value Any token subtree.
+ * @returns Total leaf count; a non-object value counts as one leaf.
+ */
+export function countLeaves(value: unknown): number {
+  if (!isPlainObject(value)) return 1;
+  return Object.values(value).reduce<number>((total, child) => total + countLeaves(child), 0);
+}
+
 function mergeValue(base: unknown, patch: unknown): unknown {
   if (patch === undefined) return base;
   if (isPlainObject(base) && isPlainObject(patch)) {
