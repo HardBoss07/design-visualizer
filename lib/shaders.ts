@@ -92,6 +92,18 @@ export function shaderLayers(kind: ShaderKind, color: string, scale?: string): S
         backgroundImage: `linear-gradient(to right, ${color} 1px, transparent 1px), linear-gradient(to bottom, ${color} 1px, transparent 1px)`,
         backgroundSize: '6px 6px',
       };
+    case 'grain':
+      return {
+        backgroundImage: `radial-gradient(${color} 0.5px, transparent 0.5px), radial-gradient(${color} 0.7px, transparent 0.7px), radial-gradient(${color} 0.4px, transparent 0.4px)`,
+        backgroundSize: '3px 3px, 5px 5px, 7px 7px',
+        backgroundPosition: '0 0, 2px 3px, 4px 1px',
+      };
+    case 'starfield':
+      return {
+        backgroundImage: `radial-gradient(${color} 1px, transparent 1px), radial-gradient(${color} 0.7px, transparent 0.7px), radial-gradient(${color} 1.4px, transparent 1.4px)`,
+        backgroundSize: `${scaleOrFallback(scale, '48px')} ${scaleOrFallback(scale, '48px')}, 71px 71px, 113px 113px`,
+        backgroundPosition: '0 0, 18px 27px, 44px 9px',
+      };
     default:
       return {};
   }

@@ -114,7 +114,9 @@ export type ShaderKind =
   | 'hazard'
   | 'conic'
   | 'checker'
-  | 'weave';
+  | 'weave'
+  | 'grain'
+  | 'starfield';
 
 /** Stage background shader specification. */
 export interface TextureShader {
