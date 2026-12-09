@@ -1,64 +1,12 @@
-import { type AgentPromptFormat, compileAgentPrompt } from '@/lib/compilers/to-agent-prompt';
+import { compileAgentPrompt } from '@/lib/compilers/to-agent-prompt';
 import { compileDesignMd } from '@/lib/compilers/to-design-md';
-import { compileHtmlDocument, type HtmlExportScope } from '@/lib/compilers/to-html';
+import { compileHtmlDocument } from '@/lib/compilers/to-html';
 import { compileStylesheet } from '@/lib/compilers/to-stylesheet';
 import { compileTailwind } from '@/lib/compilers/to-tailwind';
-import type { PreviewPageId } from '@/store/workbench-types';
-import type { ColorAdjust, DeepPartial, Polarity, ThemePreset, ThemeTokens } from '@/types/theme';
+import type { ExportOption, ExportOptionsInput } from '@/lib/export-types';
 
-/**
- * Single compiled export artifact shown in the Export workbench panel.
- */
-export interface ExportOption {
-  /** Unique identifier (`'html' | 'css' | 'tailwind' | 'design' | 'agent-prompt'`). */
-  id: string;
-  /** Human-readable card heading. */
-  title: string;
-  /** Download filename. */
-  filename: string;
-  /** Short format description. */
-  subtitle: string;
-  /** Detailed explanation of included artifact contents. */
-  whatsInside: string;
-  /** Recommended use case for the artifact. */
-  bestFor: string;
-  /** MIME type used when creating a downloadable Blob. */
-  mime: string;
-  /** Compiled artifact text content. */
-  content: string;
-}
-
-/**
- * Inputs required to compile all export formats from active workbench state.
- */
-export interface ExportOptionsInput {
-  /** Resolved active preset metadata. */
-  preset: ThemePreset;
-  /** Resolved theme tokens after polarity and OKLCH color adjustments. */
-  tokens: ThemeTokens;
-  /** Active polarity (`'light'` or `'dark'`). */
-  polarity: Polarity;
-  /** Whether ornaments are enabled in the export. */
-  ornamentsEnabled: boolean;
-  /** Active CC0 or uploaded sample image URL. */
-  activeSampleUrl: string;
-  /** Active preview page archetype. */
-  activePreviewPage?: PreviewPageId;
-  /** HTML export scope (`'current'` or `'all'`). */
-  htmlScope?: HtmlExportScope;
-  /** Target token format embedded in the Agent Prompt (`'css'` or `'tailwind'`). */
-  agentPromptFormat?: AgentPromptFormat;
-  /** Whether the stage texture layer is visible. */
-  textureVisible: boolean;
-  /** Sparse token override patch object. */
-  overrides: DeepPartial<ThemeTokens>;
-  /** Active OKLCH global tuning offsets. */
-  colorAdjust: ColorAdjust;
-  /** Total override leaf count. */
-  overrideCount: number;
-  /** Whether to include both light and dark polarity blocks. */
-  includeBothPolarities: boolean;
-}
+export { triggerBlobDownload } from '@/lib/download';
+export type { ExportOption, ExportOptionsInput } from '@/lib/export-types';
 
 /**
  * Compile all export artifacts (`specimen.html`, `style.css`, `theme.css`, `DESIGN.md`, `DESIGN_IMPLEMENTATION_PROMPT.md`).
@@ -243,20 +191,4 @@ export function buildExportOptions(input: ExportOptionsInput): ExportOption[] {
       },
     },
   ];
-}
-
-/**
- * Trigger a client-side file download from a `Blob` and revoke the temporary object URL.
- * @param filename Suggested download filename.
- * @param blob Binary or text Blob payload.
- */
-export function triggerBlobDownload(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(url);
 }
