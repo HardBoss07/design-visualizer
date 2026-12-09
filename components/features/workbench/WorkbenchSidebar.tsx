@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import { ColorTuner } from './ColorTuner';
+import { ComponentGeometryPanel } from './ComponentGeometryPanel';
 import { CornerMatrix } from './CornerMatrix';
 import { ElementInspector } from './ElementInspector';
 import { ExportBar } from './ExportBar';
@@ -58,6 +59,7 @@ export function WorkbenchSidebar({
           </button>
           <PolarityToggle />
           <ElementInspector />
+          <ComponentGeometryPanel />
           <ColorTuner />
           <CornerMatrix />
           <ExportBar />

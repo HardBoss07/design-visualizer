@@ -49,6 +49,7 @@ export function ShapeBorderStudio({ componentKey }: ShapeBorderStudioProps) {
     updateCornerRadius,
     selectBorderStyle,
     updateBorderWidth,
+    updateShadow,
     resetGeometry,
   } = useShapeBorderStudio(componentKey);
 
@@ -152,6 +153,19 @@ export function ShapeBorderStudio({ componentKey }: ShapeBorderStudioProps) {
           />
         </div>
       </div>
+
+      <label className="block">
+        <span className="mb-1 block text-[9px] font-bold tracking-[0.12em] text-slate-500 uppercase">
+          Box shadow
+        </span>
+        <input
+          type="text"
+          value={geometry.shadow}
+          aria-label={`${COMPONENT_LABELS[componentKey]} box shadow`}
+          onChange={(event) => updateShadow(event.target.value)}
+          className="h-6 w-full rounded border border-white/10 bg-black/40 px-1 font-mono text-[9px] text-sky-200 outline-none focus:border-sky-400"
+        />
+      </label>
     </div>
   );
 }

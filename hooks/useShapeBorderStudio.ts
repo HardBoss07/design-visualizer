@@ -26,6 +26,8 @@ export interface ShapeBorderStudioController {
   selectBorderStyle: (style: BorderStyle) => void;
   /** Updates the border width CSS length. */
   updateBorderWidth: (value: string) => void;
+  /** Updates the base component box-shadow. */
+  updateShadow: (value: string) => void;
   /** Resets all geometry overrides for the component. */
   resetGeometry: () => void;
 }
@@ -70,6 +72,13 @@ export function useShapeBorderStudio(componentKey: ComponentKey): ShapeBorderStu
     [prefix, setOverride],
   );
 
+  const updateShadow = useCallback(
+    (value: string) => {
+      setOverride([...prefix, 'shadow'], value);
+    },
+    [prefix, setOverride],
+  );
+
   const resetGeometry = useCallback(() => {
     resetLeaf(prefix);
   }, [prefix, resetLeaf]);
@@ -81,6 +90,7 @@ export function useShapeBorderStudio(componentKey: ComponentKey): ShapeBorderStu
     updateCornerRadius,
     selectBorderStyle,
     updateBorderWidth,
+    updateShadow,
     resetGeometry,
   };
 }
