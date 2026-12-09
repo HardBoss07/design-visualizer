@@ -19,8 +19,8 @@ export const fluentMica = defineKitPreset({
   },
   fontsLabel: 'Segoe UI Variable + Cascadia Code',
   rulesLabel: '1px mica edge // 8px card radius // blue accent pill',
-  display: "'Segoe UI Variable', 'Segoe UI', 'Plus Jakarta Sans', sans-serif",
-  body: "'Segoe UI Variable', 'Segoe UI', 'Plus Jakarta Sans', sans-serif",
+  display: "'Source Sans 3', 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', sans-serif",
+  body: "'Source Sans 3', 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', sans-serif",
   mono: "'Cascadia Code', monospace",
   polarity: 'light',
   colors: {
@@ -44,7 +44,7 @@ export const fluentMica = defineKitPreset({
   tracking: '0em',
   texture: { kind: 'radial', opacity: 0.08, color: '#8AB4D9', scale: '300px' },
   surfaceMaterial: {
-    backdropBlur: 'blur(20px) saturate(1.25)',
+    backdropBlur: 'blur(24px) saturate(1.25)',
     stageGradient: 'linear-gradient(135deg, #EBF3FB 0%, #F3F3F3 52%, #E6EEF8 100%)',
     surfaceGradient:
       'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 249, 253, 0.78) 100%)',
@@ -56,6 +56,7 @@ export const fluentMica = defineKitPreset({
     overlayOpacity: 0.08,
     overlays: true,
   },
+  extraDo: ['Let a wallpaper-tinted reveal layer wash the top 40% of each Mica surface.'],
   ornament: ornamentById('mica-accent-pill'),
   vibe: 'Windows 11 Fluent Mica: translucent tinted surfaces, soft radii, Segoe UI Variable and a single blue accent pill.',
 });

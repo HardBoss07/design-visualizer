@@ -1,4 +1,5 @@
 import { corners, definePreset } from '@/styles/presets/_factory';
+import { ornamentById } from '@/styles/presets/ornaments';
 import type { AiDirectives } from '@/types/theme';
 
 const ai: AiDirectives = {
@@ -72,7 +73,7 @@ export const wabisabi = definePreset({
     },
     geometry: {
       card: {
-        radius: corners('18px', '6px', '22px', '8px'),
+        radius: corners('8px', '3px', '6px', '2px'),
         shadow: '0 6px 20px rgba(62, 48, 34, 0.08)',
         borderWidth: '1px',
         borderStyle: 'solid',
@@ -113,9 +114,9 @@ export const wabisabi = definePreset({
     },
     texture: {
       kind: 'paper',
-      opacity: 0.16,
+      opacity: 0.2,
       color: '#665748',
-      scale: '6px',
+      scale: '160px',
     },
   },
   imageTreatment: {
@@ -125,5 +126,6 @@ export const wabisabi = definePreset({
     overlayOpacity: 0.34,
     overlays: true,
   },
+  ornament: ornamentById('washi-fiber'),
   aiDirectives: ai,
 });

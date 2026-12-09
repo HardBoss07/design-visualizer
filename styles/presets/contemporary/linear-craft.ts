@@ -46,7 +46,8 @@ export const linearCraft = defineKitPreset({
   surfaceMaterial: {
     stageGradient:
       'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 124, 246, 0.14) 0%, #0B0B0F 70%)',
-    surfaceGradient: 'linear-gradient(180deg, #17171E 0%, #121217 100%)',
+    surfaceGradient:
+      'radial-gradient(80% 40% at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 70%), linear-gradient(180deg, #17171E 0%, #121217 100%)',
   },
   image: {
     cssFilter: 'grayscale(0.4) contrast(1.08) brightness(0.9)',

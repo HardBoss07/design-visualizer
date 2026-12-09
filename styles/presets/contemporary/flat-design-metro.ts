@@ -1,5 +1,5 @@
 import { defineKitPreset } from '@/styles/presets/_kit';
-import { NO_ORNAMENT } from '@/types/theme';
+import { ornamentById } from '@/styles/presets/ornaments';
 
 export const flatDesignMetro = defineKitPreset({
   id: 'flat-design-metro',
@@ -19,8 +19,8 @@ export const flatDesignMetro = defineKitPreset({
   },
   fontsLabel: 'Segoe UI + Source Sans 3 + Consolas',
   rulesLabel: '0px shadow // 0px radius // solid tile grid',
-  display: "'Segoe UI', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
-  body: "'Segoe UI', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif",
+  display: "'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+  body: "'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
   mono: "'Consolas', 'Cascadia Mono', 'Courier New', monospace",
   polarity: 'light',
   colors: {
@@ -60,7 +60,7 @@ export const flatDesignMetro = defineKitPreset({
     fillAccent: false,
     glow: 'none',
   },
-  ornament: NO_ORNAMENT,
+  ornament: ornamentById('metro-tile-grid'),
   vibe: 'Microsoft Metro / Flat Design: solid color tiles, no shadows, crisp Segoe typography, edge-to-edge grid, and authentically digital clarity.',
   extraDo: [
     'Use large typographic hierarchy and flat color blocks to create structure without decoration.',

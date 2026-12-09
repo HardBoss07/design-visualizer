@@ -50,6 +50,7 @@ export const kintsugiUrushi = defineKitPreset({
     overlayOpacity: 0.16,
     overlays: true,
   },
+  extraDo: ['Trace a golden lacquer repair vein across every card header.'],
   ornament: ornamentById('kintsugi-vein'),
   vibe: 'Japanese kintsugi / urushi lacquer: deep black lacquer, gilded repair veins and visible evidence of damage made precious.',
 });

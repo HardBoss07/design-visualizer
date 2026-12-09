@@ -42,7 +42,7 @@ export const scandinavianLinen = defineKitPreset({
   shadow: '0 1px 0 rgba(51,50,45,0.08)',
   weight: '500',
   tracking: '0em',
-  texture: { kind: 'weave', opacity: 0.16, color: '#C4BAAB', scale: '6px' },
+  texture: { kind: 'weave', opacity: 0.2, color: '#C4BAAB', scale: '8px' },
   image: {
     cssFilter: 'saturate(0.8) contrast(1.02) brightness(1.03)',
     mixBlendMode: 'multiply',
@@ -50,6 +50,7 @@ export const scandinavianLinen = defineKitPreset({
     overlayOpacity: 0.12,
     overlays: true,
   },
+  extraDo: ['Scope the running stitch seam cleanly to hero edges only.'],
   ornament: ornamentById('stitch-seam'),
   vibe: 'Scandinavian birch and unbleached linen: warm pale surfaces, wool grey, muted sage and a visible woven stitch seam.',
 });

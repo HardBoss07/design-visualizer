@@ -50,6 +50,7 @@ export const materialYou = defineKitPreset({
     overlayOpacity: 0.06,
     overlays: true,
   },
+  extraDo: ['Derive hover and pressed tones from a single dynamic tonal ramp, not ad-hoc grays.'],
   ornament: ornamentById('m3-pill-cluster'),
   vibe: 'Google Material Design 3 Expressive: tonal lavender surfaces, oversized pill shapes, dynamic colour and friendly rounded type.',
 });

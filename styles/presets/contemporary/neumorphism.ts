@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Monochrome Clay #E6E9EF and Dual Light/Dark Shadows as the full palette logic.',
     'Repeat Depressed Inset Wells as a recognizable wayfinding signature.',
+    'Ring every focused control with a 2px #4F46E5 outline at 2px offset.',
     'Keep borders and radii exactly as authored: Borderless // Radius: 20px // +9px/-9px dual opposing shadows.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -21,6 +22,7 @@ const ai: AiDirectives = {
     'Do not round every corner; the four-corner radii are part of the identity.',
     'Do not use Dual Light/Dark Shadows for body text or large background fills.',
     'Do not exceed the authored border weight or shadow depth.',
+    'Do not set body text to pure white; keep it on the charcoal end of the clay ramp.',
   ],
   iconography: 'Stroke 2px with round caps and round joins; circle framing.',
 };

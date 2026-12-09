@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Warm Paper #F4F1EA and Charcoal Ink #1A1A1A as the full palette logic.',
     'Repeat Instant 0ms Refresh as a recognizable wayfinding signature.',
+    'Frame full-bleed images with a torn deckle crop on one edge.',
     'Keep borders and radii exactly as authored: 2px solid #1A1A1A // Radius: 4px // Zero drop shadow, 0ms motion.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -71,6 +72,9 @@ export const eink = definePreset({
       accentSecondary: '#45433E',
       accentHighlight: '#F4F1EA',
       border: '#1A1A1A',
+      success: '#3F5F4A',
+      warning: '#6B5A2E',
+      danger: '#7A3A34',
     },
     geometry: {
       card: {

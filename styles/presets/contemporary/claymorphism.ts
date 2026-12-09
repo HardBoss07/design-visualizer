@@ -76,7 +76,7 @@ export const claymorphism = definePreset({
       card: {
         radius: corners('28px', '28px', '28px', '28px'),
         shadow:
-          '10px 12px 24px rgba(148, 163, 184, 0.35), inset -6px -6px 14px rgba(148, 163, 184, 0.24), inset 6px 6px 14px #FFFFFF',
+          '10px 12px 24px rgba(148, 163, 184, 0.35), inset -6px -6px 14px rgba(148, 163, 184, 0.24), inset 8px 8px 16px #FFFFFF',
         borderWidth: '0px',
         borderStyle: 'solid',
       },
@@ -108,7 +108,7 @@ export const claymorphism = definePreset({
       },
     },
     typography: {
-      display: "'Syne', sans-serif",
+      display: "'Nunito Sans', sans-serif",
       body: "'Inter', sans-serif",
       mono: "'IBM Plex Mono', monospace",
       headlineTransform: 'none',

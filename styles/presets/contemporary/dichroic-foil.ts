@@ -42,12 +42,12 @@ export const dichroicFoil = defineKitPreset({
   shadow: '0 0 24px rgba(178,141,255,0.2)',
   weight: '600',
   tracking: '0.01em',
-  texture: { kind: 'conic', opacity: 0.18, color: '#B28DFF', scale: '220px' },
+  texture: { kind: 'conic', opacity: 0.24, color: '#B28DFF', scale: '160px' },
   surfaceMaterial: {
     stageGradient:
       'radial-gradient(circle at 20% 20%, rgba(178, 141, 255, 0.22) 0%, rgba(94, 231, 223, 0.12) 45%, #0B0910 80%)',
     surfaceGradient:
-      'linear-gradient(135deg, rgba(34, 27, 46, 0.96) 0%, rgba(21, 17, 28, 0.98) 55%, rgba(44, 30, 62, 0.94) 100%)',
+      'conic-gradient(from 210deg at 30% 10%, rgba(178,141,255,0.18), rgba(94,231,223,0.12), rgba(255,196,120,0.1), rgba(178,141,255,0.18)), linear-gradient(135deg, rgba(34, 27, 46, 0.96) 0%, rgba(21, 17, 28, 0.98) 55%, rgba(44, 30, 62, 0.94) 100%)',
   },
   image: {
     cssFilter: 'saturate(1.5) contrast(1.1) hue-rotate(20deg)',
@@ -56,6 +56,7 @@ export const dichroicFoil = defineKitPreset({
     overlayOpacity: 0.2,
     overlays: true,
   },
+  icon: { glow: 'rgba(178,141,255,0.45)' },
   ornament: ornamentById('prism-seal'),
   vibe: 'Iridescent dichroic glass and foil: violet-cyan-gold interference colour on a dark mirror surface with angular precision.',
 });

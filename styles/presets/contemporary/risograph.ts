@@ -13,6 +13,7 @@ const ai: AiDirectives = {
   doRules: [
     'Commit to Fluorescent Pink #FF48B0 and Teal Drum #00A99D as the full palette logic.',
     'Repeat 3px Ink Misregistration as a recognizable wayfinding signature.',
+    'Offset a second soy-ink layer by 1px for spot-ink misregistration.',
     'Keep borders and radii exactly as authored: 2px solid #1E1C21 // Dual offset pink/teal shadow // Halftone dots.',
     'Use tabular numerics for all telemetry, indices and timestamps.',
   ],
@@ -115,9 +116,9 @@ export const risograph = definePreset({
     },
     texture: {
       kind: 'halftone',
-      opacity: 0.18,
+      opacity: 0.22,
       color: '#FF48B0',
-      scale: '10px',
+      scale: '5px',
     },
   },
   imageTreatment: {

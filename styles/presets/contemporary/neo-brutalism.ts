@@ -39,7 +39,7 @@ export const neoBrutalism = defineKitPreset({
   cardRadius: 6,
   controlRadius: 4,
   borderWidth: 3,
-  shadow: '6px 6px 0 #111111',
+  shadow: '8px 8px 0 #111111',
   weight: '400',
   tracking: '-0.01em',
   texture: { kind: 'dots', opacity: 0.08, color: '#111111', scale: '16px' },

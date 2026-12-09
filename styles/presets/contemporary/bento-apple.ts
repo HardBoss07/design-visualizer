@@ -19,8 +19,8 @@ export const bentoApple = defineKitPreset({
   },
   fontsLabel: 'SF Pro Display + SF Mono',
   rulesLabel: '1px graphite edge // 18px card radius // bento cell gap',
-  display: "'SF Pro Display', 'Inter', sans-serif",
-  body: "'SF Pro Text', 'Inter', sans-serif",
+  display: "-apple-system, 'Inter', 'Plus Jakarta Sans', 'SF Pro Display', sans-serif",
+  body: "-apple-system, 'Inter', 'Plus Jakarta Sans', 'SF Pro Text', sans-serif",
   mono: "'SF Mono', 'IBM Plex Mono', monospace",
   polarity: 'dark',
   colors: {
@@ -50,6 +50,6 @@ export const bentoApple = defineKitPreset({
     overlayOpacity: 0.05,
     overlays: true,
   },
-  ornament: ornamentById('bento-status-dot'),
+  ornament: ornamentById('apple-dock'),
   vibe: 'Modular Bento grid system: graphite cells, soft radii, generous gaps, one status dot and Apple-like restraint.',
 });
